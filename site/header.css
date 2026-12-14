@@ -11,7 +11,7 @@
 .h-search { position: relative; flex: 0 1 400px; margin: 0; }
 .h-search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .h-search > svg { position: absolute; left: 0; top: 12px; width: 20px; height: 20px; fill: none; stroke: var(--on-bar); stroke-width: 1.7; pointer-events: none; }
-.h-search input { box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 4px 0 34px; border: 0; border-bottom: 1.5px solid rgba(251,247,238,.8); border-radius: 0; background: none; color: var(--on-bar); font: 17px var(--font-serif); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
+.h-search input { box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 0 52px 0 34px; border: 0; border-bottom: 1.5px solid rgba(251,247,238,.8); border-radius: 0; background: none; color: var(--on-bar); font: 17px var(--font-serif); text-overflow: ellipsis; -webkit-appearance: none; appearance: none; }
 .h-search input::placeholder { color: #f8e9dd; opacity: 1; }
 .h-search input:focus { outline: 0; border-bottom: 3px solid #fff; }
 .h-search input::-webkit-search-cancel-button { filter: brightness(0) invert(1); }
@@ -23,30 +23,33 @@
 #h-results a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 4px; }
 #h-results mark { background: #ecd9d3; color: inherit; }
 
+/* Saved reading closes the search line. */
+body .h-search > .bookmark-open { position: absolute; top: 0; right: 0; left: auto; width: auto; min-width: 44px; height: 44px; justify-content: flex-end; margin: 0; padding: 0 2px; color: var(--on-bar); background: none; border: 0; }
+body .h-search > .bookmark-open:hover svg { fill: currentColor; } .h-search > .bookmark-open .bookmark-label { display: none; } body .h-search > .bookmark-open .bookmark-count { position: static; } .h-search > .bookmark-open .bookmark-count:empty { display: none; }
+@media (max-width: 900px) { .one-menu .section-rail { display: none !important; } }
+
 /* Reading pages: one bar in place of the name row and the red band. */
-body .site-masthead { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(200px, 270px); grid-template-rows: auto; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
+body .site-masthead { display: grid; grid-template-columns: auto minmax(0,1fr) minmax(220px, 300px); grid-template-rows: auto; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
 :root { --masthead: 72px; }
 body .site-masthead .mark { grid-column: 1; grid-row: 1; }
 body .site-masthead .chapter-menu { grid-column: 2; grid-row: 1; width: auto; margin: 0; padding: 0; background: none; border: 0; }
 body .site-masthead .chapter-menu .global-nav { gap: 24px; justify-content: flex-end; min-height: 72px; }
 body .site-masthead .chapter-menu .global-nav a { font-size: 16px; color: inherit; opacity: 1; }
-body .site-masthead > .bookmark-open { grid-column: 3; grid-row: 1; color: inherit; background: none; border: 0; }
-body .site-masthead > .h-search { grid-column: 4; grid-row: 1; width: 100%; }
+body .site-masthead > .h-search { grid-column: 3; grid-row: 1; width: 100%; }
 body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
 @media (min-width: 901px) and (max-width: 1280px) {
   :root { --masthead: 112px; }
-  body .site-masthead { grid-template-columns: minmax(0,1fr) auto 320px; min-height: 112px; }
+  body .site-masthead { grid-template-columns: minmax(0,1fr) 320px; min-height: 112px; }
   body .site-masthead .chapter-menu { grid-column: 1 / -1; grid-row: 2; }
   body .site-masthead .chapter-menu .global-nav { justify-content: flex-start; min-height: 44px; }
   body .site-masthead .mark { min-height: 64px; }
-  body .site-masthead > .bookmark-open { grid-column: 2; } body .site-masthead > .h-search { grid-column: 3; }
+  body .site-masthead > .h-search { grid-column: 2; }
 }
 @media (max-width: 900px) {
   /* Name and search scroll away with the page; the contents menu stays. */
   :root { --masthead: 48px !important; }
   body .site-masthead { grid-template-columns: minmax(0,1fr) auto; gap: 0 8px; padding: 0 22px; position: sticky; top: -112px; }
   body .site-masthead .mark { min-height: 60px; height: 60px; }
-  body .site-masthead > .bookmark-open { grid-column: 2; }
   body .site-masthead > .h-search { grid-column: 1 / -1; grid-row: 2; margin-bottom: 8px; }
   body .site-masthead .chapter-menu { grid-column: 1 / -1; grid-row: 3; }
   body .site-masthead .chapter-menu .global-nav { min-height: 0; }
@@ -63,7 +66,6 @@ body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
 .missing-page .missing-shell { width: auto; }
 .missing-page .missing-header { display: flex; align-items: center; gap: 0 26px; min-height: 72px; padding: 0 30px; background: var(--bar); color: var(--on-bar); border: 0; }
 .missing-page .missing-header .mark { margin-right: auto; }
-.missing-page .missing-header .bookmark-open { color: inherit; background: none; border: 0; order: 1; }
 .missing-page .missing-header .h-search { flex: 0 1 300px; order: 2; }
 .missing-page .missing-main { width: min(1120px, 90%); max-width: none; margin: 0 auto; }
 @media (max-width: 640px) { .missing-page .missing-header { flex-wrap: wrap; padding: 8px 22px 12px; } .missing-page .missing-header .h-search { flex: 1 0 100%; } }

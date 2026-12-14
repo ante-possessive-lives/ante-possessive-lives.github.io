@@ -119,8 +119,8 @@
     const open=document.createElement('button'); open.type='button'; open.className='bookmark-open';
     open.setAttribute('aria-label','Open saved reading'); open.setAttribute('aria-haspopup','dialog'); open.title='Saved reading';
     open.append(icon(),span('bookmark-label','Saved'),span('bookmark-count',''));
-    // Saved reading sits before Search in both reading order and tab order.
-    const find=header.querySelector(':scope > .site-find'); const search=header.matches('.site-masthead') && header.querySelector(':scope > .h-search'); if(find||search) (find||search).before(open); else header.append(open);
+    // Saved reading closes the search line: magnifying glass, words, bookmark (Andrew, 14 Dec 2026).
+    (document.querySelector('.h-search') || header).append(open);
     open.addEventListener('click',() => { if(!dialog) buildDialog(); returnFocus=open; saved=load(); render(); dialog.showModal(); placePanel(); });
   }
   document.querySelectorAll('[data-bookmark-path]').forEach(button => {
@@ -139,17 +139,16 @@
     const place=() => { if(phone.matches) firstSection.after(plate); else plateHome.append(plate); };
     phone.addEventListener('change',place); place();
   }
-  // Phones: long pages end each section with a way back to "On this page" (shown at ≤900px only, by CSS).
+  // Phones: long pages end each section with a way to the Contents bar (shown at ≤900px only, by CSS).
   const pageContents=document.querySelector('.contents-disclosure');
   const sections=document.querySelectorAll('.theory-reading-flow > .card, .source-group');
   if(pageContents && sections.length > 2) {
     pageContents.id ||= 'page-contents';
     sections.forEach(section => {
       const back=document.createElement('p'); back.className='section-return';
-      const link=document.createElement('a'); link.href=`#${pageContents.id}`; link.textContent='On this page ↑';
+      const link=document.createElement('a'); link.href=`#${pageContents.id}`; link.textContent='Contents ↑';
       link.addEventListener('click',event => {
-        event.preventDefault(); pageContents.open=true;
-        pageContents.scrollIntoView({block:'start'}); pageContents.querySelector('summary')?.focus({preventScroll:true});
+        event.preventDefault(); const bar=document.querySelector('.chapter-menu'); bar.open=true; bar.querySelector('summary').focus({preventScroll:true});
       });
       back.append(link); section.append(back);
     });
@@ -162,7 +161,7 @@
     line.append(link);
     const back=section.querySelector(':scope > .section-return'); if(back) back.before(line); else section.append(line);
   });
-  // Phones: the band's right-hand label names the section being read; tapping it opens "On this page".
+  // Phones: the band's right-hand label names the section being read; tapping it opens Contents.
   const bandLabel=document.querySelector('.chapter-menu .chapter-current');
   const railLinks=pageContents ? [...pageContents.querySelectorAll('.nav-group li a[href^="#"]')] : [];
   if(bandLabel && railLinks.length) {
@@ -189,6 +188,7 @@
       const item=document.createElement('button'); item.type='button'; item.textContent=words; item.addEventListener('click',() => { menu.open=false; if(source.matches('input')) { scrollTo({top:0,behavior:'instant'}); source.focus(); } else source.click(); }); here.append(item);
     });
     if(document.querySelector('.reading-tools')) { const save=document.createElement('button'); save.type='button'; save.className='save-place'; save.textContent='Save my place'; here.append(save); }
+    document.documentElement.classList.add('one-menu'); // Phones: Contents lists this page's sections, so the second menu is not shown.
     menu.querySelector('.global-nav').before(panel); panel.append(here,menu.querySelector('.global-nav'));
     menu.addEventListener('toggle',() => { if(menu.open && compactBand.matches) here.querySelectorAll('a').forEach((item,i) => item.toggleAttribute('aria-current',railLinks[i]?.getAttribute('aria-current')==='location')); });
     document.addEventListener('pointerdown',event => { if(compactBand.matches && menu.open && !menu.contains(event.target)) menu.open=false; });

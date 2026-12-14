@@ -4,6 +4,7 @@
   const form = document.querySelector('.h-search'); if (!form) return;
   form.hidden = false;
   const input = form.querySelector('input'), panel = form.querySelector('#h-results'), status = panel.querySelector('p'), list = panel.querySelector('ol');
+  if (matchMedia('(max-width: 480px)').matches) input.placeholder = 'Search the project'; // The longer prompt does not fit beside the bookmark.
   const fold = t => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   let index, run = 0;
   const load = () => index ||= fetch(new URL('search-index.json?v=20261214', base)).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => d.entries.map(e => e.kind === 'Key term' ? { ...e, text: e.text.replace(e.title, '').trim().replace(/^(.{1,120}?) Source \1\s*/, '') } : e)).catch(e => { index = null; throw e; });
@@ -46,7 +47,7 @@
     if (a.pathname === location.pathname) setTimeout(() => dispatchEvent(new CustomEvent('ante:found', { detail: found })), 60);
     else try { sessionStorage.setItem('ante-lives.found', JSON.stringify(found)); } catch {}
   });
-  document.addEventListener('pointerdown', ev => { if (!form.contains(ev.target)) close(); });
+  document.addEventListener('pointerdown', ev => { if (!form.contains(ev.target) || ev.target.closest('.bookmark-open')) close(); });
   form.addEventListener('focusout', ev => { if (ev.relatedTarget && !form.contains(ev.relatedTarget)) close(); });
   // "/" and Ctrl/Cmd+K go to this field, not the pop-up used on the other pages.
   addEventListener('keydown', ev => {
