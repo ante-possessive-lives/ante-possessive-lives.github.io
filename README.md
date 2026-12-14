@@ -2,7 +2,7 @@
 
 Collaborative scholarly site directed by David Kazanjian, on how Black and Indigenous social relations confront racial capitalism across two legal histories at the turn of the eighteenth century.
 
-**Live site:** https://acao-boop.github.io/ante-possessive-lives/
+**Live site:** https://ante-possessive-lives.github.io/
 
 Web design and build by [Andrew Cao](https://andrewcao.org/), whose other work is listed there.
 
