@@ -126,4 +126,6 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 .d-stage .d-views .maplibregl-ctrl-group { align-self: stretch; } .d-stage .maplibregl-ctrl-group button { width: 46px; height: 46px; padding: 0 !important; border: 1px solid #6b2a33; background-color: #fbf7ee; } .d-stage .maplibregl-ctrl-group button + button { margin-left: -1px; } .d-stage .maplibregl-ctrl-group button:hover { background-color: #efe2d6; opacity: 1; }
 .d-stage .maplibregl-ctrl-bottom-left { left: 30px; }
 @media (max-width: 900px) { .d-views, .d-stage[data-view="two"] .d-views { padding: 10px 24px; } .d-views button { font-size: 17px !important; padding: 0 14px !important; } }
-@media (min-width: 901px) and (max-width: 1180px) { .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views button { padding: 0 11px !important; font-size: 16px !important; } }
+@media (min-width: 901px) and (max-width: 1340px) { .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views button { padding: 0 11px !important; font-size: 16px !important; } }
+/* Narrow windows: the two buttons stack, so the bar stays clear of the story card. */
+@media (min-width: 901px) and (max-width: 1020px) { .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views { flex-direction: column; align-items: flex-start; } .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views button + button { margin: -1px 0 0 !important; } }
