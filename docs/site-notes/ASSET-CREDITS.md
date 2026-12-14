@@ -17,6 +17,7 @@ This register supplements the visible captions and the bibliography. The page it
 | `adam-colonial-new-england-map.jpg` | Figure 2.4, left comparison map | “[Map of eastern Massachusetts and vicinity],” 1711, Norman B. Leventhal Map & Education Center, Boston Public Library, via Wikimedia Commons, CC BY 2.0. |
 | `adam-indigenous-territories-map.jpg` | Figure 2.4, right comparison map | Adapted from Lisa Brooks and Jenny Davis, “Map 1. The Indigenous Northeast: A Network of Waterways,” in *The Common Pot* (2008). Reading-derived image; reuse should be reassessed if the project moves beyond its present scholarly and educational context. |
 | `display/new-england-1677-detail.webp` | Landing-page Adam card | Detail of `adam-new-england-map-1677.jpg` (John Foster, 1677; see its row), cropped; shown in grey by the page. CC BY 2.0. Replaced `new-england-map-banner.jpg`, a modern drawn map with no recorded source, which is no longer shown. |
+| `social-preview.jpg` | Share card, the picture shown when the link is sent | Details of `adam-new-england-map-1677.jpg` (John Foster, 1677; CC BY 2.0) and `juan-patricio-map-historical.webp` (Antonio Espinosa, ca. 1910); see their rows. Drawn 14 Dec 2026, Andrew’s pick C. |
 
 ## Juan Patricio
 
