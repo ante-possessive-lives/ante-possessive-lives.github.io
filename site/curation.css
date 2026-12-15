@@ -380,6 +380,8 @@ body:has(.cite-dialog[open]) { overflow: hidden; }
   :root[data-theme="night"] :is(.project-search, .saved-sections, .cite-dialog) { box-shadow: 0 20px 80px #000a; }
 }
 .cite-body .citation-style:first-child { border-top: 0; padding-top: 0; }
+.citation-group { margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--ink-faint); color: var(--ink); font: italic 17px/1.4 var(--font-serif); }
+.citation-group + .citation-style { border-top: 0; padding-top: 10px; }
 
 /* Labels — 17 November 2026. Small labels are set in the reading serif, in the case they are written in,
    instead of tracked capitals. Wording is unchanged; only the setting changes. */

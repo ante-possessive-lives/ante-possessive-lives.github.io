@@ -123,6 +123,13 @@ const start = journey => {
     legs.push({ to: i, path, point: t => ({ x: (1 - t) ** 2 * a.x + 2 * t * (1 - t) * c.x + t * t * b.x, y: (1 - t) ** 2 * a.y + 2 * t * (1 - t) * c.y + t * t * b.y }) });
   }
   const legTo = data.map((d, i) => legs.find(leg => leg.to === i));
+  // A key for the dotted lines, shown while one is on the map (Andrew, 14 Dec 2026).
+  const key = legs.some(leg => leg.path.classList.contains('is-likely')) ? document.createElement('div') : null;
+  if (key) {
+    key.className = 'j-key'; key.setAttribute('aria-hidden', 'true');
+    key.innerHTML = '<svg width="34" height="8" viewBox="0 0 34 8"><path d="M4 4H30"/></svg>Dotted line: a likely route, not recorded';
+    box.append(key);
+  }
 
   const pins = [];
   data.forEach(d => {
@@ -228,6 +235,7 @@ const start = journey => {
       for (let s = 0; s <= steps; s += 1) { const q = leg.point(reach * s / steps); d += `${s ? 'L' : 'M'}${sx(q.x).toFixed(1)} ${sy(q.y).toFixed(1)}`; }
       leg.path.setAttribute('d', d);
     });
+    key?.classList.toggle('is-on', legs.some(leg => leg.path.classList.contains('is-likely') && leg.path.style.display !== 'none' && Number(leg.path.style.opacity) > .3));
     const stop = p - i > .86 ? Math.min(i + 1, data.length - 1) : i;
     const resting = p - i < .1 || p - i > .86;
     pins.forEach(pin => {

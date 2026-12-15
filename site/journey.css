@@ -25,6 +25,9 @@
 .j-lines path { fill: none; stroke: #9c2f3a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .j-lines path.is-past { stroke: #762e37; stroke-width: 2.25; }
 .j-lines path.is-likely { stroke-dasharray: .1 8; }
+.journey .j-key { position: absolute; z-index: 2; left: 20px; top: 20px; display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 14px; background: #fbfaf6; border: 1px solid #282923; color: #282923; font: italic 15px/1.2 var(--font-serif); opacity: 0; transition: opacity 400ms ease; pointer-events: none; }
+.journey .j-key.is-on { opacity: 1; }
+.j-key svg { flex: none; overflow: visible; } .j-key path { fill: none; stroke: #9c2f3a; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: .1 8; }
 .j-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: .0; transition: opacity 400ms ease; will-change: transform; }
 .j-pin.is-ahead { opacity: .45; }
 .j-pin.is-visited { opacity: .85; }

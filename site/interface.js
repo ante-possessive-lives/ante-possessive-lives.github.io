@@ -234,14 +234,19 @@
   };
   const blocksOf = section => [...section.querySelectorAll('p,h2,h3,h4,blockquote,figure,li')].filter(el => !el.closest('.journey,.section-return,.section-sources,.side-vocab-stick,.theory-vocab-stick,.reading-tools') && el.textContent.trim() && el.getClientRects().length);
   const opening = el => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 60);
+  // The story-map stop on screen, while the map fills the window; otherwise null.
+  const currentStop = () => {
+    const journey = document.querySelector('.journey.is-live');
+    const trip = journey?.getBoundingClientRect();
+    if (!trip || !(trip.top < readingLine() && trip.bottom > innerHeight * .6)) return null;
+    return journey.querySelectorAll('.j-stop')[(parseInt(journey.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10) || 1) - 1] || null;
+  };
   const currentPlace = () => {
     const line = readingLine();
     const page = pages.find(([name]) => name === file)[1];
     const links = [...document.querySelectorAll('.nav-group li a[href^="#"]')].filter(link => document.getElementById(link.hash.slice(1)));
-    const journey = document.querySelector('.journey.is-live');
-    const trip = journey?.getBoundingClientRect();
-    if (trip && trip.top < line && trip.bottom > innerHeight * .6) {
-      const stop = journey.querySelectorAll('.j-stop')[(parseInt(journey.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10) || 1) - 1];
+    const stop = currentStop();
+    if (stop) {
       const title = stop.querySelector('h3').cloneNode(true); title.querySelector('.route-stop-date')?.remove();
       return {path:file, id:stop.id, page, label:`Story Map, ${title.textContent.replace(/\s+/g, ' ').trim()}`};
     }
@@ -315,7 +320,11 @@
     applyTheme();
     // The same button waits on the story map's bar and, on phones, in the Contents menu.
     const bar = document.querySelector('.j-bar');
-    if (bar) { const button = document.createElement('button'); button.type = 'button'; button.className = 'save-place'; button.textContent = 'Save my place'; bar.append(button); }
+    if (bar) {
+      // Cite on the bar cites the stop on screen (Andrew, 14 Dec 2026).
+      const cite = document.createElement('button'); cite.type = 'button'; cite.className = 'cite-open'; cite.hidden = true; cite.textContent = 'Cite';
+      const button = document.createElement('button'); button.type = 'button'; button.className = 'save-place'; button.textContent = 'Save my place'; bar.append(cite, button);
+    }
     document.addEventListener('click', event => {
       const button = event.target.closest('.save-place');
       const saved = button && currentPlace();
@@ -537,6 +546,28 @@
       ['MLA', `Kazanjian, David, director. ${work}. U of Pennsylvania, 2026, ${bare}. Accessed ${mlaDate}.`]
     ];
   };
+  // One stop of a story map: its title and date, its number, and its own address.
+  const stopCitations = stop => {
+    const [chicago, mla] = citations();
+    const heading = stop.querySelector('h3').cloneNode(true);
+    const date = heading.querySelector('.route-stop-date')?.textContent.replace(/\s+/g, ' ').trim() || '';
+    heading.querySelector('.route-stop-date')?.remove();
+    const name = heading.textContent.replace(/\s+/g, ' ').trim();
+    const stopTitle = escapeHTML(date ? `${name}, ${date}` : name);
+    const n = [...stop.parentElement.querySelectorAll('.j-stop')].indexOf(stop) + 1;
+    const url = (document.querySelector('link[rel="canonical"]')?.href || location.href.split('#')[0]) + '#' + stop.id;
+    const bare = url.replace(/^https?:\/\//, '');
+    const author = {'adam.html': 'Lipman, Braden. ', 'juan-patricio.html': 'Chavez Hernandez, Gabriela. '}[file] || '';
+    const page = escapeHTML(pages.find(([name]) => name === file)[1]);
+    const work = `<i>${projectTitle}</i>`;
+    const where = `Stop ${n} of the story map on “${page}.”`;
+    const now = new Date();
+    const months = ['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+    return [
+      ['Chicago', `${author}“${stopTitle}.” ${where} In ${work}, directed by David Kazanjian. University of Pennsylvania, 2026. ${url}.`],
+      ['MLA', `${author}“${stopTitle}.” ${where} ${work}, directed by David Kazanjian, U of Pennsylvania, 2026, ${bare}. Accessed ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}.`]
+    ];
+  };
   let citeDialog, citeTrigger;
   const copyCitation = async (html, button) => {
     const holder = document.createElement('div'); holder.innerHTML = html;
@@ -564,9 +595,13 @@
       citeDialog.addEventListener('close', () => citeTrigger?.focus());
     }
     citeTrigger = trigger;
-    citeDialog.querySelector('h2').textContent = file === 'index.html' ? 'Cite this project' : 'Cite this page';
+    const stop = currentStop();
+    citeDialog.querySelector('h2').textContent = file === 'index.html' ? 'Cite this project' : stop ? 'Cite this stop' : 'Cite this page';
     const body = citeDialog.querySelector('.cite-body'); body.replaceChildren();
-    citations().forEach(([style, html]) => {
+    const groups = stop ? [['', stopCitations(stop)], ['The whole page', citations()]] : [['', citations()]];
+    groups.forEach(([heading, list]) => {
+    if (heading) { const label = document.createElement('h3'); label.className = 'citation-group'; label.textContent = heading; body.append(label); }
+    list.forEach(([style, html]) => {
       const block = document.createElement('section'); block.className = 'citation-style';
       const label = document.createElement('h3'); label.textContent = style;
       const text = document.createElement('p'); text.className = 'citation-text'; text.innerHTML = html;
@@ -574,6 +609,7 @@
       copy.setAttribute('aria-label', `Copy the ${style} citation`);
       copy.addEventListener('click', () => copyCitation(html, copy));
       block.append(label, text, copy); body.append(block);
+    });
     });
     const note = document.createElement('p'); note.className = 'citation-note';
     note.textContent = 'The accessed date is today’s. Check the form against the style guide you are following.';
