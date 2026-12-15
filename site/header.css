@@ -1,7 +1,6 @@
 /* Header shared by every page (Andrew, 12 Dec 2026): the boxed wordmark, the menu and a one-line search on deep oxblood. Loaded after combined.css. */
 @font-face { font-family: "Libre Caslon Text"; src: url(fonts/libre-caslon-text-latin-400-normal.woff2) format("woff2"); font-display: swap; }
 :root { --bar: #6b2a33; --on-bar: #fbf7ee; }
-@media screen { :root[data-theme="night"] { --bar: #4a1f26; } }
 
 /* The mark: an A, a rule, and the name (Andrew, 14 Dec 2026, after Enslaved.org's E). The A is the one on the tab icon. */
 .mark { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-bar); text-decoration: none; white-space: nowrap; }
@@ -98,8 +97,6 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
   html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell .case-opening { font-size: calc(16px * var(--grow)); }
   html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell .j-card p { font-size: calc(17px * var(--grow)); }
   html:is([data-reading-size="large"], [data-reading-size="larger"]) body .article-shell :is(.j-card figcaption, .figure-caption, .theory-figure > figcaption, .figure-source, .map-credit, .vocab-term-label, .vocab-tooltip-definition) { font-size: calc(15px * var(--grow)) !important; }
-  /* The Maní map's credit, at night. */
-  :root[data-theme="night"] .map-credit { color: var(--ink); }
 }
 /* Key terms stacked in one column carry no line between columns. */
 @media (max-width: 640px) { .side-vocab-stick .vocab-term.vocab-term.vocab-term, .theory-vocab-stick .vocab-term.vocab-term.vocab-term { border-right: 0 !important; } }

@@ -201,17 +201,6 @@
     caption.append(tools);
   });
 
-  // Reading theme: the reader's saved choice, otherwise the device setting. The page <head> applies it before first paint.
-  const darkQuery = matchMedia('(prefers-color-scheme: dark)');
-  const themeChoice = () => { const value = storage.get('theme'); return value === 'paper' || value === 'night' ? value : 'device'; };
-  const applyTheme = () => {
-    const choice = themeChoice();
-    document.documentElement.dataset.theme = choice === 'device' ? (darkQuery.matches ? 'night' : 'paper') : choice;
-    document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === choice)));
-  };
-  darkQuery.addEventListener?.('change', applyTheme);
-  addEventListener('storage', event => { if (event.key === 'ante-lives.theme') applyTheme(); });
-  applyTheme();
 
   // Reading preferences and saved places stay on the reader's own device.
   const setReadingSize = size => {
@@ -300,7 +289,7 @@
   if (articleHeader) {
     const tools = document.createElement('div');
     tools.className = 'reading-tools';
-    tools.innerHTML = '<details class="reading-settings"><summary title="Reading settings: text size and appearance"><span class="reading-settings-glyph" aria-hidden="true">Aa</span><span class="reading-settings-name">Reading settings</span></summary><div class="reading-options"><fieldset><legend>Text size</legend><div class="text-size-options"><button type="button" data-text-size="standard">Standard</button><button type="button" data-text-size="large">Large</button><button type="button" data-text-size="larger">Larger</button></div></fieldset><fieldset><legend>Appearance</legend><div class="text-size-options theme-options"><button type="button" data-theme-choice="paper">Paper</button><button type="button" data-theme-choice="night">Night</button><button type="button" data-theme-choice="device">Device</button></div></fieldset><button type="button" class="clear-place">Clear saved place</button><p>Preferences and saved places stay on this device.</p></div></details><div class="place-tools"><a class="resume-link" hidden>Resume saved place</a><button type="button" class="cite-open" hidden>Cite</button><button type="button" class="save-place">Save my place</button></div><p class="reading-status" role="status"></p>';
+    tools.innerHTML = '<details class="reading-settings"><summary title="Reading settings: text size"><span class="reading-settings-glyph" aria-hidden="true">Aa</span><span class="reading-settings-name">Reading settings</span></summary><div class="reading-options"><fieldset><legend>Text size</legend><div class="text-size-options"><button type="button" data-text-size="standard">Standard</button><button type="button" data-text-size="large">Large</button><button type="button" data-text-size="larger">Larger</button></div></fieldset><button type="button" class="clear-place">Clear saved place</button><p>Preferences and saved places stay on this device.</p></div></details><div class="place-tools"><a class="resume-link" hidden>Resume saved place</a><button type="button" class="cite-open" hidden>Cite</button><button type="button" class="save-place">Save my place</button></div><p class="reading-status" role="status"></p>';
     articleHeader.after(tools);
     const measureTools = () => document.documentElement.style.setProperty('--reading-tools-height', `${Math.ceil(tools.getBoundingClientRect().height)}px`);
     if ('ResizeObserver' in window) new ResizeObserver(measureTools).observe(tools);
@@ -312,12 +301,6 @@
       storage.set('text-size', button.dataset.textSize);
       tools.querySelector('.reading-status').textContent = `${button.textContent} text selected.`;
     }));
-    tools.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
-      if (button.dataset.themeChoice === 'device') storage.remove('theme'); else storage.set('theme', button.dataset.themeChoice);
-      applyTheme();
-      tools.querySelector('.reading-status').textContent = `${button.textContent} appearance selected.`;
-    }));
-    applyTheme();
     // The same button waits on the story map's bar and, on phones, in the Contents menu.
     const bar = document.querySelector('.j-bar');
     if (bar) {

@@ -31,8 +31,8 @@
 .chapter-menu .global-nav a:is(:hover,:focus-visible,[aria-current="page"])::after { transform: scaleX(1); }
 .chapter-menu a:focus-visible, .chapter-menu summary:focus-visible { outline-color: var(--nav-paper) !important; outline-offset: -2px; }
 .section-rail { background: #ede9de; }
-/* The rail's faint labels sit on a darker paper, so they take a slightly darker ink to stay above 4.5:1. */
-:root:not([data-theme="night"]) .section-rail :is(.rail-kicker, .rail-source-link) { color: #5c5c53; }
+/* The rail's faint labels sit on a darker paper, so they take a slightly darker ink to stay above 4.5:1. (:root:root keeps the weight the rule had before night mode was removed.) */
+:root:root .section-rail :is(.rail-kicker, .rail-source-link) { color: #5c5c53; }
 @media (min-width: 901px) { .section-rail { top: var(--masthead); height: calc(100svh - var(--masthead)); } }
 .nav-group li a {
   background-image: linear-gradient(var(--section-accent,var(--seal-wax)),var(--section-accent,var(--seal-wax)));
@@ -346,39 +346,6 @@ body:has(.cite-dialog[open]) { overflow: hidden; }
 }
 @media print { .landing-colophon .colophon-tools, .cite-dialog { display: none !important; } }
 
-/* Night: the same edition on dark paper. Screen only, so printing always uses paper.
-   Archival images keep their own tones; only the wells around them darken. */
-@media screen {
-  :root[data-theme="night"] {
-    color-scheme: dark;
-    --paper: #1b1a17; --paper-soft: #22211d; --paper-deep: #2a2924;
-    --ink: #e9e4d8; --ink-soft: #c2bcae; --ink-faint: #a29c8d;
-    --rule: #3b3933; --seal-wax: #d99a9e;
-    --england: #a3b99f; --yucatan: #9bb3c4;
-    --nav-ink: #3f1d23; --nav-paper: #f1e9dc;
-  }
-  :root[data-theme="night"] body { background: var(--paper); color: var(--ink); }
-  :root[data-theme="night"] .section-rail { background: #201f1b; }
-  :root[data-theme="night"] :is(.study-image-link, .chapter-source-art, .case-banner, .hero-image-link) { background: #2a2924; }
-  :root[data-theme="night"] :is(.study-image-link, .chapter-source-art) img { mix-blend-mode: normal; }
-  :root[data-theme="night"] ::selection { background: #5a4a2c; color: var(--ink); }
-  :root[data-theme="night"] .search-results mark { background: #5a4a2c; box-shadow: 0 1px 0 #b49259; }
-  :root[data-theme="night"] .text-size-options button[aria-pressed="true"],
-  :root[data-theme="night"] :is(.skip-link, .download-btn:hover) { color: #1b1a17 !important; }
-  /* Panels that stay dark in both themes keep light lettering (their paper-coloured text would vanish). */
-  :root[data-theme="night"] :is(.side-vocab-stick, .theory-vocab-stick) .vocab-tooltip,
-  :root[data-theme="night"] .vocab-tooltip-definition,
-  :root[data-theme="night"] .page-theory .cycle-center strong { color: #f1ece0; }
-  :root[data-theme="night"] :is(.side-vocab-stick, .theory-vocab-stick) .vocab-tooltip { background: #2f3a33; box-shadow: 0 10px 35px #0008; }
-  :root[data-theme="night"] :is(.editorial-reference, .storymap-fallback, .theft-model-recursive) { background: #24231f; }
-  :root[data-theme="night"] :is(.ante-hub, .cycle-center), :root[data-theme="night"] :is(.ante-hub, .cycle-center) * { color: #f1ece0; }
-  :root[data-theme="night"] .excerpt-note { color: var(--ink-faint) !important; }
-  :root[data-theme="night"] .figure-source { background: transparent; }
-  :root[data-theme="night"] .comparison-slider { background: #2a2924; }
-  :root[data-theme="night"] .comparison-handle { background: #7d3a42; }
-  :root[data-theme="night"] :is(.archive-symbol, .project-symbol) { filter: brightness(1.9) saturate(.85); }
-  :root[data-theme="night"] :is(.project-search, .saved-sections, .cite-dialog) { box-shadow: 0 20px 80px #000a; }
-}
 .cite-body .citation-style:first-child { border-top: 0; padding-top: 0; }
 .citation-group { margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--ink-faint); color: var(--ink); font: italic 17px/1.4 var(--font-serif); }
 .citation-group + .citation-style { border-top: 0; padding-top: 10px; }
