@@ -260,13 +260,30 @@ const start = journey => {
     prev.disabled = stop === 0; next.disabled = stop === data.length - 1;
   };
 
+  /* A leap: the land being left is kept as a still picture over the map until the next place has drawn, then dissolves. */
+  let sheet = null; let due = 0; let inView = false;
+  const lift = () => {
+    clearTimeout(due); map?.off('idle', lift);
+    if (!sheet) return;
+    const old = sheet; sheet = null;
+    old.animate({ opacity: [1, 0] }, { duration: 500, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => old.remove());
+  };
+  const turn = () => {
+    if (!map || !inView || !box.classList.contains('is-drawn')) return;
+    if (!sheet) {
+      map.redraw(); const gl = map.getCanvas();
+      const copy = document.createElement('canvas'); copy.width = gl.width; copy.height = gl.height; copy.getContext('2d').drawImage(gl, 0, 0);
+      sheet = document.createElement('div'); sheet.className = 'j-sheet'; sheet.append(copy); box.append(sheet);
+    }
+    clearTimeout(due); map.off('idle', lift); map.once('idle', lift); due = setTimeout(lift, 700);
+  };
   const frame = now => {
     const aim = where();
     if (!Number.isFinite(p)) p = aim;
     const gap = aim - p;
     if (Math.abs(gap) > 2.2 || still.matches) {
       // A leap (a link, the scroll bar): cut to the new place instead of racing through the rest.
-      if (Math.abs(gap) > .3) { box.classList.remove('is-cut'); void box.offsetWidth; box.classList.add('is-cut'); }
+      if (Math.abs(gap) > .3 && !still.matches) turn();
       p = still.matches ? Math.round(aim) : aim;
     } else if (flights[Math.min(Math.floor(p), data.length - 1)].same && Math.floor(aim) !== Math.floor(p)) p = aim;
     else p += gap * (1 - Math.exp(-clamp(now - before, 0, 50) / 130)); // take the steps out of a mouse wheel
@@ -274,6 +291,7 @@ const start = journey => {
     before = now;
     hold();
     draw();
+    const seen = box.getBoundingClientRect(); inView = seen.bottom > 0 && seen.top < innerHeight;
     if (p !== aim && !(still.matches)) requestAnimationFrame(frame); else running = false;
   };
   const wake = () => { if (running) return; running = true; before = performance.now(); requestAnimationFrame(frame); };
@@ -370,7 +388,7 @@ const start = journey => {
     console.warn('Story map:', error.message);
     refit.disconnect();
     removeEventListener('scroll', wake); removeEventListener('hashchange', toStop);
-    map?.remove(); map = null;
+    clearTimeout(due); sheet?.remove(); sheet = null; map?.remove(); map = null;
     const at = data[Math.min(Math.floor(p), data.length - 1)].card;
     const inside = depth() > 0 && journey.getBoundingClientRect().bottom > 0;
     const was = at.getBoundingClientRect().top;
@@ -383,7 +401,7 @@ const start = journey => {
     map = it;
     draw();
     await mapData(it);
-    box.classList.add('is-ready');
+    box.classList.add('is-ready'); whenDrawn(it, () => box.classList.add('is-drawn'));
   };
   // The map and its data are fetched only for readers who come within two screens of it.
   const near = new IntersectionObserver(entries => {
@@ -394,6 +412,13 @@ const start = journey => {
   near.observe(journey);
 };
 
+/* Once the map has drawn, or two seconds after its first piece arrives, whichever comes first. */
+export const whenDrawn = (gl, then) => {
+  let told = false; const tell = () => { if (!told) { told = true; then(); } };
+  gl.once('idle', tell);
+  const piece = e => { if (e.tile?.state !== 'loaded') return; gl.off('data', piece); setTimeout(tell, 2000); };
+  gl.on('data', piece);
+};
 export { STYLE, flatten, unflatten, mapData }; // the home page (home-maps.js) draws the same map
 
 const canDraw = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };

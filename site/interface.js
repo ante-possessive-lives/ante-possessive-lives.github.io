@@ -121,7 +121,7 @@
     }
   });
 
-  const goToHash = (hash, updateHistory = true, smooth = true) => {
+  const goToHash = async (hash, updateHistory = true, smooth = true) => {
     let id;
     try { id = decodeURIComponent(hash.replace(/^#/, '')); } catch { return; }
     const target = document.getElementById(id);
@@ -138,6 +138,13 @@
     if (getComputedStyle(scrollTarget.closest('.side-vocab-stick,.theory-vocab-stick') || scrollTarget).position === 'sticky') return;
     term?.classList.remove('opens-up'); // the word is brought to the top, with room below it
     const glide = smooth && !reducedMotion();
+    if (glide) { // far away: go there at once, stop half a screen short, and glide the rest
+      const far = scrollTarget.getBoundingClientRect().top;
+      if (Math.abs(far) > innerHeight * 2) {
+        scrollBy({top: far - Math.sign(far) * innerHeight * .5, behavior: 'instant'});
+        await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))); // let this jump's own scrollend pass
+      }
+    }
     scrollTarget.scrollIntoView({behavior: glide ? 'smooth' : 'instant', block: 'start'});
     // Pictures met on the way can push the target down: settle on it when the glide ends, unless the reader has moved.
     if (glide && 'onscrollend' in window) {
@@ -155,6 +162,13 @@
     if (compact.matches && link.closest('.contents-disclosure')) link.closest('details').open = false;
     goToHash(link.hash);
   }));
+  document.addEventListener('click', event => { // the phone's Contents links are made after this script and take the same way
+    const link = event.target.closest('.band-here a[href^="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+    event.preventDefault(); goToHash(link.hash);
+  });
+  // The few pictures on a reading page are fetched as soon as it has loaded, so they are there before the reader is.
+  addEventListener('load', () => document.querySelectorAll('.article-shell .card figure img[loading="lazy"]').forEach(img => { if (!img.closest('.journey')) img.loading = 'eager'; }));
   addEventListener('popstate', () => { if (leaveViewer()) return; if (location.hash) goToHash(location.hash, false, false); });
   addEventListener('hashchange', () => { if (location.hash) goToHash(location.hash, false, false); });
   if (location.hash) requestAnimationFrame(() => goToHash(location.hash, false, false));

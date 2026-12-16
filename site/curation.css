@@ -303,11 +303,10 @@ h1, h2, h3, .entry-title, .entry-location, .study-title, .search-results strong,
 .article-shell p, .entry-description, .figure-caption, .citation-entry p, .landing-hero .subtitle { text-wrap: pretty; }
 ::selection { background: #e7d9b5; color: var(--ink); }
 
-/* Moving between chapters: the masthead holds still while the page beneath cross-fades. */
+/* Moving between chapters: the masthead holds still (motion.css says how the page changes). */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .site-masthead { view-transition-name: masthead; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 }
 
 

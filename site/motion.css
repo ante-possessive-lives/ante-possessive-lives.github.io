@@ -1,0 +1,60 @@
+/* Motion (Andrew's ask, 15 Dec 2026). Ante moves as its maps do: by the reader's own scroll.
+   A section opens: its line is drawn, and its heading and first paragraph come up to it as one sheet, 24px, never faded.
+   All other reading text is still. Archival pictures come up from .6 to full strength, and are full once wholly in view.
+   Timed, once each: first map 1000ms; map cut 500ms; page to page 250ms; phone Contents and enlarged picture 250ms; Home trips 3s at most.
+   Reduced motion, print or an older browser: everything still. */
+
+/* Reading pages. Place and strength depend only on where the page is, so nothing can be left half shown. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-range: entry-crossing 0% entry-crossing min(100%, 35svh)) and (timeline-scope: --opens) {
+    /* Label, heading and first paragraph share the heading's timeline, or they drift apart. */
+    .article-shell .card, .adam-media-heading, .page-patricio .embedded-storymap { timeline-scope: --opens; }
+    .article-shell .card > h2, .adam-media-heading > h2, .page-patricio .embedded-storymap > h2 { view-timeline: --opens block; }
+    :is(.article-shell .card, .adam-media-heading, .page-patricio .embedded-storymap) > :is(.badge, h2, h2 + p, h2 + h3, h2 + h3 + p, h2 + blockquote, h2 + blockquote + .patricio-quote-attribution) {
+      animation: ante-settle ease-in-out backwards; animation-timeline: --opens; animation-range: entry-crossing 0% entry-crossing calc(0% + 28svh); }
+    /* Diagrams made of words: one sheet. Not the ones that are link targets. */
+    .article-shell .card > figure.theory-figure:not([id], .theory-map-figure) {
+      animation: ante-settle ease-in-out backwards; animation-timeline: view(); animation-range: entry-crossing 0% entry-crossing calc(0% + 28svh); }
+    .article-shell .card figure img:not(.comparison-image), .article-shell .comparison-slider {
+      animation: ante-ink ease-in-out backwards; animation-timeline: view(); animation-range: entry-crossing 0% entry-crossing min(100%, 35svh); }
+    .article-shell .card { position: relative; } .article-shell .card:not(:last-child) { border-bottom-color: transparent !important; }
+    .article-shell .card:not(:last-child)::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--rule); transform-origin: left;
+      animation: ante-rule ease-in-out backwards; animation-timeline: view(); animation-range: entry-crossing 0% entry-crossing calc(0% + 34svh); }
+  }
+}
+@keyframes ante-settle { from { translate: 0 24px; } }
+@keyframes ante-ink { from { opacity: .6; } }
+@keyframes ante-rule { from { scale: 0 1; } }
+/* A picture still on its way holds its place in cream. */
+.article-shell .card figure img, .j-card img, .d-card img { background: #ede8dc; }
+
+/* The maps: pins and line stand first, then the land and sea come up under them, once. */
+.j-sheet { position: absolute; inset: 0; z-index: 3; background: #efebdf; } .j-sheet canvas { width: 100%; height: 100%; } /* journey.js: the place being left, held until the next has drawn */
+@media (prefers-reduced-motion: no-preference) {
+  .j-gl canvas, .d-gl canvas { opacity: 0; transition: opacity 1000ms ease-in-out; } .is-drawn :is(.j-gl, .d-gl) canvas { opacity: 1; }
+  .d-gl { opacity: 1 !important; transition: none; }
+}
+
+/* Between pages: the old one leaves, then the new one comes; the oxblood band holds still. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition { background: #f5f3eb; }
+  .r-open { view-transition-name: masthead; }
+  ::view-transition-old(root) { animation: 110ms ease both ante-leave; mix-blend-mode: normal; }
+  ::view-transition-new(root) { animation: 160ms ease 90ms both ante-come; mix-blend-mode: normal; }
+  ::view-transition-old(masthead) { animation: 250ms ease-in-out both ante-rollup; mix-blend-mode: normal; }
+  ::view-transition-new(masthead) { animation: 250ms ease both ante-come; mix-blend-mode: normal; }
+  .image-viewer[open] { animation: ante-come 250ms ease; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) { .chapter-menu[open] .band-menu { animation: ante-unroll 250ms ease-in-out; } }
+@keyframes ante-leave { to { opacity: 0; } }
+@keyframes ante-come { from { opacity: 0; } }
+@keyframes ante-rollup { from { clip-path: inset(0 0 -100vh); } to { clip-path: inset(0); } }
+@keyframes ante-unroll { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0 0 -40px); } }
+
+/* Landing: the search row and the reading bar keep their height until the scripts bring them, so the page does not drop. */
+@media screen and (scripting: enabled) {
+  .h-search[hidden] { display: block; visibility: hidden; }
+  .article-shell > .archive-section > header + .theory-reading-layout { border-top: 70px solid transparent; }
+}
+@media screen and (scripting: enabled) and (max-width: 900px) { .article-shell > .archive-section > header + .theory-reading-layout { border-top-width: 73px; } }
+@media screen and (scripting: enabled) and (max-width: 640px) { .article-shell > .archive-section > header + .theory-reading-layout { border-top-width: 77px; } }
