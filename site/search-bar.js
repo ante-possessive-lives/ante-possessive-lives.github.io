@@ -31,7 +31,8 @@
     status.textContent = found.length ? `${found.length} ${found.length === 1 ? 'result' : 'results'}${found.length > 20 ? ', showing the first 20' : ''}` : 'No matches. Try a name, place, or shorter phrase.';
     panel.hidden = false; panel.scrollTop = 0;
   };
-  input.addEventListener('input', () => { CSS.highlights?.delete('found'); show(); }); // a new search: the last one's marks go input.addEventListener('focus', () => { if (input.value) show(); });
+  input.addEventListener('input', () => { CSS.highlights?.delete('found'); show(); }); // a new search: the last one's marks go
+  input.addEventListener('focus', () => { if (input.value) show(); });
   form.addEventListener('submit', async ev => { ev.preventDefault(); delete input.dataset.backTo; await show(); list.querySelector('a')?.click(); });
   form.addEventListener('keydown', ev => {
     const links = [...list.querySelectorAll('a')], i = links.indexOf(document.activeElement);
