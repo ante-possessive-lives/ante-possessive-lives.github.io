@@ -116,7 +116,7 @@
     const details = document.activeElement?.closest('details');
     if (details?.open && details.matches('.reading-settings,.chapter-menu,.contents-disclosure')) {
       details.open = false;
-      details.querySelector('summary').focus();
+      details.querySelector('summary').focus({preventScroll: true});
       event.preventDefault();
     }
   });

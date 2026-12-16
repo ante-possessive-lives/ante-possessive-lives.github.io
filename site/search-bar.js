@@ -32,15 +32,22 @@
     panel.hidden = false; panel.scrollTop = 0;
   };
   input.addEventListener('input', show); input.addEventListener('focus', () => { if (input.value) show(); });
-  form.addEventListener('submit', async ev => { ev.preventDefault(); await show(); list.querySelector('a')?.click(); });
+  form.addEventListener('submit', async ev => { ev.preventDefault(); delete input.dataset.backTo; await show(); list.querySelector('a')?.click(); });
   form.addEventListener('keydown', ev => {
     const links = [...list.querySelectorAll('a')], i = links.indexOf(document.activeElement);
-    if (ev.key === 'Escape') { ev.preventDefault(); close(); input.focus(); close(); }
+    if (ev.key === 'Escape') {
+      ev.preventDefault(); close();
+      // Opened from the phone Contents menu: go back to where the reader was (curation.js).
+      const back = input.dataset.backTo; delete input.dataset.backTo;
+      if (back) { scrollTo({ top: Number(back), behavior: 'instant' }); (document.querySelector('.chapter-menu summary') || input).focus({ preventScroll: true }); }
+      else input.focus();
+      close();
+    }
     if (!panel.hidden && ev.key === 'ArrowDown') { ev.preventDefault(); links[Math.min(i + 1, links.length - 1)]?.focus(); }
     if (!panel.hidden && ev.key === 'ArrowUp' && i >= 0) { ev.preventDefault(); (links[i - 1] || input).focus(); }
   });
   list.addEventListener('click', ev => {
-    const a = ev.target.closest('a'); close();
+    const a = ev.target.closest('a'); close(); delete input.dataset.backTo;
     if (!a || !a.hash || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     // Tell the page which words were searched, so that it can mark them where the result opens (interface.js).
     const found = { hash: a.hash, tokens: fold(input.value.trim()).split(/\s+/) };

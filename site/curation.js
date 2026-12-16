@@ -185,7 +185,7 @@
     // Search and Cite sit at the top of a long page; the bar keeps them within reach.
     [['.h-search input','Search the project'],['.cite-open','Cite this page']].forEach(([selector,words]) => {
       const source=document.querySelector(selector); if(!source) return;
-      const item=document.createElement('button'); item.type='button'; item.textContent=words; item.addEventListener('click',() => { menu.open=false; if(source.matches('input')) { scrollTo({top:0,behavior:'instant'}); source.focus(); } else source.click(); }); here.append(item);
+      const item=document.createElement('button'); item.type='button'; item.textContent=words; item.addEventListener('click',() => { menu.open=false; if(source.matches('input')) { source.dataset.backTo=String(Math.round(scrollY)); scrollTo({top:0,behavior:'instant'}); source.focus(); } else source.click(); }); here.append(item);
     });
     if(document.querySelector('.reading-tools')) { const save=document.createElement('button'); save.type='button'; save.className='save-place'; save.textContent='Save my place'; here.append(save); }
     document.documentElement.classList.add('one-menu'); // Phones: Contents lists this page's sections, so the second menu is not shown.
