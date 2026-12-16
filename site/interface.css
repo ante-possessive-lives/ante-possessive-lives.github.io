@@ -474,6 +474,7 @@ a.section-link:hover, a.section-link.is-copied { color: var(--seal-wax); }
 .figure-link-tools { display: flex; justify-content: flex-end; }
 .reading-tools { position: sticky; top: var(--masthead); z-index: 35; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 7px 0 10px; margin: -16px 0 32px; border-bottom: 1px solid var(--rule); background: var(--paper); }
 html:has(.reading-tools) { scroll-padding-top: calc(var(--masthead) + var(--reading-tools-height, 54px) + 28px); }
+.reading-tools :is(button, a, summary) { scroll-margin-block: calc(-1 * (var(--reading-tools-height, 54px) + 28px)) calc(var(--reading-tools-height, 54px) + 28px); } /* the bar's own buttons are never hidden by it: Tab onto them does not move the page */
 .article-shell .side-vocab-stick, .article-shell .theory-vocab-stick { top: min(calc(var(--masthead) + var(--reading-tools-height, 54px) + 28px), calc(100svh - var(--terms-height, 0px) - 12px)); } /* on a short screen the list moves up until its last word shows */
 @media screen and (min-width: 1151px) and (max-height: 760px) { .article-shell :is(.side-vocab-stick, .theory-vocab-stick) .vocab-term { padding-block: 8px; } } /* short laptop screens: the whole list, under the reading bar */
 @media screen and (min-width: 1151px) { .vocab-term.definition-open .vocab-tooltip { margin-top: var(--lift, 0px); } }

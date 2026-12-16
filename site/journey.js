@@ -419,7 +419,7 @@ export const whenDrawn = (gl, then) => {
   const piece = e => { if (e.tile?.state !== 'loaded') return; gl.off('data', piece); setTimeout(tell, 2000); };
   gl.on('data', piece);
 };
-export { STYLE, flatten, unflatten, mapData }; // the home page (home-maps.js) draws the same map
+export { STYLE, flatten, unflatten, mapData, NAMES, name }; // the home page (home-maps.js) draws the same map
 
 const canDraw = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 if (canDraw() && 'ResizeObserver' in window) document.querySelectorAll('.journey').forEach(start);

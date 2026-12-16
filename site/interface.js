@@ -310,7 +310,7 @@
     link.textContent = `Continue reading: ${saved.page} · ${saved.label}`;
     const clear = document.createElement('button');
     clear.type = 'button'; clear.textContent = 'Clear saved place';
-    clear.addEventListener('click', () => { storage.remove('place'); bar.remove(); announce('Saved place cleared.'); });
+    clear.addEventListener('click', () => { storage.remove('place'); bar.remove(); const maps = document.getElementById('maps'); if (maps) { maps.tabIndex = -1; maps.focus({preventScroll: true}); } announce('Saved place cleared.'); });
     bar.append(link, clear);
     topline.after(bar);
   };
@@ -512,7 +512,7 @@
       search.querySelector('.search-close').addEventListener('click', () => search.close());
       search.addEventListener('click', event => { if (event.target === search) search.close(); });
       search.addEventListener('close', () => { if (restoreSearchFocus) lastSearchTrigger?.focus({preventScroll: true}); });
-      search.querySelector('input').addEventListener('input', () => { clearTimeout(queryTimer); queryTimer = setTimeout(renderResults, 90); });
+      search.querySelector('input').addEventListener('input', () => { CSS.highlights?.delete('found'); clearTimeout(queryTimer); queryTimer = setTimeout(renderResults, 90); });
       search.querySelector('input').addEventListener('keydown', async event => {
         if (event.key === 'Escape') {
           event.preventDefault(); event.stopPropagation(); search.close(); return;
@@ -655,7 +655,11 @@
       document.body.append(viewer);
       viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
       viewer.querySelector('.viewer-zoom').addEventListener('click', event => {
+        // Zoom always enlarges: at least the file's own size, and at least 1.6 times the fitted view (a small file would otherwise shrink).
+        const full = viewer.querySelector('.viewer-stage img');
+        const fit = Math.min(full.clientWidth / full.naturalWidth, full.clientHeight / full.naturalHeight) || 1;
         const enlarged = viewer.querySelector('.viewer-stage').classList.toggle('is-zoomed');
+        full.style.width = enlarged && full.naturalWidth ? `${Math.round(Math.max(full.naturalWidth, full.naturalWidth * fit * 1.6))}px` : '';
         event.target.textContent = enlarged ? 'Fit image −' : 'Zoom in +'; event.target.setAttribute('aria-pressed', String(enlarged));
       });
       viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
@@ -669,7 +673,7 @@
     full.src = img.currentSrc || img.src;
     if (full.src !== img.src) { const original = new Image(); original.onload = () => { if (full.alt === img.alt) full.src = img.src; }; original.src = img.src; }
     viewer.querySelector('.viewer-original').href = img.src;
-    viewer.querySelector('.viewer-stage').classList.remove('is-zoomed');
+    viewer.querySelector('.viewer-stage').classList.remove('is-zoomed'); full.style.width = '';
     viewer.querySelector('.viewer-stage').scrollTop = 0; viewer.querySelector('.viewer-stage').scrollLeft = 0;
     viewer.querySelector('.viewer-zoom').textContent = 'Zoom in +'; viewer.querySelector('.viewer-zoom').setAttribute('aria-pressed', 'false'); viewer.showModal();
     if (!viewerEntry) { history.pushState(null, '', location.href); viewerEntry = true; }

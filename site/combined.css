@@ -68,6 +68,8 @@ html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { color:
   html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { font-size: 38px; }
   /* The reading tools and the links at the end share the header's edges. */
   html body .article-shell :is(.reading-tools, .page-sequence) { margin-inline: 18px; }
+  /* The bar's paper also covers the strip of text beside it, which shows between 1151 and about 1293px. */
+  html body .article-shell .reading-tools { box-shadow: -18px 0 0 var(--paper); }
 }
 html body .prior-contributor-simple h3 { font-size: 26px; line-height: 1.05; }
 /* On tablets a source group's heading sits above its entries, not in a narrow column beside them. */
