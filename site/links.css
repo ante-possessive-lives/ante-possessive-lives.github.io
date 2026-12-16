@@ -1,0 +1,77 @@
+/* Links, menu and buttons: one behaviour for everything that leads somewhere, in the site's own colours and type.
+   Text that leads somewhere rests on a faint line; names and the menu rest on none. Point at it, tab to it or press it, and a 1px line draws from its middle to its ends.
+   The menu's line sits 7px under the words; the page you are on keeps a 2px one. Buttons are flat and dim a little. Tabbing shows a 2px outline, 3px clear.
+   Reduced motion: the line is simply there. Loaded last. */
+:root { --drawn: 0%; --line: var(--seal-wax); --rest: transparent; --thick: 1px; --at: 100%; } /* --at: how far down its box a line sits */
+@media (hover: hover) { :is(a, button):not(:disabled):hover { --drawn: 100%; } }
+:is(a, button):not(:disabled):is(:focus-visible, :active), .vocab-term.definition-open { --drawn: 100%; }
+
+@media screen {
+  /* Nothing swells under the pointer any more; the line is the answer. */
+  body:not(#_) :is(a, button, summary) { --hover-zoom: none; --press-zoom: none; }
+  body:not(#_) .vocab-term .vocab-term-label { scale: none; }
+  body:not(#_) .vocab-term:is(:hover, :focus, .definition-open) { background: transparent !important; box-shadow: none !important; }
+
+  /* Every line is the same line. */
+  body:not(#_) :is(
+    main :is(p, li, figcaption, .figure-source, .primary-record-link, .citation-entry) a:not(.section-link, .download-btn), .contributor-card h3 a:not(.contributor-signature-link), .chapter-source-plate figcaption a,
+    .section-sources a, .section-return a, .r-source a, .d-more a, .missing-links a, .resume-notice :is(a, button),
+    .reading-tools :is(.cite-open, .save-place, .clear-place, .resume-link), .colophon-tools button, .enlarge-image, .j-bar > :is(button, a), .j-bar .j-open p,
+    .viewer-bar :is(button, a), .search-close,
+    .r-entry .r-name, .mark .m-name > span, .page-sequence a span, #h-results a strong, .search-results a strong, .saved-list a, .study-title, .back-btn, .rail-source-link,
+    .vocab-term-label, .maplibregl-ctrl-attrib a, .d-name, .d-who strong, .j-list button > span:first-child, .global-nav a, .r-bar nav > *) {
+    text-decoration: none;
+    background: linear-gradient(var(--line), var(--line)) 50% var(--at) / var(--drawn) var(--thick) no-repeat content-box border-box,
+      linear-gradient(var(--rest), var(--rest)) 50% var(--at) / 100% 1px no-repeat content-box border-box !important;
+    transition: background-size .5s cubic-bezier(.2, .7, .2, 1), color .2s ease;
+  }
+  /* Text that leads somewhere: the faint line at rest. */
+  body:not(#_) :is(
+    main :is(p, li, figcaption, .figure-source, .primary-record-link, .citation-entry) a:not(.section-link, .download-btn), .chapter-source-plate figcaption a,
+    .section-sources a, .section-return a, .r-source a, .d-more a, .missing-links a, .resume-notice :is(a, button),
+    .reading-tools :is(.cite-open, .save-place, .clear-place, .resume-link), .colophon-tools button, .enlarge-image, .j-bar > :is(button, a):not(.j-open), .j-bar .j-open p,
+    .viewer-bar :is(button, a), .search-close) { --rest: color-mix(in srgb, currentColor 32%, transparent); }
+  /* One line of words centred in a taller button: the line follows the words, not the button's foot. */
+  body:not(#_) :is(.reading-tools :is(.cite-open, .save-place, .clear-place, .resume-link), .resume-notice button, .colophon-tools button, .j-bar > :is(button, a), .viewer-bar :is(button, a), .search-close, .enlarge-image) { --at: calc(50% + .78em); border-bottom-color: transparent; }
+  body:not(#_) .j-bar > .j-open { background: none !important; }
+  body:not(#_) .j-bar button:disabled { --rest: transparent; }
+  /* Names on lines of their own: as wide as the words. */
+  body:not(#_) :is(.r-entry .r-name, .mark .m-name > span, .page-sequence a span, .back-btn, .rail-source-link, .missing-links a, .vocab-term-label, .saved-list a) { width: fit-content; }
+  body:not(#_) .page-sequence a:last-child span { margin-left: auto; }
+  body:not(#_) .d-name { --at: calc(50% + .33em + 7px); }
+
+  /* The menu: 7px under the words; 2px for the page you are on. */
+  body:not(#_) :is(.global-nav a, .r-bar nav > *, .mark .m-name > span) { --line: var(--on-bar); }
+  body:not(#_) :is(.global-nav a, .r-bar nav > *) { --at: calc(50% + .33em + 7px); }
+  body:not(#_) :is(.global-nav a, .r-bar nav > *)::after { content: none; }
+  body:not(#_) .global-nav a:is(.active, [aria-current="page"]) { --drawn: 100%; --thick: 2px; }
+  /* The side list keeps its ruled rows: the line draws along the rule, from the middle. */
+  body:not(#_) .nav-group li a { background-position: center bottom; background-size: var(--drawn) 1px; transition: background-size .5s cubic-bezier(.2, .7, .2, 1), color .2s ease; }
+  body:not(#_) .nav-group li a[aria-current="location"] { --drawn: 100%; }
+
+  /* Buttons that are boxes or pictures: flat, and a little dimmer under the pointer. */
+  body:not(#_) :is(.download-btn, .citation-copy, .text-size-options button, .d-views button, .maplibregl-ctrl-group button) { border-radius: 0; box-shadow: none; transform: none; transition: opacity .2s ease; }
+  body:not(#_) .download-btn:is(:hover, :focus-visible) { background: transparent; color: var(--ink) !important; border-color: var(--rule); }
+  body:not(#_) .d-stage .d-views > button:is(:hover, :focus-visible) { background: #fbf7ee; color: #6b2a33 !important; text-decoration: none; }
+  body:not(#_) .d-stage .maplibregl-ctrl-group button:hover { background-color: #fbf7ee; }
+  body:not(#_) :is(.download-btn, .citation-copy, .text-size-options button, .d-views button, .maplibregl-ctrl-group button, .bookmark-open, .bookmark-action, .section-link, .contributor-signature-link, .reading-settings > summary):is(:active, :focus-visible) { opacity: .8; }
+  body:not(#_) .bookmark-open:hover svg { fill: none; }
+
+  /* Tabbing. */
+  body:not(#_) :is(a, button, summary, select, input, [tabindex="0"]):focus-visible { outline: 2px solid var(--seal-wax) !important; outline-offset: 3px; }
+  body:not(#_) :is(.site-masthead, .missing-header, .r-open) :is(a, button, summary):focus-visible { outline-color: var(--on-bar) !important; }
+  body:not(#_) #h-results a:focus-visible { outline-color: var(--seal-wax) !important; outline-offset: -2px; }
+  body:not(#_) :is(.j-list button, .d-list button, .d-card, .d-head button, .saved-list a, .search-results a, .vocab-term):focus-visible { outline-offset: -2px; } /* inside a frame that would cut the outline */
+}
+@media screen and (hover: hover) {
+  body:not(#_) :is(.download-btn, .citation-copy, .text-size-options button, .d-views button, .maplibregl-ctrl-group button, .bookmark-open, .bookmark-action, .section-link, .contributor-signature-link, .reading-settings > summary):hover { opacity: .8; }
+}
+@media screen and (max-width: 900px) {
+  /* The phone's Contents is a list of full-width rows, so its words carry the line themselves. */
+  body:not(#_):not(#_) .band-menu :is(a, button) { background: none !important; }
+  body:not(#_):not(#_) .band-menu :is(a, button):is(:active, :focus-visible) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+  body:not(#_):not(#_) .band-menu .global-nav a:is(.active, [aria-current="page"]) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  body:not(#_):not(#_) .band-menu :is(a, button):focus-visible { outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { body:not(#_) :is(a, button, summary), body:not(#_) :is(a, button) * { transition: none !important; } }
+@media (forced-colors: active) { body:not(#_):not(#_) :is(a, .j-bar button, .reading-tools button) { text-decoration: underline; } }
