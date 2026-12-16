@@ -148,7 +148,7 @@ const start = journey => {
   /* ---------- measurements: where each rest and each trip falls on the page ---------- */
   const end = document.createElement('li'); end.className = 'j-end'; end.setAttribute('aria-hidden', 'true');
   journey.querySelector('.j-stops').append(end);
-  let W = 0; let H = 0; let top = 0; let focus = { x: 0, y: 0 }; let views = []; let flights = []; let keys = [];
+  let W = 0; let H = 0; let wide = 0; let top = 0; let focus = { x: 0, y: 0 }; let views = []; let flights = []; let keys = [];
   const wholeView = () => {
     const wide = phone.matches ? W - 80 : focus.x * 2 - 120;
     const zoom = Math.log2(Math.min(wide / (whole.right - whole.left), (H - 190) / (whole.bottom - whole.top)) / 512);
@@ -162,7 +162,7 @@ const start = journey => {
     const page = document.documentElement.clientWidth;
     journey.style.setProperty('--j-width', `${page}px`);
     journey.style.setProperty('--j-left', `${-journey.parentElement.getBoundingClientRect().left - parseFloat(getComputedStyle(journey.parentElement).paddingLeft) - parseFloat(getComputedStyle(journey.parentElement).borderLeftWidth)}px`);
-    W = box.clientWidth; H = box.clientHeight; map?.resize();
+    W = box.clientWidth; H = box.clientHeight; wide = document.documentElement.clientWidth; map?.resize();
     top = stuck;
     const card = data[0].card.getBoundingClientRect();
     focus = phone.matches ? { x: W / 2, y: H * .32 } : { x: Math.max(220, (card.left - box.getBoundingClientRect().left) * .54), y: H * .5 };
@@ -202,10 +202,11 @@ const start = journey => {
   const steps = 96;
   let held = { i: 0, part: 0 }; // where the reader is, in terms that survive a change of size
   const hold = () => {
+    if (document.documentElement.clientWidth !== wide) return; // the phone is turning: keep the place until the journey is measured again
     const y = depth();
     let i = data.length - 1;
     while (i > 0 && y < keys[i].rest) i -= 1;
-    held = { i, part: (y - keys[i].rest) / (keys[i + 1].rest - keys[i].rest) };
+    held = { i, part: (y - keys[i].rest) / (keys[i + 1].rest - keys[i].rest), inside: y > 0 && journey.getBoundingClientRect().bottom > 0 };
   };
   const draw = () => {
     bar.style.visibility = depth() > 90 - H ? '' : 'hidden'; // not before the map itself is on screen
@@ -355,8 +356,7 @@ const start = journey => {
   const refit = new ResizeObserver(() => {
     if (!box.clientHeight) return; // printing puts the map away; nothing to measure until it is back
     if (sizeNow() === size) return;
-    const inside = size && depth() > 0 && journey.getBoundingClientRect().bottom > 0;
-    const { i, part } = held;
+    const { i, part } = held; const inside = size && held.inside; // as it was before the text re-wrapped
     holding(measure);
     if (inside) scrollBy({ top: keys[i].rest + part * (keys[i + 1].rest - keys[i].rest) - depth(), behavior: 'instant' }); // the same point of the same stop
     size = sizeNow();
