@@ -172,9 +172,11 @@ const view = (v, set = {}, push = true) => {
 };
 const fromHash = () => {
   const h = new URLSearchParams(location.hash.slice(1)); const set = {};
-  for (const k of ['adam', 'jp']) { const n = Number(h.get(k)); if (Number.isInteger(n) && n >= 1 && n <= WHO[k].stops.length) set[k] = n - 1; }
-  const keys = Object.keys(set); if (!keys.length && location.hash.length > 1) return false;
-  view(keys.length === 2 ? 'two' : keys[0] || 'open', set, false); return true;
+  // A number past either end opens the nearest stop; the address is then rewritten to what is shown.
+  for (const k of ['adam', 'jp']) { const n = Math.round(Number(h.get(k))); if (h.has(k) && Number.isFinite(n)) set[k] = Math.min(Math.max(n, 1), WHO[k].stops.length) - 1; }
+  const keys = Object.keys(set); const asked = h.has('adam') || h.has('jp');
+  if (!keys.length && location.hash.length > 1 && !asked) return false;
+  view(keys.length === 2 ? 'two' : keys[0] || 'open', set, false); if (asked) keep(false); return true;
 };
 stage.querySelectorAll('.d-views button').forEach(b => b.addEventListener('click', () => view(b.dataset.view)));
 addEventListener('popstate', fromHash);
@@ -186,6 +188,8 @@ document.addEventListener('click', e => {
 }, true);
 // Left and right arrows walk the stops when one person is open, for showing it to a room.
 addEventListener('keydown', e => {
+  // Escape leaves a person or the comparison for the whole map.
+  if (e.key === 'Escape' && now() !== 'open' && !e.defaultPrevented && !e.target.closest('input, select, textarea, dialog, [role="dialog"], details[open]') && !document.querySelector('dialog[open]')) { view('open'); return; }
   if (!['adam', 'jp'].includes(now()) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, select, textarea, dialog, .d-gl')) return;
   if (e.key === 'ArrowRight') panes[0].go(panes[0].n + 1); else if (e.key === 'ArrowLeft') panes[0].go(panes[0].n - 1);
 });
