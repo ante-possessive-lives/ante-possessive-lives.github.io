@@ -72,11 +72,22 @@
     pinnedTerm = null;
     terms.forEach(term => { term.classList.remove('definition-open'); term.setAttribute('aria-expanded', 'false'); });
   };
+  const pinnedList = term => getComputedStyle(term.closest('.side-vocab-stick,.theory-vocab-stick') || term).position === 'sticky';
+  // A definition that would run past the foot of the screen is lifted beside the list, or opens above its word where the list is not beside the text.
+  const keepOnScreen = term => {
+    const tip = term.querySelector('.vocab-tooltip');
+    term.classList.remove('opens-up'); tip.style.removeProperty('--lift');
+    const over = Math.ceil(tip.getBoundingClientRect().bottom - innerHeight + 12);
+    if (over <= 0) return;
+    if (pinnedList(term)) tip.style.setProperty('--lift', `${-over}px`);
+    else if (term.getBoundingClientRect().top - tip.offsetHeight > 150) term.classList.add('opens-up');
+  };
   const showTerm = term => {
     terms.forEach(other => {
       other.classList.toggle('definition-open', other === term);
       other.setAttribute('aria-expanded', String(other === term));
     });
+    keepOnScreen(term);
   };
   terms.forEach(term => {
     term.setAttribute('aria-expanded', 'false');
@@ -84,10 +95,10 @@
     term.addEventListener('focus', () => showTerm(term));
     term.addEventListener('blur', () => { if (pinnedTerm !== term) closeTerms(); });
     term.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) showTerm(term);
+      if (!pinnedTerm && event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) showTerm(term); // a clicked definition stays until it is closed
     });
     term.addEventListener('pointerleave', () => {
-      if (pinnedTerm !== term && document.activeElement !== term) closeTerms();
+      if (!pinnedTerm && document.activeElement !== term) closeTerms();
     });
     term.addEventListener('click', () => {
       if (pinnedTerm === term) closeTerms();
@@ -125,6 +136,7 @@
     // A pinned (sticky) panel is already in view; scrolling to it would only jump the reader back up the page.
     const scrollTarget = term || target;
     if (getComputedStyle(scrollTarget.closest('.side-vocab-stick,.theory-vocab-stick') || scrollTarget).position === 'sticky') return;
+    term?.classList.remove('opens-up'); // the word is brought to the top, with room below it
     const glide = smooth && !reducedMotion();
     scrollTarget.scrollIntoView({behavior: glide ? 'smooth' : 'instant', block: 'start'});
     // Pictures met on the way can push the target down: settle on it when the glide ends, unless the reader has moved.
@@ -298,6 +310,9 @@
     if ('ResizeObserver' in window) new ResizeObserver(measureTools).observe(tools);
     else addEventListener('resize', measureTools);
     measureTools();
+    const list = document.querySelector('.side-vocab-stick,.theory-vocab-stick');
+    const measureTerms = () => document.documentElement.style.setProperty('--terms-height', `${Math.ceil(list.getBoundingClientRect().height)}px`);
+    if (list && 'ResizeObserver' in window) { new ResizeObserver(measureTerms).observe(list); measureTerms(); }
     setReadingSize(document.documentElement.dataset.readingSize);
     tools.querySelectorAll('[data-text-size]').forEach(button => button.addEventListener('click', () => {
       setReadingSize(button.dataset.textSize);
@@ -407,6 +422,9 @@
     ['wheel','touchstart','keydown'].forEach(type => addEventListener(type, () => { moved = true; }, {passive: true, once: true}));
     const bring = () => {
       if (moved) return;
+      // A key term below the text: its definition is the thing found, not the first mention in the article.
+      const term = target.closest('.vocab-term');
+      if (term && !pinnedList(term)) { term.classList.remove('opens-up'); term.scrollIntoView({block: 'start', behavior: 'instant'}); return; }
       const box = passage[0].getBoundingClientRect();
       if (box.top < 130 || box.bottom > innerHeight - 90) scrollBy({top: box.top - innerHeight * .38, behavior: 'instant'});
     };
