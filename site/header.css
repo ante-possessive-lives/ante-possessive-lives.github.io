@@ -48,6 +48,7 @@ body .chapter-menu .chapter-current { color: var(--on-bar) !important; }
   /* Name and search scroll away with the page; the contents menu stays. */
   :root { --masthead: 48px !important; }
   body .site-masthead { grid-template-columns: minmax(0,1fr) auto; gap: 0 8px; padding: 0 22px; position: sticky; top: -112px; }
+  body .site-masthead:has(> .mark:focus-visible, > .h-search :focus-visible) { top: 0; } /* keyboard focus on the logo or search: the whole bar comes down instead of the page jumping to an unseen link */
   body .site-masthead .mark { min-height: 60px; height: 60px; }
   body .site-masthead > .h-search { grid-column: 1 / -1; grid-row: 2; margin-bottom: 8px; }
   body .site-masthead .chapter-menu { grid-column: 1 / -1; grid-row: 3; }
@@ -103,5 +104,5 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
 .citation-entry { overflow-wrap: anywhere; }
 /* The enlarged picture sits in the middle of the window. */
 .image-viewer { margin: auto; }
-@media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h2, h3, .chapter-heading, .vocabulary-heading, .theory-figure-title, .vocabulary-kicker { break-after: avoid; break-inside: avoid; } main .download-btn { display: none !important; } h2, h3 { color: #000 !important; } }
+@media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h2, h3, .chapter-heading, .vocabulary-heading, .theory-figure-title, .vocabulary-kicker { break-after: avoid; break-inside: avoid; } main .download-btn { display: none !important; } .credits-section-heading { break-inside: avoid; break-after: avoid; } .contributor-grid { display: block !important; } .contributor-grid .contributor-card { width: auto !important; max-width: none !important; margin: 0 !important; padding-block: 14px !important; break-inside: auto; } .credits-section { padding-block: 28px !important; } .contributor-card .contribution-block { margin-top: 10px !important; } .contributor-card :is(.contributor-role, h3, .contributor-meta) { break-after: avoid; } .contribution-block, .prior-contributor, .contributor-meta { break-inside: avoid; } h2, h3 { color: #000 !important; } }
 body .site-masthead .band-here button.save-place { font-size: 16px !important; }

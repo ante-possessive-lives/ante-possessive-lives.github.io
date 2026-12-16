@@ -1,6 +1,6 @@
 /* Home page: both story maps, open at any stop. Nothing moves unless the visitor moves it.
    The address keeps the view (#adam=9, #adam=9&jp=4), so a stop, or a pair, can be linked to. */
-import { STYLE, flatten, unflatten, mapData, whenDrawn } from './journey.js?v=20261216ease';
+import { STYLE, flatten, unflatten, mapData, whenDrawn, NAMES, name as NAME } from './journey.js?v=20261216r2';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.d-stage');
@@ -128,6 +128,8 @@ class Pane {
     gl.setLayerZoomRange('city', this.who ? 0 : 5.2, 13); gl.setLayerZoomRange('sea', this.who ? 0 : 5.2, 24);
     const s = this.who?.stops[this.n]; const leg = this.who?.legs.find(l => l.properties.to === this.n);
     for (const likely of [false, true]) gl.setFilter(`here-${likely}`, ['all', ['==', ['get', 'to'], leg ? this.n : -1], ['==', ['get', 'likely'], likely]]);
+    // The map's own name for the place steps aside while the stop's label says it, as on the case pages (journey.js).
+    for (const id of ['town', 'city']) if (gl.getLayer(id)) gl.setFilter(id, s?.at ? ['all', NAMES[id], ['!=', NAME, s.label]] : NAMES[id]);
     this.pins.forEach(p => p.el.classList.toggle('is-here', p.stops.includes(this.n) && !!this.who));
     const wide = innerWidth > 900; const one = stage.dataset.view !== 'two'; const W = gl.getContainer().clientWidth; const H = gl.getContainer().clientHeight;
     const pad = this.who && wide && one ? { left: this.q('.d-list').offsetWidth, right: this.q('.d-read').offsetWidth + 20, top: 0, bottom: 0 } : { left: 0, right: 0, top: 0, bottom: 0 };
