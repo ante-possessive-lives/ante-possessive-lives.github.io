@@ -101,7 +101,7 @@
     list=document.createElement('ul'); list.className='saved-list';
     empty=document.createElement('p'); empty.className='saved-empty'; empty.textContent='Use the bookmark beside a chapter on Home, or “Save my place” while reading.';
     header.append(title,close); body.append(count,list,empty,note); dialog.append(header,body); document.body.append(dialog);
-    dialog.addEventListener('close',() => returnFocus?.focus());
+    dialog.addEventListener('close',() => returnFocus?.focus({preventScroll:true}));
     dialog.addEventListener('click',event => { if(event.target===dialog) { const box=dialog.getBoundingClientRect(); if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close(); } });
     document.querySelectorAll('.bookmark-open').forEach(button => button.setAttribute('aria-controls',dialog.id));
   };
@@ -185,7 +185,7 @@
     // Search and Cite sit at the top of a long page; the bar keeps them within reach.
     [['.h-search input','Search the project'],['.cite-open','Cite this page']].forEach(([selector,words]) => {
       const source=document.querySelector(selector); if(!source) return;
-      const item=document.createElement('button'); item.type='button'; item.textContent=words; item.addEventListener('click',() => { menu.open=false; if(source.matches('input')) { scrollTo({top:0,behavior:'instant'}); source.focus(); } else source.click(); }); here.append(item);
+      const item=document.createElement('button'); item.type='button'; item.textContent=words; item.addEventListener('click',() => { menu.open=false; if(source.matches('input')) { source.dataset.backTo=String(Math.round(scrollY)); scrollTo({top:0,behavior:'instant'}); source.focus(); } else source.click(); }); here.append(item);
     });
     if(document.querySelector('.reading-tools')) { const save=document.createElement('button'); save.type='button'; save.className='save-place'; save.textContent='Save my place'; here.append(save); }
     document.documentElement.classList.add('one-menu'); // Phones: Contents lists this page's sections, so the second menu is not shown.

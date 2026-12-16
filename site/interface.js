@@ -116,7 +116,7 @@
     const details = document.activeElement?.closest('details');
     if (details?.open && details.matches('.reading-settings,.chapter-menu,.contents-disclosure')) {
       details.open = false;
-      details.querySelector('summary').focus();
+      details.querySelector('summary').focus({preventScroll: true});
       event.preventDefault();
     }
   });
@@ -511,7 +511,7 @@
       document.querySelectorAll('.site-find').forEach(button => button.setAttribute('aria-controls', 'project-find'));
       search.querySelector('.search-close').addEventListener('click', () => search.close());
       search.addEventListener('click', event => { if (event.target === search) search.close(); });
-      search.addEventListener('close', () => { if (restoreSearchFocus) lastSearchTrigger?.focus(); });
+      search.addEventListener('close', () => { if (restoreSearchFocus) lastSearchTrigger?.focus({preventScroll: true}); });
       search.querySelector('input').addEventListener('input', () => { clearTimeout(queryTimer); queryTimer = setTimeout(renderResults, 90); });
       search.querySelector('input').addEventListener('keydown', async event => {
         if (event.key === 'Escape') {
@@ -610,7 +610,7 @@
       document.body.append(citeDialog);
       citeDialog.querySelector('.search-close').addEventListener('click', () => citeDialog.close());
       citeDialog.addEventListener('click', event => { if (event.target === citeDialog) citeDialog.close(); });
-      citeDialog.addEventListener('close', () => citeTrigger?.focus());
+      citeDialog.addEventListener('close', () => citeTrigger?.focus({preventScroll: true}));
     }
     citeTrigger = trigger;
     const stop = currentStop();

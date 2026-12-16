@@ -103,5 +103,5 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
 .citation-entry { overflow-wrap: anywhere; }
 /* The enlarged picture sits in the middle of the window. */
 .image-viewer { margin: auto; }
-@media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h3, .chapter-heading, .vocabulary-heading, .theory-figure-title { break-after: avoid; break-inside: avoid; } h2, h3 { color: #000 !important; } }
+@media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h2, h3, .chapter-heading, .vocabulary-heading, .theory-figure-title, .vocabulary-kicker { break-after: avoid; break-inside: avoid; } main .download-btn { display: none !important; } h2, h3 { color: #000 !important; } }
 body .site-masthead .band-here button.save-place { font-size: 16px !important; }
