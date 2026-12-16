@@ -101,7 +101,7 @@
     list=document.createElement('ul'); list.className='saved-list';
     empty=document.createElement('p'); empty.className='saved-empty'; empty.textContent='Use the bookmark beside a chapter on Home, or “Save my place” while reading.';
     header.append(title,close); body.append(count,list,empty,note); dialog.append(header,body); document.body.append(dialog);
-    dialog.addEventListener('close',() => returnFocus?.focus());
+    dialog.addEventListener('close',() => returnFocus?.focus({preventScroll:true}));
     dialog.addEventListener('click',event => { if(event.target===dialog) { const box=dialog.getBoundingClientRect(); if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close(); } });
     document.querySelectorAll('.bookmark-open').forEach(button => button.setAttribute('aria-controls',dialog.id));
   };
