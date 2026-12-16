@@ -214,6 +214,7 @@ const start = journey => {
     const from = views[i]; const to = views[i + 1];
     const now = flights[i].at(f);
     const cam = flights[i].same ? from : { x: from.x + (to.x - from.x) * now.u, y: from.y + (to.y - from.y) * now.u, zoom: now.zoom };
+    if (![cam.x, cam.y, cam.zoom].every(Number.isFinite)) return; // measured mid-change; the next frame has it
     const px = 512 * 2 ** cam.zoom;
     map?.jumpTo({ center: unflatten({ x: cam.x + (W / 2 - focus.x) / px, y: cam.y + (H / 2 - focus.y) / px }), zoom: cam.zoom });
     const sx = x => focus.x + (x - cam.x) * px; const sy = y => focus.y + (y - cam.y) * px;
@@ -260,6 +261,7 @@ const start = journey => {
 
   const frame = now => {
     const aim = where();
+    if (!Number.isFinite(p)) p = aim;
     const gap = aim - p;
     if (Math.abs(gap) > 2.2 || still.matches) {
       // A leap (a link, the scroll bar): cut to the new place instead of racing through the rest.
@@ -351,6 +353,7 @@ const start = journey => {
   let size = '';
   const sizeNow = () => `${document.documentElement.clientWidth}x${innerHeight}x${journey.offsetHeight}`;
   const refit = new ResizeObserver(() => {
+    if (!box.clientHeight) return; // printing puts the map away; nothing to measure until it is back
     if (sizeNow() === size) return;
     const inside = size && depth() > 0 && journey.getBoundingClientRect().bottom > 0;
     const { i, part } = held;
