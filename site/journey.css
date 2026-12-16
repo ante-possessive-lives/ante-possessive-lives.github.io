@@ -66,6 +66,11 @@
 .j-bar a { padding-left: 18px; border-left: 1px solid #d6d5c8; }
 .j-bar :focus-visible { outline: 2px solid #762e37; outline-offset: 2px; }
 .j-gl .maplibregl-ctrl-attrib { font: 11px/1.5 var(--font-ui); }
+/* On a small laptop the bar draws in, so it stops short of the card. */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .journey.is-live .j-bar { margin-left: 10px; padding: 0 10px; gap: 9px; }
+  .article-shell .j-bar p { min-width: 84px; } .journey.is-live .j-bar :is(button, a, p) { font-size: 14px; } .j-bar a { padding-left: 9px; }
+}
 @media (max-width: 900px) {
   .j-pin span { right: auto; left: -130px; top: 14px; width: 260px; white-space: normal; text-align: center; }
   .journey.is-live .j-card { width: auto; margin: 0 12px; padding: 24px 20px 26px; }

@@ -91,7 +91,10 @@
     });
     term.addEventListener('click', () => {
       if (pinnedTerm === term) closeTerms();
-      else { pinnedTerm = term; showTerm(term); }
+      else {
+        pinnedTerm = term; showTerm(term);
+        term.querySelector('.vocab-tooltip').scrollIntoView({ block: 'nearest', inline: 'nearest' }); // a word near the foot of the screen opens its definition below it
+      }
     });
   });
   addEventListener('click', event => { if (!event.defaultPrevented && !event.target.closest('.vocab-term')) closeTerms(); });
@@ -629,7 +632,10 @@
     lastTrigger = trigger;
     const credit = img.closest('figure')?.querySelector('.route-credit')?.textContent;
     viewer.querySelector('.viewer-bar p').textContent = credit ? `${img.alt} ${credit}` : img.alt;
-    const full = viewer.querySelector('.viewer-stage img'); full.src = img.src; full.alt = img.alt;
+    const full = viewer.querySelector('.viewer-stage img'); full.alt = img.alt;
+    // The copy already on the page shows at once; the full original takes its place when it has arrived.
+    full.src = img.currentSrc || img.src;
+    if (full.src !== img.src) { const original = new Image(); original.onload = () => { if (full.alt === img.alt) full.src = img.src; }; original.src = img.src; }
     viewer.querySelector('.viewer-original').href = img.src;
     viewer.querySelector('.viewer-stage').classList.remove('is-zoomed');
     viewer.querySelector('.viewer-stage').scrollTop = 0; viewer.querySelector('.viewer-stage').scrollLeft = 0;
