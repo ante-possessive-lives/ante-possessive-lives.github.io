@@ -85,6 +85,7 @@ body #title-page { overflow: visible; }
 }
 @media print {
   .d-stage { height: auto; min-height: 0; background: none; } .d-map, .d-views, .d-list, .d-head button, .d-head select, .d-head h3::after { display: none !important; }
+  .d-stage, .d-stage .d-panes, .d-stage[data-view] .d-pane, .d-stage .d-read { display: block; } /* blocks grow when a picture moves to the next sheet */
   .d-title { position: static; } .d-pane, .d-read { position: static !important; width: auto !important; max-height: none !important; } .d-card { overflow: visible; max-height: none !important; }
   .d-stage:not([data-view="open"]) .d-name { display: block; position: static; padding: 10px 30px 0; color: #000; font: 500 24pt/1.1 var(--font-serif); text-shadow: none; }
 }
@@ -107,6 +108,7 @@ body #title-page { overflow: visible; }
 @media (max-width: 900px) and (max-height: 620px) { .d-stage[data-view="open"] .d-map { height: 340px; } .d-stage:not([data-view="open"]) .d-map, .d-stage[data-view="two"] .d-map { height: 230px; } }
 
 /* The title: one block in one typeface. The word after "Ante-" changes in place, then rests on the project's name; the description runs the width of the whole. */
+h1#project-title { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* already large; enlarged further, a phone cuts the word */
 h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-rest) { font: 400 1em/1.1 "Libre Caslon Text", "Libre Caslon", Georgia, serif; letter-spacing: -.015em; } h1#project-title .h-swap { display: grid; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; } .h-swap i { grid-area: 1 / 1; font-style: normal; opacity: 0; transform: translateY(55%); transition: transform 560ms cubic-bezier(.3, 0, .1, 1), opacity 420ms ease; } .h-swap i.is-on { opacity: 1; transform: none; } .h-swap i.is-gone { transform: translateY(-55%); }
 @media (min-width: 901px) {
   .d-title .r-title { --t: clamp(40px, 4.5vw, 78px); width: max-content; padding: 34px 5vw 0; }

@@ -80,7 +80,7 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
 .band-menu { display: contents; } .band-here { display: none; }
 @media (max-width: 900px) {
   body .site-masthead { z-index: 45; }
-  .band-menu { display: block; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - 60px); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 22px 12px; background: var(--bar); box-shadow: 0 14px 24px #28292330; }
+  .band-menu { display: block; position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - 158px); overflow: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 0 22px 12px; background: var(--bar); box-shadow: 0 14px 24px #28292330; }
   .band-here { display: block; padding: 4px 0 10px; border-bottom: 1px solid #faf5e980; }
   .band-here :is(a, button) { display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 0; border: 0; border-top: 1px solid #faf5e930; background: none; color: var(--on-bar); font: 16px/1.4 var(--font-serif) !important; text-align: left; text-decoration: none; cursor: pointer; }
   .band-here a:first-child { border-top: 0; } .band-here a[aria-current] { text-decoration: underline; text-underline-offset: 5px; }
