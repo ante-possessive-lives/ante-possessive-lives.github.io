@@ -1,6 +1,6 @@
 /* Home page: both story maps, open at any stop. Nothing moves unless the visitor moves it.
    The address keeps the view (#adam=9, #adam=9&jp=4), so a stop, or a pair, can be linked to. */
-import { STYLE, flatten, unflatten, mapData } from './journey.js?v=20261214key2';
+import { STYLE, flatten, unflatten, mapData, whenDrawn } from './journey.js?v=20261216ease';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.d-stage');
@@ -25,6 +25,16 @@ document.querySelectorAll('template[data-who]').forEach(t => {
   const at = stops.filter(s => s.at).map(s => s.at); const lon = at.map(p => p[0]); const lat = at.map(p => p[1]);
   WHO[t.dataset.who] = { key: t.dataset.who, page: t.dataset.page, name: t.dataset.name, about: t.dataset.about, stops, legs, box: [[Math.min(...lon), Math.min(...lat)], [Math.max(...lon), Math.max(...lat)]] };
 });
+
+/* How long a trip takes: 1.1 screens a second, three seconds at most. (Past a maxDuration MapLibre cuts instead of flying.) */
+const trip = (gl, to) => {
+  const a = flatten(gl.getCenter().toArray()); const b = flatten(to.center.toArray ? to.center.toArray() : to.center);
+  const box = gl.getContainer(); const w0 = Math.max(box.clientWidth, box.clientHeight); const w1 = w0 / 2 ** (to.zoom - gl.getZoom());
+  const u = Math.hypot(a.x - b.x, a.y - b.y) * 512 * 2 ** gl.getZoom(); const r2 = 1.5 ** 2;
+  const r = i => { const k = (w1 * w1 - w0 * w0 + (i ? -1 : 1) * r2 * r2 * u * u) / (2 * (i ? w1 : w0) * r2 * u); return Math.log(Math.sqrt(k * k + 1) - k); };
+  const length = u < 1e-3 ? Math.abs(Math.log(w1 / w0)) / 1.5 : (r(1) - r(0)) / 1.5;
+  return Math.min(3000, 1000 * length / 1.1);
+};
 
 let lib = null;
 class Pane {
@@ -52,6 +62,10 @@ class Pane {
       for (const likely of [false, true]) line(`route-${likely}`, ['==', ['get', 'likely'], likely], { 'line-color': '#762e37', 'line-width': 2.25, 'line-opacity': .38, ...(likely ? { 'line-dasharray': [.1, 3] } : {}) });
       for (const likely of [false, true]) line(`here-${likely}`, ['==', ['get', 'to'], -1], { 'line-color': '#9c2f3a', 'line-width': 3.5, ...(likely ? { 'line-dasharray': [.1, 2.4] } : {}) });
       this.el.classList.add('is-ready'); this.drawn = true; this.draw();
+      whenDrawn(gl, () => {
+        this.el.classList.add('is-drawn');
+        if (this === panes[0] && performance.now() < 3000) setTimeout(turn, 1000); // the title's word turns once the sea is up; on a slow line it stays put
+      });
     }).catch(error => { this.gl?.remove(); this.gl = null; throw error; }); // the next press tries again
     return this.ready;
   }
@@ -126,7 +140,7 @@ class Pane {
       const c = gl.cameraForBounds(all, { padding: 0, maxZoom: 11, ...(H < 120 ? {} : { padding: { left: pad.left + extra.left + room, right: pad.right + extra.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) } }) }) || { center: gl.getCenter(), zoom: gl.getZoom() };
       to = { center: c.center, zoom: c.zoom, padding: { left: 0, right: 0, top: 0, bottom: 0 } };
     }
-    if (still.matches || !this.placed) gl.jumpTo(to); else gl.flyTo({ ...to, speed: 1.1, curve: 1.5, maxDuration: 4200, essential: true });
+    if (still.matches || !this.placed) gl.jumpTo(to); else gl.flyTo({ ...to, curve: 1.5, duration: trip(gl, to), essential: true });
     this.placed = true; this.moved = false;
   }
 }
@@ -194,7 +208,7 @@ for (const [on, off] of [['pointerover', 'pointerout'], ['focusin', 'focusout']]
   stage.addEventListener(on, e => { if (now() !== 'open') return; const el = e.target.closest('.d-who, .d-pin'); const pin = el && panes[0].pins.find(p => p.el === el); if (pin) light(pin.w.key); });
   stage.addEventListener(off, e => { if (e.target.closest('.d-who, .d-pin')) light(null); });
 }
-/* The word after "Ante-": possession, commons, possessive. Once as the page opens, and again when pointed at. */
+/* The word after "Ante-": possession, commons, possessive. Once as the map opens, and again when pointed at. */
 const word = document.querySelector('.h-word'); const swaps = [...word.querySelectorAll('.h-swap i')]; let turning = false;
 const turn = async () => {
   if (turning || still.matches) return; turning = true;
@@ -205,4 +219,4 @@ const turn = async () => {
   }
   turning = false;
 };
-turn(); word.addEventListener('pointerenter', turn);
+word.addEventListener('pointerenter', turn);
