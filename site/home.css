@@ -44,3 +44,5 @@ body .resume-notice button { max-width: none; color: var(--ink-soft); }
 html body .landing-colophon :is(p, span, button, cite) { font-size: 15px; }
 /* Until there is room for both, the note at the foot and its tools take a line each. */
 @media (max-width: 900px) { .landing-colophon { grid-template-columns: minmax(0,1fr); } .colophon-tools { justify-content: flex-start; text-align: left; } }
+/* iPhone Safari colours its status bar from a sticky bar at the top of the page, as on the other pages; this one never actually sticks. */
+@media (max-width: 900px) { .r-open { position: sticky; top: -2000px; } }
