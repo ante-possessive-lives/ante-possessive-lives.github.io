@@ -72,7 +72,8 @@ body #title-page { overflow: visible; }
 @media (max-width: 900px) {
   .d-stage { height: auto; min-height: 0; }
   .d-title { position: static; } .d-title .r-title { padding: 22px 24px 16px; } .d-title .r-sub { font-size: 18px; margin-top: 12px; }
-  .d-stage { display: flex; } .d-views, .d-stage[data-view="two"] .d-views { order: -1; position: sticky; top: 0; z-index: 6; padding: 4px 24px; gap: 28px; background: var(--paper-soft); } .d-views button { font-size: 20px; text-shadow: none; } .d-stage:not([data-view="open"]) .d-views button { color: var(--ink); }
+  .d-stage { display: flex; } .d-views, .d-stage[data-view="two"] .d-views { order: -1; position: relative; inset: auto; z-index: 6; padding: 4px 24px; gap: 28px; background: var(--paper-soft); } .d-views button { font-size: 20px; text-shadow: none; } .d-stage:not([data-view="open"]) .d-views button { color: var(--ink); }
+  /* The buttons sit in their own row above the maps; pinned, they slid over the story text as the reader scrolled. */
   .d-stage[data-view="open"] .d-views { order: 3; position: static; background: none; } .d-stage .maplibregl-ctrl-group { display: none; }
   .d-panes, .d-stage[data-view="two"] .d-panes { display: flex; flex-direction: column; } .d-list { display: none; }
   .d-pane { display: flex; flex-direction: column; flex: none; } .d-map, .d-stage[data-view="two"] .d-map { position: relative !important; flex: none; height: 42svh; } .d-stage[data-view="open"] .d-map { height: 48svh; }
