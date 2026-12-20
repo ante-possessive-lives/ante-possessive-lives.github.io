@@ -19,7 +19,7 @@
     .reading-tools :is(.cite-open, .save-place, .clear-place, .resume-link), .colophon-tools button, .enlarge-image, .j-bar > :is(button, a), .j-bar .j-open p,
     .viewer-bar :is(button, a), .search-close,
     .r-entry .r-name, .mark .m-name > span, .page-sequence a span, #h-results a strong, .search-results a strong, .saved-list a, .study-title, .back-btn, .rail-source-link,
-    .vocab-term-label, .maplibregl-ctrl-attrib a, .d-name, .d-who strong, .j-list button > span:first-child, .global-nav a, .r-bar nav > *) {
+    .vocab-term-label, .maplibregl-ctrl-attrib a, .d-name, .j-list button > span:first-child, .global-nav a, .r-bar nav > *) {
     text-decoration: none;
     background: linear-gradient(var(--line), var(--line)) 50% var(--at) / var(--drawn) var(--thick) no-repeat content-box border-box,
       linear-gradient(var(--rest), var(--rest)) 50% var(--at) / 100% 1px no-repeat content-box border-box !important;

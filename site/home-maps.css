@@ -137,3 +137,13 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 @media (min-width: 901px) { body:has(.resume-notice) .d-stage { height: calc(100svh - 76px - 53px); } }
 /* From 901 to 980px the header takes two rows (home.css), 98px. */
 @media (min-width: 901px) and (max-width: 980px) { .d-stage { height: calc(100svh - 98px); } body:has(.resume-notice) .d-stage { height: calc(100svh - 98px - 53px); } }
+
+/* Who directs the project, under the description; and the two names on the map as the way in:
+   oxblood buttons with cream type, so the first step is plain (20 Dec 2026). */
+.d-title .r-by { margin: 14px 0 0; font: italic 17px/1.4 var(--font-serif); color: #4c4a40; }
+@media (max-width: 900px) { .d-title .r-by { font-size: 16px; margin-top: 10px; } }
+.d-stage .d-who { font-size: clamp(28px, 2.6vw, 44px); }
+.d-stage .d-who strong { display: inline-block; padding: .14em .42em .2em; background: #6b2a33; color: #fbf7ee; text-shadow: none; box-shadow: 0 2px 10px rgba(33, 27, 22, .18); transition: background-color 200ms ease; }
+.d-stage[data-view="open"] .d-gl .d-who:hover strong, .d-stage .d-who.is-lit strong { background: #8d2834; color: #fbf7ee; }
+.d-stage .d-who:focus-visible { outline: none; } .d-stage .d-who:focus-visible strong { outline: 2px solid #211b16; outline-offset: 3px; }
+@media (max-width: 385px) { .d-stage .d-who span { white-space: normal; width: 15em; margin-left: auto; } } /* the place and dates wrap rather than run off a narrow phone */
