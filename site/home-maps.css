@@ -171,3 +171,7 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 @media (min-width: 901px) and (max-width: 1020px) { .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views button + button { margin: 0 !important; } }
 .d-pin::before { background: #6b2a33; box-shadow: 0 0 0 2px #fbf7ee, 0 1px 4px rgba(33, 27, 22, .35); }
 .d-pin.is-here::before, .d-pin.is-lit::before { background: #8d2834; box-shadow: 0 0 0 2px #fbf7ee, 0 0 0 3px #6b2a33, 0 1px 4px rgba(33, 27, 22, .35); }
+/* Credits, one voice (20 Dec 2026): the byline, the StoryMap and picture credits, and the colophon share one small, quiet type. Titles in them stay italic. */
+.d-title .r-by, .r-foot .r-source, .landing-colophon p { font: 400 15px/1.6 var(--font-serif) !important; font-style: normal !important; color: #605e56 !important; letter-spacing: 0; }
+.d-title .r-by { margin-top: 12px; }
+.r-foot .r-source cite, .landing-colophon p cite { font-style: italic; }
