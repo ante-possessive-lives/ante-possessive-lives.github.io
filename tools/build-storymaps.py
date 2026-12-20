@@ -234,7 +234,9 @@ MAPS = {
                          route=['saffin', 'common', 'beacon-hill', 'saffin', 'long-wharf', 'waterfront', 'town-house']),
         },
         places={
-            'boundfield': dict(lat=41.748877, lon=-71.190679, label=('Boundfield Farm', 8, -6, 'start')),
+            # The original pin was Swansea Town Hall, about 8 km off. Boundfield lay on Mount Hope Neck, now Warren
+            # (Kazanjian fig. 2; Warren Preservation Society on Bradford's grant at Bridge Street). Approximate.
+            'boundfield': dict(lat=41.721, lon=-71.283, label=('Boundfield Farm', 8, -6, 'start')),
             'bristol': dict(lat=41.670184, lon=-71.273206, label=('Bristol', -8, 12, 'end')),
             'boston': dict(lat=42.35888, lon=-71.056804, label=('Boston', 8, 4, 'start')),
             'boston-town': dict(lat=42.35888, lon=-71.056804, label=('Boston', -8, -7, 'end')),
@@ -243,7 +245,9 @@ MAPS = {
             'beacon-hill': dict(lat=42.35778, lon=-71.07028, label=('Beacon Hill', 8, -7, 'start')),
             'saffin': dict(lat=42.3617, lon=-71.0568, label=('Saffin’s Estates', -3, -9, 'end')),
             'town-house': dict(lat=42.35875, lon=-71.057511, label=('Town House', -6, 15, 'end')),
-            'long-wharf': dict(lat=42.360004, lon=-71.049485, label=('Wharves', 6, -9, 'end')),
+            # The original pin was Long Wharf, begun about 1710. Saffin's wharf was at the Town Dock
+            # (Kazanjian 8, 15; Goodell n. 56), about where Dock Square is now.
+            'long-wharf': dict(lat=42.3600, lon=-71.0560, label=('Town Dock', 6, -9, 'end')),
             'waterfront': dict(lat=42.35789, lon=-71.05134, label=('Waterfront', 8, 13, 'start')),
         },
         stops={0: ('region', None), 1: ('region', 'boundfield'), 2: ('town', 'saffin'), 3: ('town', 'common'), 4: ('town', 'beacon-hill'),
