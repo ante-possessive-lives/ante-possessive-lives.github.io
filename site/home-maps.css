@@ -140,10 +140,17 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 
 /* Who directs the project, under the description; and the two names on the map as the way in:
    oxblood buttons with cream type, so the first step is plain (20 Dec 2026). */
-.d-title .r-by { margin: 14px 0 0; font: italic 17px/1.4 var(--font-serif); color: #4c4a40; }
+.d-title .r-by { margin: 14px 0 0; max-width: 34em; font: italic 17px/1.4 var(--font-serif); color: #4c4a40; }
 @media (max-width: 900px) { .d-title .r-by { font-size: 16px; margin-top: 10px; } }
 .d-stage .d-who { font-size: clamp(28px, 2.6vw, 44px); }
 .d-stage .d-who strong { display: inline-block; padding: .14em .42em .2em; background: #6b2a33; color: #fbf7ee; text-shadow: none; box-shadow: 0 2px 10px rgba(33, 27, 22, .18); transition: background-color 200ms ease; }
 .d-stage[data-view="open"] .d-gl .d-who:hover strong, .d-stage .d-who.is-lit strong { background: #8d2834; color: #fbf7ee; }
 .d-stage .d-who:focus-visible { outline: none; } .d-stage .d-who:focus-visible strong { outline: 2px solid #211b16; outline-offset: 3px; }
 @media (max-width: 385px) { .d-stage .d-who span { white-space: normal; width: 15em; margin-left: auto; } } /* the place and dates wrap rather than run off a narrow phone */
+/* What lies below the map: the framework and the case pages (20 Dec 2026). Shown on the whole map only. */
+.d-down { position: absolute; z-index: 5; right: 5vw; bottom: 26px; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px; background: #fbf7ee; border: 1px solid #6b2a33; color: #6b2a33; font: 18px/1.2 var(--font-serif); text-decoration: none; }
+.d-down svg { width: 14px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.d-down:hover { background: #6b2a33; color: #fbf7ee; } .d-down:focus-visible { outline: 2px solid #211b16; outline-offset: 2px; }
+.d-stage:not([data-view="open"]) .d-down, .is-mapless .d-down { display: none; }
+@media (max-width: 900px) { .d-down { display: none; } }
+@media print { .d-down { display: none; } }
