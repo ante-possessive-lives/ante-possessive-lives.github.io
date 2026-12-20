@@ -154,18 +154,19 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 .d-stage:not([data-view="open"]) .d-down, .is-mapless .d-down { display: none; }
 @media (max-width: 900px) { .d-down { display: none; } }
 @media print { .d-down { display: none; } }
-/* One family with the oxblood names (20 Dec 2026): the controls are paper labels laid on the map, no outlines;
-   the zoom is oxblood like the names; the places are oxblood dots in a paper ring, the one in view ringed again. */
+/* One family with the oxblood names (20 Dec 2026): the controls are paper labels laid on the map, no outlines, no underlines;
+   the zoom is drawn in fine lines, like the type; the places are oxblood dots in a paper ring, the one in view ringed again. */
 .d-stage .d-views { gap: 10px !important; }
-.d-stage .d-views button, .d-stage .d-down { border: 0 !important; background: #fbf7ee; box-shadow: 0 1px 2px rgba(33, 27, 22, .16), 0 6px 18px rgba(33, 27, 22, .10); }
-.d-stage .d-views > button, .d-stage .d-down { text-decoration: underline; text-decoration-color: rgba(107, 42, 51, .35); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.d-stage .d-views > button:is(:hover, :focus-visible), .d-stage .d-down:is(:hover, :focus-visible) { background: #6b2a33; color: #fbf7ee !important; text-decoration-color: rgba(251, 247, 238, .5); }
+.d-stage .d-views button, .d-stage .d-down { border: 0 !important; background: #fbf7ee; text-decoration: none; box-shadow: 0 1px 2px rgba(33, 27, 22, .16), 0 6px 18px rgba(33, 27, 22, .10); }
+.d-stage .d-views > button:is(:hover, :focus-visible), .d-stage .d-down:is(:hover, :focus-visible) { background: #6b2a33; color: #fbf7ee !important; text-decoration: none; }
 .d-stage .d-views button + button, .d-stage .d-views .maplibregl-ctrl-group { margin-left: 0 !important; }
-.d-stage .maplibregl-ctrl-group { background: none; box-shadow: 0 1px 2px rgba(33, 27, 22, .16), 0 6px 18px rgba(33, 27, 22, .10); border-radius: 0; }
-.d-stage .maplibregl-ctrl-group button { border: 0 !important; background-color: #6b2a33 !important; box-shadow: none; }
-.d-stage .maplibregl-ctrl-group button + button { margin-left: 0 !important; border-left: 1px solid rgba(251, 247, 238, .35) !important; }
-.d-stage .maplibregl-ctrl-group button:hover { background-color: #8d2834 !important; }
-.d-stage .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(1.6); }
+.d-stage .maplibregl-ctrl-group { display: flex; background: #fbf7ee; border-radius: 0; box-shadow: 0 1px 2px rgba(33, 27, 22, .16), 0 6px 18px rgba(33, 27, 22, .10); }
+.d-stage .maplibregl-ctrl-group button { width: 44px !important; border: 0 !important; background-color: transparent !important; box-shadow: none; }
+.d-stage .maplibregl-ctrl-group button + button { margin-left: 0 !important; border-left: 1px solid rgba(107, 42, 51, .22) !important; }
+.d-stage .maplibregl-ctrl-group button:hover { background-color: #efe5d8 !important; }
+.d-stage .maplibregl-ctrl-group .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5v12M8.5 14.5h12' stroke='%236b2a33' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"); }
+.d-stage .maplibregl-ctrl-group .maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cpath d='M8.5 14.5h12' stroke='%236b2a33' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"); }
+.d-stage .maplibregl-ctrl-group button:disabled .maplibregl-ctrl-icon { opacity: .3; }
 .d-stage .maplibregl-ctrl-group button:focus-visible { outline: 2px solid #211b16; outline-offset: 2px; }
 @media (min-width: 901px) and (max-width: 1020px) { .d-stage:is([data-view="adam"], [data-view="jp"]) .d-views button + button { margin: 0 !important; } }
 .d-pin::before { background: #6b2a33; box-shadow: 0 0 0 2px #fbf7ee, 0 1px 4px rgba(33, 27, 22, .35); }
