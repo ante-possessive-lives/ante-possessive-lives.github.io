@@ -492,12 +492,24 @@ def build(key, coast):
                 cap = re.sub(r'([”’]?)$', r'.\1', cap, count=1)
             caption = f'<figcaption>{cap}{" " if cap and credit_html else ""}{credit_html}</figcaption>' if (cap or credit_html) else ''
             w, h = img['size']
-            out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
+            out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" {lighter(pre, img["file"], w, h)} style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
         out.append('</div></li>')
         last_spot, last_file = spot, img and img['file']
     out.append('</ol></div>')
     out.append(END)
     return '\n'.join(out)
+
+
+def lighter(pre, file, w, h):
+    """The lighter copy (tools/build-pictures.py) for the page, with the original after it for a screen that needs more.
+    The widths are journey.css's: 300px tall at most, 230px on a phone, and never wider than the card."""
+    copy = f'storymap/{pre}/small/{file.rsplit(".", 1)[0]}.webp'
+    if not (SITE / copy).exists():
+        sys.exit(f'{copy} is missing: run python3 tools/build-pictures.py')
+    cw = round(w * min(1, 960 / max(w, h)))
+    more = f', storymap/{pre}/{file} {w}w' if w > cw else ''
+    return (f'srcset="{copy} {cw}w{more}" '
+            f'sizes="(max-width: 900px) min({round(230 * w / h)}px, calc(100vw - 48px)), min({round(300 * w / h)}px, 90vw)"')
 
 
 def image_sizes():
