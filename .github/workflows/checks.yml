@@ -1,0 +1,47 @@
+# Checks every pull request, and main after a push. It publishes nothing: pages.yml does that, and runs the first job's
+# checks itself before it uploads. The browser checks do not hold a release back; read their result on the pull request.
+#   Here:  python3 tools/checks/static.py
+#          node tools/checks/browser.mjs chromium      (the file's first lines say what it needs)
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/checks/static.py
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Kept outside the site: nothing is added to the repository.
+      - run: |
+          mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools" && npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright@1.65.1 axe-core@4.14.1
+          npx playwright install --with-deps ${{ matrix.kind }}
+      - run: node tools/checks/browser.mjs ${{ matrix.kind }}
+        env:
+          CHECKS_MODULES: ${{ runner.temp }}/tools
