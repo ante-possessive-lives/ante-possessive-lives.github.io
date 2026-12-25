@@ -308,9 +308,8 @@ h1, h2, h3, .entry-title, .entry-location, .study-title, .search-results strong,
 .article-shell p, .entry-description, .figure-caption, .citation-entry p, .landing-hero .subtitle { text-wrap: pretty; }
 ::selection { background: #e7d9b5; color: var(--ink); }
 
-/* Moving between chapters: the masthead holds still (motion.css says how the page changes). */
+/* Moving between chapters: the masthead holds still (each page asks for the fade in its first lines; motion.css says how it looks). */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   .site-masthead { view-transition-name: masthead; }
 }
 
