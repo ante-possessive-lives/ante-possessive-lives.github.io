@@ -252,7 +252,7 @@ check('story map: a link to one stop opens there, and without its data the stops
 check('from page to page: the fade is not dropped on the way', async () => {
   const { page, context, wrong } = await visitor(PHONE); await page.addInitScript(() => addEventListener('pagereveal', event => { window.faded = !!event.viewTransition; }));
   await page.go(''); if (await page.evaluate(() => 'CSSViewTransitionRule' in window && 'onpagereveal' in window)) for (const to of ['theory', 'bibliography', 'credits']) {
-    await page.evaluate(to => [...document.querySelectorAll('a[href]')].find(a => new RegExp(`/${to}(\\.html)?$`).test(a.href)).click(), to); await page.waitForURL(new RegExp(to)); await page.waitForLoadState(); must(await page.evaluate(() => window.faded), `no fade into ${to}`);
+    await page.evaluate(to => [...document.querySelectorAll('a[href]')].find(a => new RegExp(`/${to}(\\.html)?$`).test(a.href)).click(), to); await page.waitForURL(new RegExp(to)); await page.until(() => window.faded !== undefined); must(await page.evaluate(() => window.faded), `no fade into ${to}`); // a light page can be loaded before it is first drawn
   }
   same(wrong.join('; '), '', 'errors'); await context.close();
 });
