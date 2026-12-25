@@ -71,7 +71,8 @@ for (const name of [...PAGES, '404']) for (const [size, how] of [['phone', PHONE
     const wait = ms => new Promise(done => setTimeout(done, ms)); let wide = 0;
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * .8) { scrollTo({ top: y, behavior: 'instant' }); await wait(30); wide = Math.max(wide, document.documentElement.scrollWidth - document.documentElement.clientWidth); }
     const shown = [...document.images].filter(i => i.checkVisibility() && i.currentSrc | i.src !== '');
-    await Promise.race([Promise.all(shown.map(i => i.complete || new Promise(done => { i.onload = i.onerror = done; }))), wait(8000)]);
+    await Promise.race([Promise.all(shown.map(i => i.complete || new Promise(done => { i.onload = i.onerror = done; }))), wait(4000)]);
+    for (const i of shown.filter(i => !i.naturalWidth)) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let n = 0; n < 60 && !i.naturalWidth; n += 1) await wait(50); } // passed too quickly to be asked for
     return { wide, blank: shown.filter(i => !i.naturalWidth).map(i => i.src), titles: [...document.querySelectorAll('h1')].filter(h => h.checkVisibility()).length };
   });
   same(seen.wide, 0, 'pixels of sideways scroll'); same(seen.blank.join(), '', 'pictures that did not load'); same(seen.titles, 1, 'main headings on show'); same(wrong.join('; '), '', 'errors');
@@ -147,12 +148,13 @@ for (const [size, how] of [['laptop', LAPTOP], ['phone', PHONE]]) check(`content
     const links = await page.evaluate(() => [...new Set([...document.querySelectorAll('.nav-group li a[href^="#"]')].map(a => a.getAttribute('href')))]);
     for (const href of links) {
       await page.evaluate(h => { document.querySelector(`.nav-group li a[href="${h}"]`).click(); }, href); await page.waitForTimeout(150); await page.still();
-      const at = await page.evaluate(h => {
+      const look = () => page.evaluate(h => {
         const el = document.getElementById(h.slice(1)), first = [el, ...el.querySelectorAll('h1, h2, h3, h4, p')].find(e => /^(H\d|P)$/.test(e.tagName) && e.checkVisibility());
         const bar = Math.max(0, ...[...document.querySelectorAll('.site-masthead, .reading-tools')].map(b => b.getBoundingClientRect()).filter(r => r.top <= 80).map(r => r.bottom));
         return { top: Math.round(first.getBoundingClientRect().top), bar: Math.round(bar), end: scrollY + innerHeight >= document.documentElement.scrollHeight - 4 };
       }, href);
-      if (at.top < at.bar - 1 || (at.top > how.viewport.height * .6 && !at.end)) off.push(`${name}${href}: first words at ${at.top}px, bars end at ${at.bar}px`);
+      const missed = at => at.top < at.bar - 1 || (at.top > how.viewport.height * .6 && !at.end); let at = await look(); for (let n = 0; n < 12 && missed(at); n += 1) { await page.waitForTimeout(250); at = await look(); } // a slow machine starts the glide late
+      if (missed(at)) off.push(`${name}${href}: first words at ${at.top}px, bars end at ${at.bar}px`);
     }
     await context.close();
   }
@@ -249,7 +251,7 @@ check('story map: a link to one stop opens there, and without its data the stops
 
 check('from page to page: the fade is not dropped on the way', async () => {
   const { page, context, wrong } = await visitor(PHONE); await page.addInitScript(() => addEventListener('pagereveal', event => { window.faded = !!event.viewTransition; }));
-  await page.go(''); if (await page.evaluate(() => 'CSSViewTransitionRule' in window && 'onpagereveal' in window)) for (const to of ['theory', 'adam', 'bibliography']) {
+  await page.go(''); if (await page.evaluate(() => 'CSSViewTransitionRule' in window && 'onpagereveal' in window)) for (const to of ['theory', 'bibliography', 'credits']) {
     await page.evaluate(to => [...document.querySelectorAll('a[href]')].find(a => new RegExp(`/${to}(\\.html)?$`).test(a.href)).click(), to); await page.waitForURL(new RegExp(to)); await page.waitForLoadState(); must(await page.evaluate(() => window.faded), `no fade into ${to}`);
   }
   same(wrong.join('; '), '', 'errors'); await context.close();

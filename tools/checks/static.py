@@ -224,6 +224,13 @@ def check_words(pages):
                 bad(f'{name}:{line}', f'broken characters in "{text.strip()[:50]}"')
 
 
+def check_fade():
+    for name in PAGES:
+        html = (SITE / name).read_text(encoding='utf-8')
+        if not 0 <= html.find('@view-transition') < html.find('rel="stylesheet"'):
+            bad(name, 'does not ask for the fade between pages before its first stylesheet, so Chrome drops it')
+
+
 def check_files():
     total = 0
     for f in SITE.rglob('*'):
@@ -272,6 +279,7 @@ def main():
     check_sitemap(pages)
     check_search_index(pages)
     check_words(pages)
+    check_fade()
     check_files()
     check_builders()
     if '--links' in sys.argv:
