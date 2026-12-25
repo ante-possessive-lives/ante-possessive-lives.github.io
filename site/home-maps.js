@@ -36,6 +36,35 @@ const trip = (gl, to) => {
   return Math.min(3000, 1000 * length / 1.1);
 };
 
+/* The opening: the land both lives crossed, the room kept clear round it, and the two names on it. */
+const around = people => { const boxes = people.map(w => w.box); return [[Math.min(...boxes.map(b => b[0][0])), Math.min(...boxes.map(b => b[0][1]))], [Math.max(...boxes.map(b => b[1][0])), Math.max(...boxes.map(b => b[1][1]))]]; };
+const openRoom = (W, H, wide) => (wide ? { left: W * .36 + 30, right: 280, top: 70, bottom: 120 } : { left: 30, right: 30, top: Math.min(96, H * .3), bottom: Math.min(50, H * .2) });
+const nameTag = w => {
+  const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; const name = document.createElement('strong'); name.textContent = w.name; el.append(name); const about = document.createElement('span'); const [place, when] = w.about.split(' · '); const dot = document.createElement('i'); dot.textContent = ' · '; const date = document.createElement('b'); date.textContent = when; about.append(place, dot, date); el.append(' ', about); el.addEventListener('click', () => view(w.key));
+  const wide = innerWidth > 900; const boston = w.key === 'adam';
+  return { el, at: boston ? w.box[1] : w.stops[2].at, anchor: boston ? (wide ? 'left' : 'bottom-right') : 'bottom', offset: boston ? (wide ? [18, 0] : [26, -8]) : [0, -10] };
+};
+/* The names stand in their places at once, and the map comes in behind them: on a slow line it is seconds away. */
+const early = () => {
+  if (panes[0].drawn) return;
+  const held = document.activeElement?.closest('.d-early'); stage.querySelectorAll('.d-early').forEach(el => el.remove());
+  const map = panes[0].q('.d-map'); const W = map.clientWidth; const H = map.clientHeight;
+  if (now() !== 'open' || H < 120) return;
+  const room = openRoom(W, H, innerWidth > 900); const [low, high] = around(Object.values(WHO)).map(flatten); // flatten: 0..1 across the world, y down
+  const scale = Math.min((W - room.left - room.right) / (high.x - low.x), (H - room.top - room.bottom) / (low.y - high.y));
+  Object.values(WHO).forEach(w => {
+    const { el, at, anchor, offset } = nameTag(w); const p = flatten(at);
+    const x = room.left + (W - room.left - room.right) / 2 + (p.x - (low.x + high.x) / 2) * scale + offset[0]; const y = room.top + (H - room.top - room.bottom) / 2 + (p.y - (low.y + high.y) / 2) * scale + offset[1];
+    el.classList.add('d-early'); el.style.transform = `translate(${{ left: '0,-50%', bottom: '-50%,-100%', 'bottom-right': '-100%,-100%' }[anchor]}) translate(${Math.round(x)}px,${Math.round(y)}px)`;
+    map.append(el); if (held?.classList.contains(`is-${w.key}`)) el.focus({ preventScroll: true });
+  });
+};
+/* Once the map has come up behind them, its own names take over. */
+const settled = () => {
+  const held = document.activeElement?.closest('.d-early'); if (held) stage.querySelector(`.d-gl .d-who.${held.classList.contains('is-adam') ? 'is-adam' : 'is-jp'}`)?.focus({ preventScroll: true });
+  stage.querySelectorAll('.d-early').forEach(el => el.remove()); roomed.disconnect();
+};
+
 let lib = null;
 class Pane {
   constructor(el) {
@@ -61,7 +90,7 @@ class Pane {
       gl.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       for (const likely of [false, true]) line(`route-${likely}`, ['==', ['get', 'likely'], likely], { 'line-color': '#762e37', 'line-width': 2.25, 'line-opacity': .38, ...(likely ? { 'line-dasharray': [.1, 3] } : {}) });
       for (const likely of [false, true]) line(`here-${likely}`, ['==', ['get', 'to'], -1], { 'line-color': '#9c2f3a', 'line-width': 3.5, ...(likely ? { 'line-dasharray': [.1, 2.4] } : {}) });
-      this.el.classList.add('is-ready'); this.drawn = true; this.draw();
+      this.el.classList.add('is-ready'); this.drawn = true; this.draw(); if (this === panes[0]) setTimeout(settled, 520); // .d-gl fades in over 500ms
       whenDrawn(gl, () => {
         this.el.classList.add('is-drawn');
         if (this === panes[0] && performance.now() < 3000) setTimeout(turn, 1000); // the title's word turns once the sea is up; on a slow line it stays put
@@ -116,11 +145,7 @@ class Pane {
           el.addEventListener('click', () => { if (!this.who) { view(w.key); return; } this.go(pin.stops.find(i => i > this.n) ?? pin.stops[0]); });
           places[key] = pin; this.pins.push(pin);
         });
-        if (!this.who) {
-          const el = document.createElement('button'); el.type = 'button'; el.className = `d-who is-${w.key}`; const name = document.createElement('strong'); name.textContent = w.name; el.append(name); const about = document.createElement('span'); const [place, when] = w.about.split(' · '); const dot = document.createElement('i'); dot.textContent = ' · '; const date = document.createElement('b'); date.textContent = when; about.append(place, dot, date); el.append(' ', about); el.addEventListener('click', () => view(w.key));
-          const wide = innerWidth > 900; const boston = w.key === 'adam';
-          this.pins.push({ w, stops: [], el, mark: new lib.Marker({ element: el, anchor: boston ? (wide ? 'left' : 'bottom-right') : 'bottom', offset: boston ? (wide ? [18, 0] : [26, -8]) : [0, -10] }).setLngLat(boston ? w.box[1] : w.stops[2].at).addTo(gl) });
-        }
+        if (!this.who) { const { el, at: place, anchor, offset } = nameTag(w); this.pins.push({ w, stops: [], el, mark: new lib.Marker({ element: el, anchor, offset }).setLngLat(place).addTo(gl) }); }
       });
     }
     // The opening carries the title and the two names, so other names wait until someone looks closer.
@@ -136,10 +161,11 @@ class Pane {
     let to;
     if (s?.at) to = { center: s.at, zoom: s.zoom, padding: pad };
     else {
-      const boxes = this.all.map(w => w.box); const all = [[Math.min(...boxes.map(b => b[0][0])), Math.min(...boxes.map(b => b[0][1]))], [Math.max(...boxes.map(b => b[1][0])), Math.max(...boxes.map(b => b[1][1]))]];
-      const room = this.who ? 60 : 30; const extra = this.who || !wide ? { top: this.who ? Math.min(60, H * .25) : Math.min(96, H * .3), bottom: Math.min(50, H * .2), left: 0, right: 0 } : { top: 70, bottom: 70, left: W * .36, right: 250 };
+      const all = around(this.all);
+      const room = 60; const extra = { top: Math.min(60, H * .25), bottom: Math.min(50, H * .2) };
+      const open = this.who ? { left: pad.left + room, right: pad.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) } : openRoom(W, H, wide);
       gl.setPadding({ left: 0, right: 0, top: 0, bottom: 0 });
-      const c = gl.cameraForBounds(all, { padding: 0, maxZoom: 11, ...(H < 120 ? {} : { padding: { left: pad.left + extra.left + room, right: pad.right + extra.right + room, top: extra.top, bottom: extra.bottom + (wide ? 50 : 0) } }) }) || { center: gl.getCenter(), zoom: gl.getZoom() };
+      const c = gl.cameraForBounds(all, { maxZoom: 11, padding: H < 120 ? 0 : open }) || { center: gl.getCenter(), zoom: gl.getZoom() };
       to = { center: c.center, zoom: c.zoom, padding: { left: 0, right: 0, top: 0, bottom: 0 } };
     }
     if (still.matches || !this.placed) gl.jumpTo(to); else gl.flyTo({ ...to, curve: 1.5, duration: trip(gl, to), essential: true });
@@ -164,7 +190,7 @@ const view = (v, set = {}, push = true) => {
   stage.querySelectorAll('.d-views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   panes[0].show(v === 'open' ? [WHO.adam, WHO.jp] : [WHO[v === 'two' ? 'adam' : v]], v === 'open' ? 0 : at[v === 'two' ? 'adam' : v]);
   if (v === 'two') panes[1].show([WHO.jp], at.jp);
-  if (lib) load(); titled();
+  early(); if (lib) load(); titled();
   if (push) { // the word just pressed leaves the map, so keep the keyboard's place
     (v === 'open' ? stage.querySelector('.d-who, .d-views button:not([aria-pressed="true"])') : panes[0].q(v !== 'two' && innerWidth > 900 ? '.d-list [aria-current]' : 'select'))?.focus({ preventScroll: true });
     keep(true); if (innerWidth <= 900) scrollTo({ top: stage.getBoundingClientRect().top + scrollY, behavior: 'instant' });
@@ -196,15 +222,15 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') panes[0].go(panes[0].n + 1); else if (e.key === 'ArrowLeft') panes[0].go(panes[0].n - 1);
 });
 let size = innerWidth; addEventListener('resize', () => { if (innerWidth === size) return; const turned = (innerWidth > 900) !== (size > 900); size = innerWidth; panes.forEach(p => { if (p.drawn && p.el.offsetParent) { if (p.moved && !turned) { p.gl.resize(); return; } p.held = null; p.placed = false; p.draw(); } }); });
-// The names are on the map, so until it is drawn (or if it can't be) they are offered as words.
+const roomed = new ResizeObserver(early); roomed.observe(panes[0].q('.d-map'));
+// The names are on the map, so if it can't be drawn they are offered as words.
 Object.values(WHO).forEach(w => { const b = document.createElement('button'); b.type = 'button'; b.className = 'd-who-plain'; b.textContent = w.name; b.addEventListener('click', () => view(w.key)); stage.querySelector('.d-views').append(b); });
 // The box round a title is for people using the keyboard, not for a click.
 addEventListener('pointerdown', () => stage.classList.add('is-pointer'), true); addEventListener('keydown', () => stage.classList.remove('is-pointer'), true);
-const slow = setTimeout(() => stage.classList.add('is-slow'), 3000);
 const fail = error => { console.warn('Maps:', error.message); stage.classList.add('is-mapless'); }; // the stops can still be read
 // Each map answers for itself: if the second can't be drawn, the first stays.
 const load = () => {
-  const first = panes[0].map().then(() => { clearTimeout(slow); stage.classList.remove('is-slow', 'is-mapless'); }).catch(fail);
+  const first = panes[0].map().then(() => { stage.classList.remove('is-mapless'); }).catch(fail);
   if (now() === 'two') first.then(() => panes[0].drawn && panes[1].map()).then(() => panes[1].el.classList.remove('is-bare')).catch(error => { console.warn('Maps:', error.message); panes[1].el.classList.add('is-bare'); });
 };
 if (!fromHash()) view('open', {}, false);

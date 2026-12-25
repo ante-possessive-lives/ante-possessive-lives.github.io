@@ -27,6 +27,11 @@
 <meta name="twitter:image:alt" content="Ante-Possessive Lives in the Americas, with the project’s A and the credits: Professor David Kazanjian, University of Pennsylvania; Braden Lipman, Gabriela Chavez Hernandez and Andrew Cao. Below, details of two maps: John Foster’s New England, 1677, and Antonio Espinosa’s Yucatán, about 1910."/>
 <!-- /Sharing preview -->
 <link href="styles.css?v=20261213t" rel="stylesheet"/>
+<!-- The map's parts are asked for together, not one after another. The addresses must match the ones the scripts use. -->
+<link rel="modulepreload" href="home-maps.js?v=20261225a"/>
+<link rel="modulepreload" href="journey.js?v=20261216r2"/>
+<link rel="modulepreload" href="vendor/maplibre/maplibre-gl.mjs"/>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin/>
 <link href="interface.css?v=20261216r2" rel="stylesheet"/>
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261214"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261215"/>
@@ -35,8 +40,8 @@
 <link href="combined.css?v=20261216r2" rel="stylesheet"/>
 <link href="header.css?v=20261216r2" rel="stylesheet"/>
 <link href="vendor/maplibre/maplibre-gl.css" rel="stylesheet"/>
-<link href="home.css?v=20261216t" rel="stylesheet"/>
-<link href="home-maps.css?v=20261220g" rel="stylesheet"/>
+<link href="home.css?v=20261225a" rel="stylesheet"/>
+<link href="home-maps.css?v=20261225a" rel="stylesheet"/>
 <link href="motion.css?v=20261216ease" rel="stylesheet"/>
 <link href="links.css?v=20261220" rel="stylesheet"/>
 <noscript><style>.d-stage { height: auto; min-height: 0; } .d-title { position: static; } .d-panes, .d-views { display: none; }</style></noscript>
@@ -223,7 +228,7 @@
 </template>
 <!-- stops:end -->
 <nav class="r-index" id="project-index" aria-label="Project index">
-<div class="index-save-wrapper"><a class="r-entry" href="theory.html"><span class="r-pic is-mani"><img src="display/mani-map-tulane-960.webp" alt="" width="960" height="1228" decoding="async" loading="lazy"/></span><span class="r-kind">Framework</span><span class="r-name">Theory &amp; Method</span><span class="r-place">Ante-possession · Recursivity</span><span class="r-desc">Concepts for reading the cases without treating possession as their natural starting point.</span></a><button type="button" data-bookmark-path="theory.html" data-bookmark-label="Theory &amp; Method" hidden></button></div>
+<div class="index-save-wrapper"><a class="r-entry" href="theory.html"><span class="r-pic is-mani"><picture><source media="(max-width: 700px)" srcset="display/mani-map-detail-840.webp" width="840" height="456"/><source media="(max-width: 1000px)" srcset="display/mani-map-detail-640.webp" width="640" height="577"/><img src="display/mani-map-detail.webp" alt="" width="960" height="620" decoding="async" loading="lazy"/></picture></span><span class="r-kind">Framework</span><span class="r-name">Theory &amp; Method</span><span class="r-place">Ante-possession · Recursivity</span><span class="r-desc">Concepts for reading the cases without treating possession as their natural starting point.</span></a><button type="button" data-bookmark-path="theory.html" data-bookmark-label="Theory &amp; Method" hidden></button></div>
 <div class="index-save-wrapper"><a class="r-entry" href="adam.html"><span class="r-pic is-foster"><img alt="" src="display/new-england-1677-detail.webp" width="918" height="357" srcset="display/new-england-1677-detail-480.webp 480w, display/new-england-1677-detail.webp 918w" sizes="(max-width: 900px) 92vw, 32vw" decoding="async" loading="lazy"/></span><span class="r-kind">Case study</span><span class="r-name">Adam Saffin</span><span class="r-place">Boston &amp; Bristol, New England · c.&nbsp;1694–1715</span><span class="r-desc">From a legal struggle over freedom to Black collective care within colonial New England’s racial infrastructure.</span></a><button type="button" data-bookmark-path="adam.html" data-bookmark-label="Adam Saffin" hidden></button></div>
 <div class="index-save-wrapper"><a class="r-entry" href="juan-patricio.html"><span class="r-pic is-espinosa"><img alt="" src="display/yucatan-espinosa-detail.webp" width="924" height="360" srcset="display/yucatan-espinosa-detail-480.webp 480w, display/yucatan-espinosa-detail.webp 924w" sizes="(max-width: 900px) 92vw, 32vw" decoding="async" loading="lazy"/></span><span class="r-kind">Case study</span><span class="r-name">Juan Patricio</span><span class="r-place">Yucatán Peninsula · 1690s</span><span class="r-desc">An enslaved Black man whose relationship with a Maya woman reveals forms of social life that exceed possession.</span></a><button type="button" data-bookmark-path="juan-patricio.html" data-bookmark-label="Juan Patricio" hidden></button></div></nav>
 <div class="r-foot"><p class="r-source">Adam Saffin StoryMap developed by Braden Lipman · Juan Patricio StoryMap developed by Gabriela Chavez Hernandez<br/>Theory &amp; Method · Detail, Gaspar Antonio Chi, <cite>The Maní Land Treaty Map</cite>, 1557, version of 1596. Courtesy of The Latin American Library, Tulane University.<br/>Adam Saffin · Detail, John Foster, <cite>A Map of New-England</cite>, 1677. Norman B. Leventhal Map &amp; Education Center, Boston Public Library. CC BY 2.0.<br/>Juan Patricio · Detail, Antonio Espinosa, <cite>Mapa de la península de Yucatán</cite>, ca. 1910.</p><footer class="landing-colophon">
