@@ -452,6 +452,18 @@ def svg_view(key, vkey, coast):
 # ---------------------------------------------------------------------------
 # HTML
 # ---------------------------------------------------------------------------
+# The licences ask for a link to themselves. Only the link is added: the words stay as they are.
+LICENCES = {'CC BY 2.0': 'licenses/by/2.0', 'CC BY-SA 4.0': 'licenses/by-sa/4.0', 'CC BY-NC-ND 4.0': 'licenses/by-nc-nd/4.0', 'CC0': 'publicdomain/zero/1.0'}
+
+
+def credit_line(words):
+    line = html.escape(curl(words), quote=False)
+    for name, path in LICENCES.items():
+        if line.endswith(f' {name}.'):
+            return f'{line[:-len(name) - 1]}<a href="https://creativecommons.org/{path}/" rel="license noopener" target="_blank">{name}</a>.'
+    return line
+
+
 def build(key, coast):
     m = MAPS[key]
     _, stops = load(key)
@@ -486,18 +498,30 @@ def build(key, coast):
         if img and not img.get('omit') and not (stays and img['file'] == last_file):
             cap = render_inline(re.sub(r'\s+', ' ', stop['caption']).strip()) if stop['caption'] else ''
             credit = img.get('credit') or stop['credit']
-            credit_html = f'<span class="route-credit">{html.escape(curl(credit), quote=False)}</span>' if credit else ''
+            credit_html = f'<span class="route-credit">{credit_line(credit)}</span>' if credit else ''
             # A caption without a closing stop gets one when a credit follows it.
             if cap and credit_html and not re.search(r'[.?!][”’]?$', cap):
                 cap = re.sub(r'([”’]?)$', r'.\1', cap, count=1)
             caption = f'<figcaption>{cap}{" " if cap and credit_html else ""}{credit_html}</figcaption>' if (cap or credit_html) else ''
             w, h = img['size']
-            out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
+            out.append(f'<figure><img src="storymap/{pre}/{img["file"]}" alt="{html.escape(img["alt"])}" width="{w}" height="{h}" {lighter(pre, img["file"], w, h)} style="--ar:{w / h:.4f}" loading="lazy" decoding="async"/>{caption}</figure>')
         out.append('</div></li>')
         last_spot, last_file = spot, img and img['file']
     out.append('</ol></div>')
     out.append(END)
     return '\n'.join(out)
+
+
+def lighter(pre, file, w, h):
+    """The lighter copy (tools/build-pictures.py) for the page, with the original after it for a screen that needs more.
+    The widths are journey.css's: 300px tall at most, 230px on a phone, and never wider than the card."""
+    copy = f'storymap/{pre}/small/{file.rsplit(".", 1)[0]}.webp'
+    if not (SITE / copy).exists():
+        sys.exit(f'{copy} is missing: run python3 tools/build-pictures.py')
+    cw = round(w * min(1, 960 / max(w, h)))
+    more = f', storymap/{pre}/{file} {w}w' if w > cw else ''
+    return (f'srcset="{copy} {cw}w{more}" '
+            f'sizes="(max-width: 900px) min({round(230 * w / h)}px, calc(100vw - 48px)), min({round(300 * w / h)}px, 90vw)"')
 
 
 def image_sizes():

@@ -16,6 +16,7 @@ PAGES = [('index.html', 'Home'), ('theory.html', 'Theory & Method'), ('adam.html
          ('juan-patricio.html', 'Juan Patricio'), ('bibliography.html', 'Sources'), ('credits.html', 'About')]
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 SKIP = {'script', 'style', 'svg', 'nav', 'template'}
+INLINE = {'a', 'abbr', 'b', 'cite', 'em', 'i', 'q', 's', 'strong', 'sub', 'sup'}  # part of the words around them; anything else stands apart
 
 
 class Node:
@@ -31,8 +32,8 @@ class Node:
             if isinstance(child, str):
                 parts.append(child)
             elif child.tag not in SKIP and 'j-stops' not in child.classes() and 'section-return' not in child.classes():
-                parts.append(child.text())
-        return ' '.join(parts)
+                parts.append(child.text() if child.tag in INLINE else f' {child.text()} ')
+        return ''.join(parts)
 
     def walk(self):
         for child in self.children:

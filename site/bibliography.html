@@ -4,6 +4,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- The fade between pages is asked for here. In a stylesheet it came too late, and Chrome often dropped it. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<!-- Until the scripts have run (or failed), header.css shows the page as they will leave it, so nothing jumps. -->
+<script>(c => { c.add('is-opening'); addEventListener('DOMContentLoaded', () => c.remove('is-opening')); })(document.documentElement.classList)</script>
 <meta name="color-scheme" content="light"/>
 <title>Sources | Ante-Possessive Lives in the Americas</title>
 <!-- Sharing preview -->
@@ -30,11 +34,11 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261214"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261215"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215"/>
-<link href="curation.css?v=20261216ease" rel="stylesheet"/>
+<link href="curation.css?v=20261225a" rel="stylesheet"/>
 <link href="combined.css?v=20261216r2" rel="stylesheet"/>
-<link href="header.css?v=20261216r2" rel="stylesheet"/>
+<link href="header.css?v=20261225a" rel="stylesheet"/>
 <link href="motion.css?v=20261216ease" rel="stylesheet"/>
-<link href="links.css?v=20261220" rel="stylesheet"/>
+<link href="links.css?v=20261225" rel="stylesheet"/>
 </head>
 <body class="content-page bibliography-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -205,11 +209,11 @@
 </article>
 <article class="citation-entry">
 <p class="usage-note">Regional context map · Adam</p>
-<p>Foster, John. <em>A Map of New-England, Being the First That Ever Was Here Cut</em>. Boston, 1677. Norman B. Leventhal Map &amp; Education Center, Boston Public Library. Wikimedia Commons. CC BY 2.0. <a class="source-link" href="https://commons.wikimedia.org/wiki/File:A_map_of_New_England,_being_the_first_that_ever_was_here_cut_..._places_(2675732378).jpg" rel="noopener" target="_blank">Source record</a>.</p>
+<p>Foster, John. <em>A Map of New-England, Being the First That Ever Was Here Cut</em>. Boston, 1677. Norman B. Leventhal Map &amp; Education Center, Boston Public Library. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>. <a class="source-link" href="https://commons.wikimedia.org/wiki/File:A_map_of_New_England,_being_the_first_that_ever_was_here_cut_..._places_(2675732378).jpg" rel="noopener" target="_blank">Source record</a>.</p>
 </article>
 <article class="citation-entry">
 <p class="usage-note">Colonial cartography · Adam</p>
-<p>Norman B. Leventhal Map &amp; Education Center. “[Map of Eastern Massachusetts and Vicinity].” 1711. Boston Public Library. Wikimedia Commons. CC BY 2.0. <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Map_of_eastern_Massachusetts_and_vicinity_%282674600339%29.jpg" rel="noopener" target="_blank">Source record</a>.</p>
+<p>Norman B. Leventhal Map &amp; Education Center. “[Map of Eastern Massachusetts and Vicinity].” 1711. Boston Public Library. Wikimedia Commons. <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>. <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Map_of_eastern_Massachusetts_and_vicinity_%282674600339%29.jpg" rel="noopener" target="_blank">Source record</a>.</p>
 </article>
 <article class="citation-entry">
 <p class="usage-note">Archival cartography · Theory</p>
@@ -251,7 +255,7 @@
 </nav>
 </main>
 </div>
-<script src="interface.js?v=20261216r2" defer></script>
+<script src="interface.js?v=20261225a" defer></script>
 <script src="curation.js?v=20261216cite" defer></script>
 <script src="search-bar.js?v=20261216r3" defer></script>
 </body>

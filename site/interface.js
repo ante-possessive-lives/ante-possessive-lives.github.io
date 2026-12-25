@@ -118,7 +118,15 @@
       details.open = false;
       details.querySelector('summary').focus({preventScroll: true});
       event.preventDefault();
+      return;
     }
+    // Text size stays on screen while the page scrolls, so Escape closes it from anywhere (an open picture or dialog goes first).
+    const settings = document.querySelector('.reading-settings[open]');
+    if (settings && !event.defaultPrevented && !document.querySelector('dialog[open]')) { settings.open = false; event.preventDefault(); }
+  });
+  addEventListener('pointerdown', event => {
+    const settings = document.querySelector('.reading-settings[open]');
+    if (settings && !settings.contains(event.target)) settings.open = false;
   });
 
   const goToHash = async (hash, updateHistory = true, smooth = true) => {
@@ -640,13 +648,26 @@
   });
 
   const images = Array.from(document.querySelectorAll('.article-shell img')).filter(img => !img.closest('.comparison-slider,.chapter-source-plate'));
-  let viewer, lastTrigger, viewerEntry = false;
+  let viewer, lastTrigger, viewerEntry = false, viewerTop = 0;
   // An enlarged picture is one step in the browser's history, so Back closes it and stays on the page.
   function leaveViewer() {
     if (!viewerEntry) return false;
     viewerEntry = false;
     if (viewer.open) viewer.close();
+    returnToTrigger();
     return true;
+  }
+  // Stepping back can make the browser scroll: to the section named in the address, or, in Chrome, gliding to an older place.
+  // The button that opened the picture goes back to the height on the screen it had, and takes the focus again.
+  function returnToTrigger() {
+    const settle = () => {
+      if (!lastTrigger?.getClientRects().length) return;
+      const off = lastTrigger.getBoundingClientRect().top - viewerTop;
+      if (Math.abs(off) > 1) scrollBy({ top: off, behavior: 'instant' });
+      if (document.activeElement !== lastTrigger) lastTrigger.focus({ preventScroll: true });
+    };
+    settle();
+    requestAnimationFrame(() => { settle(); requestAnimationFrame(() => { settle(); history.scrollRestoration = 'auto'; }); });
   }
   const openImage = (img, trigger) => {
     if (!viewer) {
@@ -665,7 +686,7 @@
       viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
       viewer.addEventListener('close', () => { if (viewerEntry) history.back(); lastTrigger?.focus({preventScroll: true}); });
     }
-    lastTrigger = trigger;
+    lastTrigger = trigger; viewerTop = trigger.getBoundingClientRect().top;
     const credit = img.closest('figure')?.querySelector('.route-credit')?.textContent;
     viewer.querySelector('.viewer-bar p').textContent = credit ? `${img.alt} ${credit}` : img.alt;
     const full = viewer.querySelector('.viewer-stage img'); full.alt = img.alt;
@@ -676,7 +697,7 @@
     viewer.querySelector('.viewer-stage').classList.remove('is-zoomed'); full.style.width = '';
     viewer.querySelector('.viewer-stage').scrollTop = 0; viewer.querySelector('.viewer-stage').scrollLeft = 0;
     viewer.querySelector('.viewer-zoom').textContent = 'Zoom in +'; viewer.querySelector('.viewer-zoom').setAttribute('aria-pressed', 'false'); viewer.showModal();
-    if (!viewerEntry) { history.pushState(null, '', location.href); viewerEntry = true; }
+    if (!viewerEntry) { history.scrollRestoration = 'manual'; history.pushState(null, '', location.href); viewerEntry = true; } // the page keeps its own place while the picture is up
   };
   images.forEach(img => {
     const tools = document.createElement('div'); tools.className = 'image-tools';

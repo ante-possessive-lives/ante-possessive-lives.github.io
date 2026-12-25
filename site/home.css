@@ -18,7 +18,7 @@ h1#project-title span { display: block; white-space: nowrap; }
 .r-pic { position: relative; height: var(--pic); margin-bottom: 14px; overflow: hidden; }
 .r-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* A detail of the Maní map, in grey with more contrast to sit beside the two case maps. The whole map is untouched on the theory page. */
-.r-pic.is-mani img { position: absolute; top: 0; left: -6%; width: 112%; max-width: none; height: auto; transform: translateY(-15.5%); filter: grayscale(1) brightness(.8) contrast(1.9); }
+.r-pic.is-mani img { position: absolute; top: 0; left: -6%; width: 112%; max-width: none; height: auto; min-height: 100%; filter: grayscale(1) brightness(.8) contrast(1.9); }
 .r-pic.is-foster img { filter: grayscale(1) brightness(1.02) contrast(1.1); } .r-pic.is-espinosa img { filter: grayscale(1) brightness(.84) contrast(1.4); }
 .r-kind { font: italic 17px/1.4 var(--font-serif); color: var(--seal-wax); }
 .r-name { font-size: clamp(28px, 2.2vw, 38px); font-weight: 500; letter-spacing: -.02em; line-height: 1.15; margin: 2px 0 5px; }

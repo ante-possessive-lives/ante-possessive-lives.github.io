@@ -4,6 +4,10 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- The fade between pages is asked for here. In a stylesheet it came too late, and Chrome often dropped it. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<!-- Until the scripts have run (or failed), header.css shows the page as they will leave it, so nothing jumps. -->
+<script>(c => { c.add('is-opening'); addEventListener('DOMContentLoaded', () => c.remove('is-opening')); })(document.documentElement.classList)</script>
 <meta name="color-scheme" content="light"/>
 <title>Adam Saffin | Ante-Possessive Lives in the Americas</title>
 <!-- Sharing preview -->
@@ -30,13 +34,13 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261214"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261215"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215"/>
-<link href="curation.css?v=20261216ease" rel="stylesheet"/>
+<link href="curation.css?v=20261225a" rel="stylesheet"/>
 <link href="vendor/maplibre/maplibre-gl.css?v=6.22.0" rel="stylesheet"/>
 <link href="journey.css?v=20261216ease" rel="stylesheet"/>
 <link href="combined.css?v=20261216r2" rel="stylesheet"/>
-<link href="header.css?v=20261216r2" rel="stylesheet"/>
+<link href="header.css?v=20261225a" rel="stylesheet"/>
 <link href="motion.css?v=20261216ease" rel="stylesheet"/>
-<link href="links.css?v=20261220" rel="stylesheet"/>
+<link href="links.css?v=20261225" rel="stylesheet"/>
 </head>
 <body class="content-page page-saffin">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -102,7 +106,7 @@
 <p>For fuller historical context, see <a href="theory.html#theory-slave-trade">Theory &amp; Method</a> and David Kazanjian’s <a class="source-link" href="bibliography.html#src-kazanjian-infrastructure">“Infrastructure in Black.”</a></p>
 </aside>
 <figure class="adam-figure adam-context-map">
-<img alt="Woodcut map of New England printed in 1677, with west at the top: towns, rivers and hills from Connecticut to Maine, including Mount Hope, Plymouth and Boston, and ships off the coast." src="adam-new-england-map-1677.jpg" width="1800" height="1416" decoding="async" loading="lazy"/>
+<img alt="Woodcut map of New England printed in 1677, with west at the top: towns, rivers and hills from Connecticut to Maine, including Mount Hope, Plymouth and Boston, and ships off the coast." src="adam-new-england-map-1677.jpg" width="1800" height="1416" srcset="display/adam-new-england-map-1677-480.webp 480w, display/adam-new-england-map-1677-960.webp 960w, display/adam-new-england-map-1677-1600.webp 1600w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) min(88vw, 720px), 720px" decoding="async" loading="lazy"/>
 <figcaption class="figure-caption">
 <strong>Figure II.II. Regional context.</strong> New England as mapped in Boston in 1677, with west at the top. The map situates Mount Hope, Plymouth, Rhode Island, and Boston within the colonial geography surrounding Adam’s case.
 <span class="figure-source">John Foster, <a href="https://commons.wikimedia.org/wiki/File:A_map_of_New_England,_being_the_first_that_ever_was_here_cut_..._places_(2675732378).jpg" rel="noopener" target="_blank"><em>A Map of New-England</em></a>, 1677, Norman B. Leventhal Map &amp; Education Center, Boston Public Library, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>.</span>
@@ -121,67 +125,67 @@
 <li class="j-stop" id="adam-stop-1"><div class="j-card">
 <h3>Adam’s Story</h3>
 <p>In 1694 John Saffin, a merchant and judge, leased a farm in Bristol, and Adam with it, to Thomas Shepherd for seven years, and promised in writing to free Adam at the end of them if he worked “chearfully quietly and Industriously.”</p>
-<figure><img src="storymap/adam/00-record-volume.jpg" alt="A large leather-bound record volume lying on a reading-room table." width="1200" height="900" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Suffolk Court Files, vol. 58, May to October 1703. Massachusetts Archives.</span></figcaption></figure>
+<figure><img src="storymap/adam/00-record-volume.jpg" alt="A large leather-bound record volume lying on a reading-room table." width="1200" height="900" srcset="storymap/adam/small/00-record-volume.webp 960w, storymap/adam/00-record-volume.jpg 1200w" sizes="(max-width: 900px) min(307px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Suffolk Court Files, vol. 58, May to October 1703. Massachusetts Archives.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-2" data-lat="41.721000" data-lon="-71.283000" data-zoom="12" data-label="Boundfield Farm"><div class="j-card">
 <h3><span class="route-stop-date">1694-1699</span> Boundfield Farm</h3>
 <p>John Saffin enslaved Adam sometime before 1694, when he hired Adam and the Boundfield farm out to Thomas Shepherd Jr. for seven years. The deed from that arrangement became the crux of their later dispute: Adam claimed it promised him freedom at the end of the term, while Saffin claimed Adam had forfeited that promise by not working “chearfully quietly and Industriously,” as required.</p>
-<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-3" data-lat="42.361700" data-lon="-71.056800" data-zoom="15" data-label="Saffin’s Estates"><div class="j-card">
 <h3><span class="route-stop-date">March 25, 1701</span> Saffin’s Estates</h3>
 <p>Shepherd put Adam to work on Boundfield farm, but later told Saffin he no longer wanted Adam, calling him “proud and surlie.” In 1699, before Adam’s term was up, Saffin brought him back to Boston and hired him out piecemeal for his keep. When Adam’s promised freedom date arrived, Saffin refused to honor it, citing his attitude, and tried to send him to work for a man in Swansea. Adam refused to go, and “took his Cloaths out of the house by stealth” to move about town on his own terms. Convinced he was free under the agreement, Adam went to Judge Samuel Sewall for help. Sewall and Isaac Addington, the province’s secretary, summoned Saffin and told him to free Adam.</p>
-<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
+<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" srcset="storymap/adam/small/02-state-street.webp 960w, storymap/adam/02-state-street.jpg 1200w" sizes="(max-width: 900px) min(306px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-4" data-lat="42.355000" data-lon="-71.065500" data-zoom="15" data-label="Boston Common" data-likely><div class="j-card">
 <h3><span class="route-stop-date">Late March 1701</span> Boston Common</h3>
 <p>Saffin complained that Adam “went about the Town at his pleasure.” He may have visited acquaintances or attended to his own errands in spaces like the Common or nearby wharves, spaces where enslaved and free Black Bostonians could briefly step outside an enslaver’s direct oversight and, in small daily ways, assert the autonomy Saffin refused to grant him.</p>
-<figure><img src="storymap/adam/03-boston-1728.jpg" alt="Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf." width="1600" height="1312" style="--ar:1.2195" loading="lazy" decoding="async"/><figcaption><span class="route-credit">William Burgis, plan of Boston, 1728. Library of Congress.</span></figcaption></figure>
+<figure><img src="storymap/adam/03-boston-1728.jpg" alt="Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf." width="1600" height="1312" srcset="storymap/adam/small/03-boston-1728.webp 960w, storymap/adam/03-boston-1728.jpg 1600w" sizes="(max-width: 900px) min(280px, calc(100vw - 48px)), min(366px, 90vw)" style="--ar:1.2195" loading="lazy" decoding="async"/><figcaption><span class="route-credit">William Burgis, plan of Boston, 1728. Library of Congress.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-5" data-lat="42.357780" data-lon="-71.070280" data-zoom="15" data-label="Beacon Hill" data-likely><div class="j-card">
 <h3><span class="route-stop-date">Late March 1701</span> Beacon Hill</h3>
 <p>Beacon Hill, adjoining the Common, housed both Boston’s wealthiest families and the servants and enslaved people who ran their households. Adam likely passed through it on errands or messages, another stretch where he could move briefly without direct oversight.</p>
-<figure><img src="storymap/adam/04-beacon-hill.jpg" alt="Print of Beacon Hill partly dug away, with the beacon monument on its summit." width="1400" height="1087" style="--ar:1.2879" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Beacon Hill being dug away, from a drawing made in 1811–12. Lithograph, 1858. Library of Congress.</span></figcaption></figure>
+<figure><img src="storymap/adam/04-beacon-hill.jpg" alt="Print of Beacon Hill partly dug away, with the beacon monument on its summit." width="1400" height="1087" srcset="storymap/adam/small/04-beacon-hill.webp 960w, storymap/adam/04-beacon-hill.jpg 1400w" sizes="(max-width: 900px) min(296px, calc(100vw - 48px)), min(386px, 90vw)" style="--ar:1.2879" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Beacon Hill being dug away, from a drawing made in 1811–12. Lithograph, 1858. Library of Congress.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-6" data-lat="42.361700" data-lon="-71.056800" data-zoom="15" data-label="Saffin’s Estates"><div class="j-card">
 <h3><span class="route-stop-date">Late March 1701</span> Saffin’s Estates</h3>
 <p>Even so, Adam’s movement remained bounded: Saffin still claimed his labor and his whereabouts.</p>
-<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
+<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" srcset="storymap/adam/small/02-state-street.webp 960w, storymap/adam/02-state-street.jpg 1200w" sizes="(max-width: 900px) min(306px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-7" data-lat="42.360000" data-lon="-71.056000" data-zoom="15" data-label="Town Dock" data-likely><div class="j-card">
 <h3><span class="route-stop-date">Late March 1701</span> Boston’s Wharves</h3>
 <p>Boston’s wharves were hubs of trade, shipping news, and casual labor, another place where Adam might have gone to earn extra for his keep or simply take in the comings and goings of the port. Amidst sailors, merchants, and other Black Bostonians passing through, they offered a further pocket of movement outside Saffin’s immediate reach.</p>
-<figure><img src="storymap/adam/06-long-wharf.jpg" alt="Engraved view of Boston from the harbour, with Long Wharf reaching out among ships." width="900" height="602" style="--ar:1.4950" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Paul Revere’s view of British troops landing in Boston in 1768. Long Wharf, reaching toward the ships, was built from 1710.</span></figcaption></figure>
+<figure><img src="storymap/adam/06-long-wharf.jpg" alt="Engraved view of Boston from the harbour, with Long Wharf reaching out among ships." width="900" height="602" srcset="storymap/adam/small/06-long-wharf.webp 900w" sizes="(max-width: 900px) min(344px, calc(100vw - 48px)), min(449px, 90vw)" style="--ar:1.4950" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Paul Revere’s view of British troops landing in Boston in 1768. Long Wharf, reaching toward the ships, was built from 1710.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-8" data-lat="42.357890" data-lon="-71.051340" data-zoom="15" data-label="Waterfront"><div class="j-card">
 <h3><span class="route-stop-date">Late March 1701</span> Boston Waterfront</h3>
 <p>Saffin ignored the magistrates’ advice and, using his authority as a justice, brought Lieutenant-Colonel Penn Townsend to Sewall’s home, hoping the matter could be settled between the two justices. When they disagreed, the case went to the Superior Court. Meanwhile, Adam lived independently, working as a laborer on the Boston waterfront.</p>
-<figure><img src="storymap/adam/07-boston-waterfront.jpg" alt="Coloured view of Boston’s waterfront from the south-east, with ships in the harbour." width="1400" height="920" style="--ar:1.5217" loading="lazy" decoding="async"/><figcaption><span class="route-credit">John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. CC0.</span></figcaption></figure>
+<figure><img src="storymap/adam/07-boston-waterfront.jpg" alt="Coloured view of Boston’s waterfront from the south-east, with ships in the harbour." width="1400" height="920" srcset="storymap/adam/small/07-boston-waterfront.webp 960w, storymap/adam/07-boston-waterfront.jpg 1400w" sizes="(max-width: 900px) min(350px, calc(100vw - 48px)), min(457px, 90vw)" style="--ar:1.5217" loading="lazy" decoding="async"/><figcaption><span class="route-credit">John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-9" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
 <h3><span class="route-stop-date">May 1701</span> The Case Is Sent to Bristol</h3>
 <p>Adam’s case reached the Suffolk County Superior Court, but the Bristol witnesses failed to appear, leaving only written affidavits. The court remanded the case to Bristol’s next session for oral testimony. Meanwhile, Saffin was promoted from the Inferior Court of Common Pleas to the Superior Court of Judicature.</p>
-<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
+<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" srcset="storymap/adam/small/08-town-house.webp 960w, storymap/adam/08-town-house.jpg 1400w" sizes="(max-width: 900px) min(305px, calc(100vw - 48px)), min(397px, 90vw)" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-10" data-lat="41.670184" data-lon="-71.273206" data-zoom="12" data-label="Bristol"><div class="j-card">
 <h3><span class="route-stop-date">September 9th, 1701</span> Bristol Town House</h3>
 <p>At the Bristol sessions, the court heard the 1694 manumission agreement alongside testimony from Saffin, Shepherd, his family, and neighbors. Though some accused Adam of threatening Shepherd and striking his daughter, the evidence largely favored him. Still, Saffin, sitting as judge in his own case, framed the matter as whether “the Negro should be free... [and] have all the benefits of Law as an English man.” Despite a full hearing and Adam’s not-guilty plea, Saffin’s influence and the case’s framing as an assault produced a guilty verdict.</p>
-<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-11" data-lat="42.337850" data-lon="-71.011730" data-zoom="13" data-label="Castle Island"><div class="j-card">
 <h3><span class="route-stop-date">Early October 1701</span> Castle Island</h3>
 <p>Saffin sent Adam to work at the Castle Island forts, where he had a physical altercation with Captain Timothy Clarke. Saffin seized on the incident and tried to sell Adam out of the colony, but Isaac Addington, the province’s secretary, and other Massachusetts jurists blocked the sale, ruling that transportation out of the colony was not a penalty within Saffin’s power to impose. Addington instead ordered Adam to answer for the altercation at the Quarter Sessions. The records of that court have been lost, so the nature of its decision is unclear, though it evidently left the earlier proceedings undisturbed.</p>
-<figure><img src="storymap/adam/10-castle-island.jpg" alt="Manuscript plan of Castle Island with its star-shaped fort." width="1000" height="953" style="--ar:1.0493" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Wolfgang William Romer, plan of Castle Island, 1705. British Library.</span></figcaption></figure>
+<figure><img src="storymap/adam/10-castle-island.jpg" alt="Manuscript plan of Castle Island with its star-shaped fort." width="1000" height="953" srcset="storymap/adam/small/10-castle-island.webp 960w, storymap/adam/10-castle-island.jpg 1000w" sizes="(max-width: 900px) min(241px, calc(100vw - 48px)), min(315px, 90vw)" style="--ar:1.0493" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Wolfgang William Romer, plan of Castle Island, 1705. British Library.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-12" data-lat="41.670184" data-lon="-71.273206" data-zoom="12" data-label="Bristol"><div class="j-card">
 <h3><span class="route-stop-date">September 1702</span> Bristol Town House</h3>
 <p>Adam’s case resumed in the Bristol Superior Court after new governor Joseph Dudley arrived. Though loose and at times judicially tyrannical, Dudley did not excuse Saffin’s conduct, removing him from the bench for his interference in Adam’s first trial; the court was then filled with Saffin’s personal and political rivals. The trial was rescheduled after Adam fell ill with smallpox.</p>
-<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
 </div></li>
 <li class="j-stop" id="adam-stop-13" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
 <h3><span class="route-stop-date">November-December 1702</span> Adam Is Told to Sue Saffin</h3>
 <p>The case resumed once more, this time in Suffolk, where the court ruled that Adam’s freedom couldn’t be tried under the king’s name, since Saffin was the true party of interest. Instead, the Superior Court recommended Adam petition for enfranchisement and bring a separate suit against Saffin in the Court of Common Pleas, appointing him prominent local attorneys Thomas Newton and Joseph Hearne.</p>
-<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
+<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" srcset="storymap/adam/small/08-town-house.webp 960w, storymap/adam/08-town-house.jpg 1400w" sizes="(max-width: 900px) min(305px, calc(100vw - 48px)), min(397px, 90vw)" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
 </div></li>
 <li class="j-stop is-stay" id="adam-stop-14" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
 <h3><span class="route-stop-date">May 8, 1703</span> In Peace Until Found a Slave</h3>
@@ -218,7 +222,7 @@
 <li class="j-stop" id="adam-stop-22" data-lat="42.358880" data-lon="-71.056804" data-zoom="12" data-label="Boston"><div class="j-card">
 <h3><span class="route-stop-date">1708-1715</span> Boston</h3>
 <p>On May 4, 1708, the Selectmen ordered Adam and other free Black men of the town to work on its roads; his name recurs on similar lists in later years. By March 23, 1714, a “Proposal of Several Negroes in Boston” notes that Adam, Dick, Ned Hubbard, Robin Keats, and Mingo Walker offered to be bound for Madam Leblond, a Black woman, so that she would never be “chargeable” to the town in sickness or disaster; the Selectmen refused. On August 9, 1715, Adam’s name appears once more on a roadwork list, the last official record of his existence.</p>
-<figure><img src="storymap/adam/21-proposal-register.jpg" alt="Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men." width="1400" height="278" style="--ar:5.0360" loading="lazy" decoding="async"/><figcaption><span class="route-credit">New England Historical and Genealogical Register 31 (January 1877), 115.</span></figcaption></figure>
+<figure><img src="storymap/adam/21-proposal-register.jpg" alt="Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men." width="1400" height="278" srcset="storymap/adam/small/21-proposal-register.webp 960w, storymap/adam/21-proposal-register.jpg 1400w" sizes="(max-width: 900px) min(1158px, calc(100vw - 48px)), min(1511px, 90vw)" style="--ar:5.0360" loading="lazy" decoding="async"/><figcaption><span class="route-credit">New England Historical and Genealogical Register 31 (January 1877), 115.</span></figcaption></figure>
 </div></li>
 </ol></div>
 <!-- storymap:end -->
@@ -293,7 +297,7 @@
 </main>
 </div>
 <script src="script.js?v=20261116" defer></script>
-<script src="interface.js?v=20261216r2" defer></script>
+<script src="interface.js?v=20261225a" defer></script>
 <script src="curation.js?v=20261216cite" defer></script>
 <script type="module" src="journey.js?v=20261216r2"></script>
 <script src="search-bar.js?v=20261216r3" defer></script>
