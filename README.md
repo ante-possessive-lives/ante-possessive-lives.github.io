@@ -9,6 +9,7 @@ Web design and build by [Andrew Cao](https://andrewcao.org/), whose other work i
 ## Layout
 - `site/`: the published website, plain static HTML, CSS and JavaScript. Every push to `main` publishes it through `.github/workflows/pages.yml`.
 - `tools/preview/`: previews unpublished changes over the live site in a browser.
+- `tools/checks/`: `static.py` checks the files before every publish; `browser.mjs` uses the site in Chrome, Firefox and Safari's engine on every pull request (`.github/workflows/checks.yml`).
 - `cloudflare-redirect/`: forwards the former address, ante-possessive-lives.pages.dev, to this site.
 - `docs/storymaps/`: the published StoryMaps the case studies are built from.
 
