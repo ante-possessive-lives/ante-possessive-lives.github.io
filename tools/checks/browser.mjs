@@ -278,7 +278,8 @@ check('Home: a link to a pair of stops opens that pair', async () => {
 });
 
 /* ---------- run, a few at a time ---------- */
-const lanes = Number(process.env.CHECKS_LANES || 3); const total = list.length; const began = Date.now();
+const lanes = screen ? 1 : Number(process.env.CHECKS_LANES || 3); // on the pretend screen windows lie on top of each other, and Firefox stops drawing a page that is covered
+const total = list.length; const began = Date.now();
 { const { page, context } = await visitor(); await page.go('404.html'); console.log(`${kind} ${browser.version()}, ${await draws(page) ? 'with' : 'WITHOUT'} maps`); await context.close(); }
 await Promise.all(Array.from({ length: lanes }, async () => {
   while (list.length) {
