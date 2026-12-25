@@ -73,9 +73,10 @@ for (const name of [...PAGES, '404']) for (const [size, how] of [['phone', PHONE
     const shown = [...document.images].filter(i => i.checkVisibility() && i.currentSrc | i.src !== '');
     await Promise.race([Promise.all(shown.map(i => i.complete || new Promise(done => { i.onload = i.onerror = done; }))), wait(4000)]);
     for (const i of shown.filter(i => !i.naturalWidth)) { i.scrollIntoView({ block: 'center', behavior: 'instant' }); for (let n = 0; n < 60 && !i.naturalWidth; n += 1) await wait(50); } // passed too quickly to be asked for
-    return { wide, blank: shown.filter(i => !i.naturalWidth).map(i => i.src), titles: [...document.querySelectorAll('h1')].filter(h => h.checkVisibility()).length };
+    return { wide, blank: shown.filter(i => !i.naturalWidth).map(i => i.src), titles: [...document.querySelectorAll('h1')].filter(h => h.checkVisibility()).length,
+      blue: [...document.links].filter(a => a.checkVisibility() && getComputedStyle(a).color === 'rgb(0, 0, 238)').map(a => a.textContent.trim()) };
   });
-  same(seen.wide, 0, 'pixels of sideways scroll'); same(seen.blank.join(), '', 'pictures that did not load'); same(seen.titles, 1, 'main headings on show'); same(wrong.join('; '), '', 'errors');
+  same(seen.wide, 0, 'pixels of sideways scroll'); same(seen.blank.join(), '', 'pictures that did not load'); same(seen.titles, 1, 'main headings on show'); same(seen.blue.join(', '), '', 'links in the browser’s own blue'); same(wrong.join('; '), '', 'errors');
   await context.close();
 });
 

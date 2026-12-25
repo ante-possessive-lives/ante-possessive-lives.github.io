@@ -68,7 +68,7 @@ class Page(HTMLParser):
 
     def handle_data(self, data):
         if self.open and self.open[-1][0] not in ('script', 'style'):
-            self.words.append((self.getpos()[0], data))
+            self.words.append((self.getpos()[0], data, any(t == 'a' for t, _ in self.open)))
 
     def all(self, tag):
         return [(a, line) for t, a, line in self.tags if t == tag]
@@ -216,12 +216,14 @@ def check_search_index(pages):
 
 def check_words(pages):
     for name, page in pages.items():
-        for line, text in page.words:
+        for line, text, linked in page.words:
             for word in re.findall(r'\b(\w{2,}) \1\b', text):
                 if word.lower() not in ('that', 'had'):
                     bad(f'{name}:{line}', f'"{word} {word}"')
             if '\ufffd' in text or re.search(r'â€|Ã[©¡³­±]', text):
                 bad(f'{name}:{line}', f'broken characters in "{text.strip()[:50]}"')
+            if not linked and re.search(r'\bCC(?: BY\b|0\b)', text):
+                bad(f'{name}:{line}', f'names a licence without a link to it: "{text.strip()[-50:]}"')
 
 
 def check_fade():
