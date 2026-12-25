@@ -657,7 +657,7 @@
     returnToTrigger();
     return true;
   }
-  // Stepping back makes the browser jump to the section named in the address, now or a frame later.
+  // Stepping back can make the browser scroll: to the section named in the address, or, in Chrome, gliding to an older place.
   // The button that opened the picture goes back to the height on the screen it had, and takes the focus again.
   function returnToTrigger() {
     const settle = () => {
@@ -667,7 +667,7 @@
       if (document.activeElement !== lastTrigger) lastTrigger.focus({ preventScroll: true });
     };
     settle();
-    requestAnimationFrame(() => { settle(); requestAnimationFrame(settle); });
+    requestAnimationFrame(() => { settle(); requestAnimationFrame(() => { settle(); history.scrollRestoration = 'auto'; }); });
   }
   const openImage = (img, trigger) => {
     if (!viewer) {
@@ -697,7 +697,7 @@
     viewer.querySelector('.viewer-stage').classList.remove('is-zoomed'); full.style.width = '';
     viewer.querySelector('.viewer-stage').scrollTop = 0; viewer.querySelector('.viewer-stage').scrollLeft = 0;
     viewer.querySelector('.viewer-zoom').textContent = 'Zoom in +'; viewer.querySelector('.viewer-zoom').setAttribute('aria-pressed', 'false'); viewer.showModal();
-    if (!viewerEntry) { history.pushState(null, '', location.href); viewerEntry = true; }
+    if (!viewerEntry) { history.scrollRestoration = 'manual'; history.pushState(null, '', location.href); viewerEntry = true; } // the page keeps its own place while the picture is up
   };
   images.forEach(img => {
     const tools = document.createElement('div'); tools.className = 'image-tools';
