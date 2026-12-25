@@ -6,6 +6,8 @@
 @media (hover: hover) { :is(a, button):not(:disabled):hover { --drawn: 100%; } }
 :is(a, button):not(:disabled):is(:focus-visible, :active), .vocab-term.definition-open { --drawn: 100%; }
 
+:where(main a) { color: inherit; } /* a link nothing else colours takes the colour of its words, never the browser's blue */
+
 @media screen {
   /* Nothing swells under the pointer any more; the line is the answer. */
   body:not(#_) :is(a, button, summary) { --hover-zoom: none; --press-zoom: none; }

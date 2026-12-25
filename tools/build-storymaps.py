@@ -452,6 +452,18 @@ def svg_view(key, vkey, coast):
 # ---------------------------------------------------------------------------
 # HTML
 # ---------------------------------------------------------------------------
+# The licences ask for a link to themselves. Only the link is added: the words stay as they are.
+LICENCES = {'CC BY 2.0': 'licenses/by/2.0', 'CC BY-SA 4.0': 'licenses/by-sa/4.0', 'CC BY-NC-ND 4.0': 'licenses/by-nc-nd/4.0', 'CC0': 'publicdomain/zero/1.0'}
+
+
+def credit_line(words):
+    line = html.escape(curl(words), quote=False)
+    for name, path in LICENCES.items():
+        if line.endswith(f' {name}.'):
+            return f'{line[:-len(name) - 1]}<a href="https://creativecommons.org/{path}/" rel="license noopener" target="_blank">{name}</a>.'
+    return line
+
+
 def build(key, coast):
     m = MAPS[key]
     _, stops = load(key)
@@ -486,7 +498,7 @@ def build(key, coast):
         if img and not img.get('omit') and not (stays and img['file'] == last_file):
             cap = render_inline(re.sub(r'\s+', ' ', stop['caption']).strip()) if stop['caption'] else ''
             credit = img.get('credit') or stop['credit']
-            credit_html = f'<span class="route-credit">{html.escape(curl(credit), quote=False)}</span>' if credit else ''
+            credit_html = f'<span class="route-credit">{credit_line(credit)}</span>' if credit else ''
             # A caption without a closing stop gets one when a credit follows it.
             if cap and credit_html and not re.search(r'[.?!][”’]?$', cap):
                 cap = re.sub(r'([”’]?)$', r'.\1', cap, count=1)
