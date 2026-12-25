@@ -33,7 +33,8 @@ const HERE = `http://127.0.0.1:${server.address().port}`;
 
 /* ---------- the browser ---------- */
 const args = kind === 'chromium' ? ['--mute-audio', '--enable-unsafe-swiftshader'] : [];
-const browser = await load('playwright', 'playwright-core')[kind].launch({ args, ...(process.env.CHECKS_BROWSER && { executablePath: process.env.CHECKS_BROWSER }), ...(kind === 'firefox' && { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true } }) });
+const screen = !!process.env.CI && !!process.env.CHECKS_SCREEN; // on GitHub's machines only, on a pretend screen: Firefox draws no maps without one
+const browser = await load('playwright', 'playwright-core')[kind].launch({ args, headless: !screen, ...(process.env.CHECKS_BROWSER && { executablePath: process.env.CHECKS_BROWSER }), ...(kind === 'firefox' && { firefoxUserPrefs: { 'media.volume_scale': '0.0', 'webgl.force-enabled': true } }) });
 const TILES = 'https://tiles.openfreemap.org';
 const outside = map => route => {
   const url = route.request().url();
@@ -244,6 +245,14 @@ check('story map: a link to one stop opens there, and without its data the stops
   const card = await page.evaluate(() => { const r = document.querySelector('#adam-stop-9 .j-card').getBoundingClientRect(); return r.top < innerHeight * .75 && r.bottom > 80; }); must(card, 'stop 9 is not on screen'); await context.close();
   ({ page, context } = await visitor(LAPTOP)); await page.route('**/maplibre-gl.mjs*', r => r.abort()); await page.go('adam.html'); await page.evaluate(() => document.querySelector('.journey').scrollIntoView({ behavior: 'instant' }));
   await page.waitForSelector('.journey:not(.is-live)'); must(await page.evaluate(() => [...document.querySelectorAll('.j-stop h3')].every(h => h.checkVisibility())), 'stops are hidden'); await context.close();
+});
+
+check('from page to page: the fade is not dropped on the way', async () => {
+  const { page, context, wrong } = await visitor(PHONE); await page.addInitScript(() => addEventListener('pagereveal', event => { window.faded = !!event.viewTransition; }));
+  await page.go(''); if (await page.evaluate(() => 'CSSViewTransitionRule' in window && 'onpagereveal' in window)) for (const to of ['theory', 'adam', 'bibliography']) {
+    await page.evaluate(to => [...document.querySelectorAll('a[href]')].find(a => new RegExp(`/${to}(\\.html)?$`).test(a.href)).click(), to); await page.waitForURL(new RegExp(to)); await page.waitForLoadState(); must(await page.evaluate(() => window.faded), `no fade into ${to}`);
+  }
+  same(wrong.join('; '), '', 'errors'); await context.close();
 });
 
 /* ---------- Home ---------- */
