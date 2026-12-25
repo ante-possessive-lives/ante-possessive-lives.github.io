@@ -54,6 +54,8 @@ const visitor = async (how = LAPTOP, { map = true } = {}) => {
   return { page, context, wrong };
 };
 
+const draws = page => page.evaluate(() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } }); // no 3D drawing, no map: the pages fall back to words
+
 /* ---------- keeping score ---------- */
 let failed = 0; const list = [];
 const check = (name, run) => { if (name.toLowerCase().includes(only.toLowerCase())) list.push([name, run]); };
@@ -129,7 +131,8 @@ check('keyboard: the first press of Tab offers a way past the menu, and every st
     const lost = [];
     for (let n = 0; n < 45; n += 1) {
       await page.keyboard.press('Tab');
-      const at = await page.evaluate(() => { const a = document.activeElement; if (!a || a === document.body) return null; const r = a.getBoundingClientRect(), s = getComputedStyle(a), b = getComputedStyle(a, '::before'), f = getComputedStyle(a, '::after'); const ring = x => (x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) > 0) || x.boxShadow !== 'none'; return { who: `${a.tagName}.${a.className} ${(a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 24)}`, seen: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight, ring: ring(s) || ring(b) || ring(f) || [...a.children].some(c => ring(getComputedStyle(c))) || ring(getComputedStyle(a.parentElement)) }; });
+      const look = () => page.evaluate(() => { const a = document.activeElement; if (!a || a === document.body) return null; const r = a.getBoundingClientRect(), s = getComputedStyle(a), b = getComputedStyle(a, '::before'), f = getComputedStyle(a, '::after'); const ring = x => (x.outlineStyle !== 'none' && parseFloat(x.outlineWidth) > 0) || x.boxShadow !== 'none'; return { who: `${a.tagName}.${a.className} ${(a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 24)}`, seen: r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight, ring: ring(s) || ring(b) || ring(f) || [...a.children].some(c => ring(getComputedStyle(c))) || ring(getComputedStyle(a.parentElement)) }; });
+      let at = await look(); if (at && !at.seen) { await page.still(); at = await look(); } // the page may glide there
       if (!at) break; if (!at.seen || !at.ring) lost.push(`${at.who}${at.seen ? ' (no ring)' : ' (off screen)'}`);
     }
     same([...new Set(lost)].join('; '), '', `${name}: stops nobody can see`); await context.close();
@@ -205,7 +208,7 @@ for (const [how, close] of [['Escape', p => p.keyboard.press('Escape')], ['Close
 
 check('cite: a citation for the project, a page and the stop on screen', async () => {
   for (const [name, button, words] of [['', '.colophon-tools .cite-open', 'Ante-Possessive Lives'], ['theory.html', '.cite-open', 'Theory'], ['adam.html', '.j-bar .cite-open', 'Adam']]) {
-    const { page, context, wrong } = await visitor(); await page.go(name); const it = page.locator(button).first();
+    const { page, context, wrong } = await visitor(); await page.go(name); const it = page.locator(name === 'adam.html' && !(await draws(page)) ? '.cite-open:visible' : button).first();
     await it.scrollIntoViewIfNeeded(); await page.still(); await it.focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.cite-dialog[open]');
     const text = await page.locator('.cite-body').innerText(); must(text.includes(words) && text.includes('ante-possessive-lives.github.io') && !/undefined|NaN|\[object/.test(text), `${name || 'home'}: ${text.slice(0, 160)}`);
     await page.keyboard.press('Escape'); await page.waitForSelector('.cite-dialog[open]', { state: 'detached' }); same(wrong.join('; '), '', 'errors'); await context.close();
@@ -214,7 +217,7 @@ check('cite: a citation for the project, a page and the stop on screen', async (
 
 check('key terms: a definition opens from the keyboard and closes with Escape', async () => {
   const { page, context } = await visitor(); await page.go('theory.html'); const term = page.locator('.vocab-term').first(); await term.scrollIntoViewIfNeeded(); await term.focus();
-  must(await page.locator('.vocab-tooltip').first().isVisible(), 'no definition'); await page.keyboard.press('Escape'); same(await term.getAttribute('aria-expanded'), 'false', 'still open'); await context.close();
+  await term.locator('.vocab-tooltip').waitFor({ state: 'visible', timeout: 4000 }); await page.keyboard.press('Escape'); same(await term.getAttribute('aria-expanded'), 'false', 'still open'); await context.close();
 });
 
 check('comparing the two Yucatán maps: the arrow keys move the line', async () => {
@@ -223,7 +226,6 @@ check('comparing the two Yucatán maps: the arrow keys move the line', async () 
 });
 
 /* ---------- the story maps ---------- */
-const draws = page => page.evaluate(() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } });
 for (const [name, total] of [['adam', 22], ['juan-patricio', 14]]) for (const [size, how] of [['laptop', LAPTOP], ['phone', PHONE]]) check(`story map, ${name} on a ${size}: Next, Previous, the list of stops, and the way past`, async () => {
   const { page, context, wrong } = await visitor(how); await page.go(`${name}.html`);
   same(await page.locator('.j-stop').count(), total, 'stops'); if (!(await draws(page))) { must(await page.locator('.j-stop h3').last().isVisible(), 'no map here, and the stops do not show'); await context.close(); return; }
@@ -266,6 +268,7 @@ check('Home: a link to a pair of stops opens that pair', async () => {
 
 /* ---------- run, a few at a time ---------- */
 const lanes = Number(process.env.CHECKS_LANES || 3); const total = list.length; const began = Date.now();
+{ const { page, context } = await visitor(); await page.go('404.html'); console.log(`${kind} ${browser.version()}, ${await draws(page) ? 'with' : 'WITHOUT'} maps`); await context.close(); }
 await Promise.all(Array.from({ length: lanes }, async () => {
   while (list.length) {
     const [name, run] = list.shift(); const from = Date.now();

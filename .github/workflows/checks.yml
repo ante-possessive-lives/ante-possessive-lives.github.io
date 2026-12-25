@@ -42,6 +42,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/tools" && cd "$RUNNER_TEMP/tools" && npm init -y > /dev/null
           npm install --no-audit --no-fund playwright@1.65.1 axe-core@4.14.1
           npx playwright install --with-deps ${{ matrix.kind }}
+          sudo apt-get install -y -q libgl1-mesa-dri libegl1 libgles2 > /dev/null # drawing without a graphics card, for the maps
       - run: node tools/checks/browser.mjs ${{ matrix.kind }}
         env:
           CHECKS_MODULES: ${{ runner.temp }}/tools
