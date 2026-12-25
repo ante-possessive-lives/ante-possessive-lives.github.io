@@ -111,7 +111,7 @@ body #title-page { overflow: visible; }
 
 /* The title: one block in one typeface. The word after "Ante-" changes in place, then rests on the project's name; the description runs the width of the whole. */
 h1#project-title { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* already large; enlarged further, a phone cuts the word */
-h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-rest) { font: 400 1em/1.1 "Libre Caslon Text", "Libre Caslon", Georgia, serif; letter-spacing: -.015em; } h1#project-title .h-swap { display: grid; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; } .h-swap i { grid-area: 1 / 1; font-style: normal; opacity: 0; transform: translateY(55%); transition: transform 560ms cubic-bezier(.3, 0, .1, 1), opacity 420ms ease; } .h-swap i.is-on { opacity: 1; transform: none; } .h-swap i.is-gone { transform: translateY(-55%); }
+h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-rest) { font: 400 1em/1.1 "Libre Caslon Text", "Caslon Stand-in", "Libre Caslon", Georgia, serif; letter-spacing: -.015em; } h1#project-title .h-swap { display: grid; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; } .h-swap i { grid-area: 1 / 1; font-style: normal; opacity: 0; transform: translateY(55%); transition: transform 560ms cubic-bezier(.3, 0, .1, 1), opacity 420ms ease; } .h-swap i.is-on { opacity: 1; transform: none; } .h-swap i.is-gone { transform: translateY(-55%); }
 @media (min-width: 901px) {
   .d-title .r-title { --t: clamp(40px, 4.5vw, 78px); width: max-content; padding: 34px 5vw 0; }
   .d-title h1#project-title { display: flex; align-items: center; gap: calc(var(--t) * .3); font-size: var(--t); line-height: 1; }

@@ -4,7 +4,7 @@
 
 /* The mark: an A, a rule, and the name (Andrew, 14 Dec 2026, after Enslaved.org's E). The A is the one on the tab icon. */
 .mark { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-bar); text-decoration: none; white-space: nowrap; }
-.m-a { padding-right: 13px; border-right: 1px solid currentColor; font: 400 46px/.94 "Libre Caslon Text", "Libre Caslon", Georgia, serif; } .m-name { padding-left: 13px; font: 500 17px/1.16 var(--font-serif); } .m-name > span { display: block; }
+.m-a { padding-right: 13px; border-right: 1px solid currentColor; font: 400 46px/.94 "Libre Caslon Text", "Caslon Stand-in", "Libre Caslon", Georgia, serif; } .m-name { padding-left: 13px; font: 500 17px/1.16 var(--font-serif); } .m-name > span { display: block; }
 .mark:is(:hover, :focus-visible) .m-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 .h-search { position: relative; flex: 0 1 400px; margin: 0; }
@@ -106,3 +106,9 @@ body main [tabindex="-1"]:focus-visible { outline: none; }
 .image-viewer { margin: auto; }
 @media print { .badge { display: block; width: max-content; break-after: avoid; } main figure img, main .theory-figure img { max-height: 6.2in !important; width: auto !important; max-width: 100% !important; } h2, h3, .chapter-heading, .vocabulary-heading, .theory-figure-title, .vocabulary-kicker { break-after: avoid; break-inside: avoid; } main .download-btn { display: none !important; } .credits-section-heading { break-inside: avoid; break-after: avoid; } .contributor-grid { display: block !important; } .contributor-grid .contributor-card { width: auto !important; max-width: none !important; margin: 0 !important; padding-block: 14px !important; break-inside: auto; } .credits-section { padding-block: 28px !important; } .contributor-card .contribution-block { margin-top: 10px !important; } .contributor-card :is(.contributor-role, h3, .contributor-meta) { break-after: avoid; } .contribution-block, .prior-contributor, .contributor-meta { break-inside: avoid; } h2, h3 { color: #000 !important; } }
 body .site-masthead .band-here button.save-place { font-size: 16px !important; }
+
+/* While a page opens (.is-opening, set in its head and gone once its scripts have run or failed): the state the scripts will leave.
+   Without this a phone on a slow line drew the full Contents list first, then jumped by half a screen (25 Dec 2026).
+   The room for the row with Aa, Cite and Save my place is kept in motion.css. */
+@media screen and (max-width: 900px) { .is-opening .site-masthead .chapter-menu > .global-nav, .is-opening .section-rail { display: none; } }
+@media screen and (max-width: 640px) { .is-opening .chapter-heading .chapter-source-plate { display: none; } } /* it moves below the first section */
