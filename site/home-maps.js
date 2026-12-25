@@ -109,7 +109,7 @@ class Pane {
         w.stops.forEach(s => {
           if (!s.at) return; const key = String(s.at);
           if (places[key]) { places[key].stops.push(s.i); return; }
-          const el = document.createElement('button'); el.type = 'button'; el.className = 'd-pin'; el.tabIndex = -1; el.setAttribute('aria-label', this.who ? s.label : w.name);
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'd-pin'; el.tabIndex = -1; if (this.who) el.setAttribute('aria-label', s.label); else { el.setAttribute('aria-hidden', 'true'); el.setAttribute('aria-label', w.name); } // on the whole map the dots repeat the two names
           const label = document.createElement('span'); label.textContent = s.label; el.append(label);
           const pin = { w, at: s.at, stops: [s.i], el, mark: new lib.Marker({ element: el, anchor: 'center' }).setLngLat(s.at).addTo(gl) };
           // On the whole map a dot does what the name does. Within a story, several stops can share a place: each click takes the next of them.
@@ -186,10 +186,12 @@ document.addEventListener('click', e => {
   const to = document.querySelector(a.hash); if (!to) return;
   e.preventDefault(); e.stopImmediatePropagation(); to.tabIndex = -1; to.focus({ preventScroll: true }); to.scrollIntoView({ block: 'start', behavior: 'instant' });
 }, true);
+// A picker with its list down keeps Escape for itself; a browser without :open uses up that key before the page sees it.
+const listDown = el => { try { return el.matches('select:open'); } catch { return false; } };
 // Left and right arrows walk the stops when one person is open, for showing it to a room.
 addEventListener('keydown', e => {
-  // Escape leaves a person or the comparison for the whole map.
-  if (e.key === 'Escape' && now() !== 'open' && !e.defaultPrevented && !e.target.closest('input, select, textarea, dialog, [role="dialog"], details[open]') && !document.querySelector('dialog[open]')) { view('open'); return; }
+  // Escape leaves a person or the comparison for the whole map, also from the stop picker (where Compare puts the focus) unless its list is down.
+  if (e.key === 'Escape' && now() !== 'open' && !e.defaultPrevented && !e.target.closest('input, textarea, dialog, [role="dialog"], details[open]') && !listDown(e.target) && !document.querySelector('dialog[open]')) { view('open'); return; }
   if (!['adam', 'jp'].includes(now()) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, select, textarea, dialog, .d-gl')) return;
   if (e.key === 'ArrowRight') panes[0].go(panes[0].n + 1); else if (e.key === 'ArrowLeft') panes[0].go(panes[0].n - 1);
 });
