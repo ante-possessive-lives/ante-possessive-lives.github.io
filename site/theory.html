@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- The fade between pages is asked for here. In a stylesheet it came too late, and Chrome often dropped it. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <!-- Until the scripts have run (or failed), header.css shows the page as they will leave it, so nothing jumps. -->
 <script>(c => { c.add('is-opening'); addEventListener('DOMContentLoaded', () => c.remove('is-opening')); })(document.documentElement.classList)</script>
 <meta name="color-scheme" content="light"/>
