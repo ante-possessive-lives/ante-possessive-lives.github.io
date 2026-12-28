@@ -1,0 +1,76 @@
+/* August's title, headings and quick start on the current site, and a 13px floor for small print.
+   Loaded last on every page; removing this file and its <link> undoes it. */
+
+/* Home title: one phrase, one style. */
+.landing-hero h1 { letter-spacing: -.025em; line-height: 1.02; }
+.landing-hero h1 span, .landing-hero h1 span:last-child { margin-top: 0; font-size: inherit; font-style: normal; color: inherit; letter-spacing: inherit; }
+.landing-hero .subtitle { font-style: italic; }
+@media (min-width: 901px) {
+  .landing-hero { padding-top: 32px; }
+  .landing-kicker { margin-bottom: 12px; }
+  .landing-hero h1 { font-size: clamp(64px, 6.56vw, 100px); }
+  .landing-hero .subtitle { margin-top: 20px; }
+  .title-lockup { padding-bottom: 28px; }
+}
+
+/* Chapter titles share the easier spacing. */
+.archive-section > header h1, .bibliography-header h1, .credits-header h1, main h1 { letter-spacing: -.025em; }
+
+/* Headings with weight. */
+main :is(.article-shell, .bibliography-page, .credits-page, section, article) h2, main.article-shell h2 { font-weight: 550; letter-spacing: -.015em; }
+
+/* Reading pages: the text starts sooner. */
+.chapter-heading > p { font-style: italic; font-size: 17px; }
+@media (min-width: 1101px) {
+  .article-shell:has(.chapter-heading) { padding-top: 30px; }
+  .archive-section > header.chapter-heading { grid-template-columns: minmax(0,1fr) 21.5rem; margin-bottom: 28px; padding-bottom: 20px; }
+  .chapter-heading > .chapter-source-plate { display: grid; grid-template-columns: 116px minmax(0,1fr); gap: 0 16px; align-items: start; }
+  .chapter-heading .chapter-source-plate figcaption { margin-top: 0; }
+}
+
+/* Small print: nothing below 15px (the map's own credit line aside). */
+html body :is(.rail-source-link, .chapter-source-plate figcaption, .patricio-quote-attribution, .theft-model-label > span, .process-number, .theory-figure > figcaption, .cycle-center > span, .stage-number, .enlarge-image, .map-credit, .figure-caption, .figure-source, .editorial-reference > p, .editorial-reference > span, .storymap-fallback > span, .route-shortcuts > button, .route-figure > figcaption, .vocab-stick-helper, .vocab-tooltip-meta, .vocab-tooltip-meta > span, .excerpt-note, .primary-record-link, .page-sequence > a, .reading-settings-name, .text-size-options > button, .clear-place, .save-place, .cite-open) { font-size: 15px !important; }
+html body :is(.figure-source, .map-credit, .patricio-quote-attribution, .chapter-source-plate figcaption, .editorial-reference > p, .primary-record-link) :is(a, em, cite, strong) { font-size: inherit !important; }
+html body .chapter-heading > p { font-size: 17px; }
+html body :is(.side-vocab-stick, .theory-vocab-stick) .vocabulary-heading > p.vocab-stick-helper.vocab-stick-helper { font-size: 15px !important; }
+@media (max-width: 640px) { html body .chapter-heading > p { font-size: 15px; } }
+@media (min-width: 701px) and (max-width: 1100px) {
+  .article-shell:has(.chapter-heading) { padding-top: 26px; }
+  .archive-section > header.chapter-heading { align-items: start; margin-bottom: 28px; padding-bottom: 18px; }
+  .chapter-heading .chapter-source-art { height: 84px; }
+}
+html body .chapter-heading > p { font-style: italic; }
+html body .section-rail h2 { font-weight: 400; }
+@media (max-width: 640px) { html body main .card > h2 { font-size: 28px; } }
+@media (min-width: 1240px) { .archive-section > header.chapter-heading { column-gap: 32px; } .chapter-heading > h1 { white-space: nowrap; } }
+@media (min-width: 1101px) { .archive-section > header.chapter-heading:has([data-source="adam"]) { grid-template-columns: minmax(0,1fr) 24.5rem; } }
+/* Side menus, key terms, captions and credits read at 15px. */
+html body :is(.back-btn, .nav-group li a, .rail-kicker, .vocab-term-label, .vocabulary-kicker, .vocab-tooltip-definition, .badge, .source-plate-label, .term-note-label, .download-btn, .comparison-label, .usage-note, .contributor-meta, .contributor-role, .contribution-label, .contribution-block > p, .credits-eyebrow, .reading-options > p, .reading-options legend, .adam-map-label, .page-sequence a, .facet-terms p:not(.facet-term), .process-steps > li > span, .recursion-return > span, .cycle-stage > p:not(.cycle-stage-name), .bookmark-open > .bookmark-label) { font-size: 15px !important; }
+html body .source-group > header > p:last-child { font-size: 15px; }
+html body .nav-group li a { line-height: 1.45; padding-block: 11px; }
+html body :is(.side-vocab-stick, .theory-vocab-stick) .vocab-term { padding-block: 10px; }
+html body :is(.figure-caption, .theory-figure > figcaption, .figure-source) { line-height: 1.55 !important; }
+html body .article-shell .j-card figcaption { font-size: 15px; line-height: 1.5; }
+html body .article-shell :is(.figure-caption, .storymap-fallback, .storymap-fallback a) { font-size: 15px !important; }
+html body .article-shell .figure-caption :is(strong, em) { font-size: inherit !important; }
+html body :is(.section-rail, .chapter-menu) summary, html body :is(.chapter-current, .bibliography-kicker, .credits-kicker) { font-size: 15px; }
+html body.bibliography-page .source-group > header > p:last-child, html body .bibliography-page .source-group > header > p:last-child, html body .bibliography-main .source-group > header > p { font-size: 15px; }
+/* The circle in Figure I.III holds its text at 14px. */
+html body .cycle-center > span { font-size: 14px !important; }
+/* Pictures stand without frames, tints or padding around them. */
+html body :is(.adam-manuscript, .page-patricio .storymap-container:not(.embedded-storymap)) { padding: 0; background: transparent; border: 0 !important; }
+html body .jp-archive-cover { border: 0 !important; }
+/* The map picture keeps its place on the page before it loads, so links below it land where they should. */
+html body .theory-map-image { width: min(100%, 719px); }
+/* The story map's heading is a section heading like the others. */
+html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { color: var(--ink); font-size: 28.7px; line-height: 1.15; margin-block: 12px 18px; }
+@media (min-width: 1101px) {
+  html body .article-shell :is(.storymap-heading, #saffin-storymap-title) { font-size: 38px; }
+  /* The reading tools and the links at the end share the header's edges. */
+  html body .article-shell :is(.reading-tools, .page-sequence) { margin-inline: 18px; }
+  /* The bar's paper also covers the strip of text beside it, which shows between 1151 and about 1293px. */
+  html body .article-shell .reading-tools { box-shadow: -18px 0 0 var(--paper); }
+}
+html body .prior-contributor-simple h3 { font-size: 26px; line-height: 1.05; }
+/* On tablets a source group's heading sits above its entries, not in a narrow column beside them. */
+@media (min-width: 701px) and (max-width: 1100px) { html body.bibliography-page .source-group, html body .bibliography-page .source-group { grid-template-columns: 1fr; gap: 20px; } }

@@ -1,0 +1,12 @@
+.DS_Store
+*.log
+tools/preview/preview.js
+
+# Working notes are not part of this repository.
+/CLAUDE.md
+/HANDOFF.md
+/docs/*
+!/docs/storymaps/
+!/docs/site-notes/
+/docs/site-notes/*
+!/docs/site-notes/ASSET-CREDITS.md

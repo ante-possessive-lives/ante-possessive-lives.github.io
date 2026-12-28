@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<!-- The fade between pages is asked for here. In a stylesheet it came too late, and Chrome often dropped it. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<!-- Until the scripts have run (or failed), header.css shows the page as they will leave it, so nothing jumps. -->
+<script>(c => { c.add('is-opening'); addEventListener('DOMContentLoaded', () => c.remove('is-opening')); })(document.documentElement.classList)</script>
+<meta name="color-scheme" content="light"/>
+<title>Adam Saffin | Ante-Possessive Lives in the Americas</title>
+<!-- Sharing preview -->
+<meta name="description" content="From a legal struggle over freedom to Black collective care within colonial New England’s racial infrastructure."/>
+<link rel="canonical" href="https://ante-possessive-lives.github.io/adam"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Ante-Possessive Lives in the Americas"/>
+<meta property="og:title" content="Adam Saffin | Ante-Possessive Lives in the Americas"/>
+<meta property="og:description" content="From a legal struggle over freedom to Black collective care within colonial New England’s racial infrastructure."/>
+<meta property="og:url" content="https://ante-possessive-lives.github.io/adam"/>
+<meta property="og:image" content="https://ante-possessive-lives.github.io/social-preview.jpg?v=20261214"/>
+<meta property="og:image:type" content="image/jpeg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="627"/>
+<meta property="og:image:alt" content="Ante-Possessive Lives in the Americas, with the project’s A and the credits: Professor David Kazanjian, University of Pennsylvania; Braden Lipman, Gabriela Chavez Hernandez and Andrew Cao. Below, details of two maps: John Foster’s New England, 1677, and Joaquín Hübbe, Andrés Aznar Pérez and C. Hermann Berendt’s Yucatán, 1878."/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Adam Saffin | Ante-Possessive Lives in the Americas"/>
+<meta name="twitter:description" content="From a legal struggle over freedom to Black collective care within colonial New England’s racial infrastructure."/>
+<meta name="twitter:image" content="https://ante-possessive-lives.github.io/social-preview.jpg?v=20261214"/>
+<meta name="twitter:image:alt" content="Ante-Possessive Lives in the Americas, with the project’s A and the credits: Professor David Kazanjian, University of Pennsylvania; Braden Lipman, Gabriela Chavez Hernandez and Andrew Cao. Below, details of two maps: John Foster’s New England, 1677, and Joaquín Hübbe, Andrés Aznar Pérez and C. Hermann Berendt’s Yucatán, 1878."/>
+<!-- /Sharing preview -->
+<link href="styles.css?v=20261213t" rel="stylesheet"/>
+<link href="interface.css?v=20261216r2" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261214"/>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261215"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261215"/>
+<link href="curation.css?v=20261225a" rel="stylesheet"/>
+<link href="vendor/maplibre/maplibre-gl.css?v=6.22.0" rel="stylesheet"/>
+<link href="journey.css?v=20261216ease" rel="stylesheet"/>
+<link href="combined.css?v=20261216r2" rel="stylesheet"/>
+<link href="header.css?v=20261225a" rel="stylesheet"/>
+<link href="motion.css?v=20261216ease" rel="stylesheet"/>
+<link href="links.css?v=20261225" rel="stylesheet"/>
+</head>
+<body class="content-page page-saffin">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-masthead">
+<a class="mark" href="index.html" aria-label="Ante-Possessive Lives in the Americas: home page"><span class="m-a" aria-hidden="true">A</span><span class="m-name" aria-hidden="true"><span>Ante-Possessive Lives</span> <span>in the Americas</span></span></a>
+<details class="chapter-menu" open><summary>Contents<span class="chapter-current">Adam Saffin</span></summary><nav aria-label="Primary project navigation" class="global-nav">
+<a href="theory.html">Theory &amp; Method</a>
+<a aria-current="page" class="active" href="adam.html">Adam Saffin</a>
+<a href="juan-patricio.html">Juan Patricio</a>
+<a href="bibliography.html">Sources</a>
+<a href="credits.html">About</a></nav></details>
+<form class="h-search" role="search" hidden><label for="h-q">Search the project</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="h-q" type="search" placeholder="Search the project" autocomplete="off" aria-controls="h-results"/><div id="h-results" hidden><p role="status"></p><ol></ol></div></form>
+</header>
+<div class="repository-layout">
+<aside aria-label="Page contents" class="section-rail">
+<a class="back-btn" href="index.html#project-index">Back to contents</a>
+<p class="rail-kicker">Case Study / New England</p>
+<div class="nav-group" id="nav-saffin">
+<h2>Adam Saffin</h2>
+<ul>
+<li><a href="#saffin-overview">Dispossession</a></li>
+<li><a href="#saffin-context">Black Labor and Native Land</a></li>
+<li><a href="#saffin-storymap">Story Map</a></li>
+<li><a href="#saffin-details">Indigenous Maps</a></li>
+<li><a href="#saffin-implications">Implications</a></li>
+
+</ul>
+<a class="rail-source-link" href="bibliography.html#new-england">Sources</a>
+</div>
+</aside>
+<main class="article-shell" id="main-content">
+<section class="archive-section" id="section-saffin">
+<header class="chapter-heading">
+<h1>Adam Saffin</h1>
+<p data-edit="adam-1">Boston &amp; Bristol, New England · c. 1694–1715</p>
+<figure class="chapter-source-plate" data-source="adam"><div class="chapter-source-art"><img src="published/bristol-woodbury.png" alt="Samuel Woodbury’s plan of Bristol, reproduced in Infrastructure in Black." width="1015" height="1355" srcset="display/bristol-woodbury-480.webp 480w, display/bristol-woodbury-640.webp 640w, display/bristol-woodbury-960.webp 960w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) 190px, 21vw" loading="eager" decoding="async"/></div><figcaption><span class="source-plate-label">Related scholarship</span><a href="https://www.english.upenn.edu/sites/default/files/articles/Kazanjian,%20%2522Infrastructure%20in%20Black,%2522%20ST.pdf" target="_blank" rel="noopener">Infrastructure in Black: An Ante-Commons in Colonial New England</a><br/>David Kazanjian · <em>Social Text</em> · 2023.<br/>Detail of fig. 3: Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</figcaption></figure>
+</header>
+<div class="theory-reading-layout"><div class="theory-reading-flow"><div class="card" id="saffin-overview">
+<section class="case-opening" aria-label="The case in brief">
+<p data-edit="adam-2">In 1694 John Saffin, a merchant and judge, leased a farm in Bristol, and Adam with it, to Thomas Shepherd for seven years, and promised in writing to free Adam at the end of them if he worked “chearfully quietly and Industriously.” In March 1701, with the term about to end, Saffin arranged to hire him out again, to a man in Swansea. Adam refused and, in Saffin’s words, “took his Cloaths out of the house by stealth, and went about the Town at his pleasure.” Two magistrates told Saffin to keep his promise, and he would not, claiming that Adam had broken its terms.</p>
+<p data-edit="adam-3">That September a Bristol jury found against Adam, with Saffin sitting as a judge in the case, and in August 1703 a Boston jury did the same. That November the Superior Court reversed the judgment and declared Adam and his heirs “at peace &amp; quiet &amp; free” from Saffin “for Ever.”</p>
+<p data-edit="adam-4">From 1708 Boston’s lists of free Black men ordered to work on the roads record him as Adam Saffin, under the surname of the man who had enslaved him.</p>
+<p class="figure-source" data-edit="adam-5">Drawn from Braden Lipman’s <a href="#saffin-storymap">Adam Saffin StoryMap</a>; the court records and Saffin’s narrative in Abner C. Goodell Jr., <a href="bibliography.html#src-goodell">“John Saffin and His Slave Adam,”</a> 85–112; and, for the 1708 list, David Kazanjian, <a href="bibliography.html#src-kazanjian-infrastructure">“Infrastructure in Black,”</a> 1.</p>
+</section>
+<span class="badge england">An Overview</span>
+<h2 data-edit="adam-6">Dispossession in colonial New England</h2>
+<p data-edit="adam-7">The legal struggles of Adam, an enslaved man in late seventeenth-century Massachusetts, show how possession, bondage, and freedom were negotiated under the evolving rules of colonial law. Adam’s claim to freedom rested on a conditional manumission agreement with John Saffin, who refused to recognize that its terms had been fulfilled. His experiences complicate the static framework of “prior possession” by showing freedom being contested through legal agreements and social relationships.</p>
+<p data-edit="adam-8">Rather than merely relying on abstract claims to self-ownership, Adam challenged his subjugation by navigating existing contractual arrangements, municipal agreements, and regional networks of community support. His case demonstrates how the dispossessed worked within and against colonial structures to contest claims of ownership, reshaping their relationships to their enslavers and peers alike.</p>
+<p data-edit="adam-9">In 1701, this conflict reached the Massachusetts courts in <em>Adam v. John Saffin</em>. In the surviving record, Adam asserted that he was “a freeman” and owed Saffin “no Service.” The legal proceedings centered on a conditional manumission agreement, placing the terms of Adam’s freedom inside a legal system that treated him as property. By examining Adam’s navigation of the judicial apparatus, we can see anti-dispossessive politics operating within the heart of early New England.</p>
+<figure aria-labelledby="adam-archive-caption" class="adam-figure adam-manuscript" id="saffin-manuscript">
+<img alt="Photograph of a handwritten manuscript page containing testimony about Adam and John Saffin, endorsed at Bristol in June 1701." src="adam-archive-manuscript.jpg" width="1200" height="1600" srcset="display/adam-archive-manuscript-480.webp 480w, display/adam-archive-manuscript-960.webp 960w, display/adam-archive-manuscript-1200.webp 1200w" sizes="(max-width: 900px) calc(100vw - 44px), (max-width: 1150px) 65vw, (max-width: 1500px) 56vw, 720px" decoding="async" loading="lazy"/>
+<figcaption class="figure-caption" id="adam-archive-caption">
+<strong>Figure II.I. Testimony in the Adam/Saffin record.</strong> A manuscript page endorsed at Bristol on June 19, 1701, preserving testimony used in the dispute over Adam’s status and service.
+<span class="figure-source">Project research photograph. For a published transcription of records from Adam’s case, see <a class="source-link" href="bibliography.html#src-goodell">Abner C. Goodell Jr., “John Saffin and His Slave Adam,”</a> <em>Publications of the Colonial Society of Massachusetts</em> 1 (1895), 85–112. <a href="https://www.colonialsociety.org/node/51" rel="noopener" target="_blank">Read the transcription</a>.</span>
+</figcaption>
+</figure></div><div class="card" id="saffin-context">
+<span class="badge england">Historical Context</span>
+<h2 data-edit="adam-10">Black Labor and Native Land in Colonial New England</h2>
+<p data-edit="adam-11">The trans-Atlantic slave trade, discussed in <a class="inline-reference" href="theory.html#theory-slave-trade">Theory &amp; Method</a>, set the scene for Adam’s case. In colonial New England, the appropriation of Native land and Black labor unfolded as interlocking processes rather than as separate histories. That relationship was made material through roads, commons, municipal orders, and the labor required to sustain them.</p>
+<p data-edit="adam-12">In 1708, Boston ordered free Black men, including Adam, to work on a road between Boston Common and Beacon Hill. The road connected a settler commons built on appropriated Massachusett land to a municipal system that extracted Black labor.</p>
+<aside class="editorial-reference" aria-label="Related reading">
+<span>Related reading</span>
+<p data-edit="adam-13">For fuller historical context, see <a href="theory.html#theory-slave-trade">Theory &amp; Method</a> and David Kazanjian’s <a class="source-link" href="bibliography.html#src-kazanjian-infrastructure">“Infrastructure in Black.”</a></p>
+</aside>
+<figure class="adam-figure adam-context-map">
+<img alt="Woodcut map of New England printed in 1677, with west at the top: towns, rivers and hills from Connecticut to Maine, including Mount Hope, Plymouth and Boston, and ships off the coast." src="adam-new-england-map-1677.jpg" width="1800" height="1416" srcset="display/adam-new-england-map-1677-480.webp 480w, display/adam-new-england-map-1677-960.webp 960w, display/adam-new-england-map-1677-1600.webp 1600w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) min(88vw, 720px), 720px" decoding="async" loading="lazy"/>
+<figcaption class="figure-caption">
+<strong>Figure II.II. Regional context.</strong> New England as mapped in 1677, with west at the top. The map situates Mount Hope, Plymouth, Rhode Island, and Boston within the colonial geography surrounding Adam’s case.
+<span class="figure-source">John Foster, <a href="https://commons.wikimedia.org/wiki/File:A_map_of_New_England,_being_the_first_that_ever_was_here_cut_..._places_(2675732378).jpg" rel="noopener" target="_blank"><em>A Map of New-England</em></a>, 1677, Norman B. Leventhal Map &amp; Education Center, Boston Public Library, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>.</span>
+</figcaption>
+</figure></div><section aria-labelledby="saffin-storymap-title" class="adam-interactive-module" id="saffin-storymap">
+<div class="adam-media-heading">
+<p class="vocabulary-kicker" data-edit="adam-14">Interactive Map</p>
+<h2 id="saffin-storymap-title" data-edit="adam-15">Adam Saffin Story Map</h2>
+<p data-edit="adam-16">Follow the geographic sequence assembled for the Adam case in the team’s StoryMap.</p>
+</div>
+<!-- storymap:start (built by tools/build-storymaps.py; do not edit by hand) -->
+<div class="journey" data-journey="adam">
+<div class="j-map"><div class="j-gl" aria-hidden="true"></div><svg class="j-lines" aria-hidden="true"></svg><div class="j-pins" aria-hidden="true"></div></div>
+<div class="j-bar"><button type="button" class="j-prev">Previous</button><p class="j-count" aria-live="polite"></p><button type="button" class="j-next">Next</button><a class="j-skip" href="#saffin-details">Skip the map</a></div>
+<ol class="j-stops">
+<li class="j-stop" id="adam-stop-1"><div class="j-card">
+<h3>Adam’s Story</h3>
+<p>In 1694 John Saffin, a merchant and judge, leased a farm in Bristol, and Adam with it, to Thomas Shepherd for seven years, and promised in writing to free Adam at the end of them if he worked “chearfully quietly and Industriously.”</p>
+<figure><img src="storymap/adam/00-record-volume.jpg" alt="A large leather-bound record volume lying on a reading-room table." width="1200" height="900" srcset="storymap/adam/small/00-record-volume.webp 960w, storymap/adam/00-record-volume.jpg 1200w" sizes="(max-width: 900px) min(307px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3333" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Suffolk Court Files, vol. 58, May to October 1703. Massachusetts Archives.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-2" data-lat="41.721000" data-lon="-71.283000" data-zoom="12" data-label="Boundfield Farm"><div class="j-card">
+<h3><span class="route-stop-date">1694-1699</span> Boundfield Farm</h3>
+<p>John Saffin enslaved Adam sometime before 1694, when he hired Adam and the Boundfield farm out to Thomas Shepherd Jr. for seven years. The deed from that arrangement became the crux of their later dispute: Adam claimed it promised him freedom at the end of the term, while Saffin claimed Adam had forfeited that promise by not working “chearfully quietly and Industriously,” as required.</p>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-3" data-lat="42.361700" data-lon="-71.056800" data-zoom="15" data-label="Saffin’s Estates"><div class="j-card">
+<h3><span class="route-stop-date">March 25, 1701</span> Saffin’s Estates</h3>
+<p>Shepherd put Adam to work on Boundfield farm, but later told Saffin he no longer wanted Adam, calling him “proud and surlie.” In 1699, before Adam’s term was up, Saffin brought him back to Boston and hired him out piecemeal for his keep. When Adam’s promised freedom date arrived, Saffin refused to honor it, citing his attitude, and tried to send him to work for a man in Swansea. Adam refused to go, and “took his Cloaths out of the house by stealth” to move about town on his own terms. Convinced he was free under the agreement, Adam went to Judge Samuel Sewall for help. Sewall and Isaac Addington, the province’s secretary, summoned Saffin and told him to free Adam.</p>
+<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" srcset="storymap/adam/small/02-state-street.webp 960w, storymap/adam/02-state-street.jpg 1200w" sizes="(max-width: 900px) min(306px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-4" data-lat="42.355000" data-lon="-71.065500" data-zoom="15" data-label="Boston Common" data-likely><div class="j-card">
+<h3><span class="route-stop-date">Late March 1701</span> Boston Common</h3>
+<p>Saffin complained that Adam “went about the Town at his pleasure.” He may have visited acquaintances or attended to his own errands in spaces like the Common or nearby wharves, spaces where enslaved and free Black Bostonians could briefly step outside an enslaver’s direct oversight and, in small daily ways, assert the autonomy Saffin refused to grant him.</p>
+<figure><img src="storymap/adam/03-boston-1728.jpg" alt="Engraved plan of Boston in 1728, showing the Common, Beacon Hill, the Mill Pond and Long Wharf." width="1600" height="1312" srcset="storymap/adam/small/03-boston-1728.webp 960w, storymap/adam/03-boston-1728.jpg 1600w" sizes="(max-width: 900px) min(280px, calc(100vw - 48px)), min(366px, 90vw)" style="--ar:1.2195" loading="lazy" decoding="async"/><figcaption><span class="route-credit">William Burgis, plan of Boston, 1728. Library of Congress.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-5" data-lat="42.357780" data-lon="-71.070280" data-zoom="15" data-label="Beacon Hill" data-likely><div class="j-card">
+<h3><span class="route-stop-date">Late March 1701</span> Beacon Hill</h3>
+<p>Beacon Hill, adjoining the Common, housed both Boston’s wealthiest families and the servants and enslaved people who ran their households. Adam likely passed through it on errands or messages, another stretch where he could move briefly without direct oversight.</p>
+<figure><img src="storymap/adam/04-beacon-hill.jpg" alt="Print of Beacon Hill partly dug away, with the beacon monument on its summit." width="1400" height="1087" srcset="storymap/adam/small/04-beacon-hill.webp 960w, storymap/adam/04-beacon-hill.jpg 1400w" sizes="(max-width: 900px) min(296px, calc(100vw - 48px)), min(386px, 90vw)" style="--ar:1.2879" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Beacon Hill being dug away, from a drawing made in 1811–12. Lithograph, 1858. Library of Congress.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-6" data-lat="42.361700" data-lon="-71.056800" data-zoom="15" data-label="Saffin’s Estates"><div class="j-card">
+<h3><span class="route-stop-date">Late March 1701</span> Saffin’s Estates</h3>
+<p>Even so, Adam’s movement remained bounded: Saffin still claimed his labor and his whereabouts.</p>
+<figure><img src="storymap/adam/02-state-street.jpg" alt="Painting of a Boston street lined with brick buildings, leading to the State House." width="1200" height="901" srcset="storymap/adam/small/02-state-street.webp 960w, storymap/adam/02-state-street.jpg 1200w" sizes="(max-width: 900px) min(306px, calc(100vw - 48px)), min(400px, 90vw)" style="--ar:1.3319" loading="lazy" decoding="async"/><figcaption><span class="route-credit">James Brown Marston, State Street, 1801. Massachusetts Historical Society. Painted a century after these events.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-7" data-lat="42.360000" data-lon="-71.056000" data-zoom="15" data-label="Town Dock" data-likely><div class="j-card">
+<h3><span class="route-stop-date">Late March 1701</span> Boston’s Wharves</h3>
+<p>Boston’s wharves were hubs of trade, shipping news, and casual labor, another place where Adam might have gone to earn extra for his keep or simply take in the comings and goings of the port. Amidst sailors, merchants, and other Black Bostonians passing through, they offered a further pocket of movement outside Saffin’s immediate reach.</p>
+<figure><img src="storymap/adam/06-long-wharf.jpg" alt="Engraved view of Boston from the harbour, with Long Wharf reaching out among ships." width="900" height="602" srcset="storymap/adam/small/06-long-wharf.webp 900w" sizes="(max-width: 900px) min(344px, calc(100vw - 48px)), min(449px, 90vw)" style="--ar:1.4950" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Paul Revere’s view of British troops landing in Boston in 1768. Long Wharf, reaching toward the ships, was built from 1710.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-8" data-lat="42.357890" data-lon="-71.051340" data-zoom="15" data-label="Waterfront"><div class="j-card">
+<h3><span class="route-stop-date">Late March 1701</span> Boston Waterfront</h3>
+<p>Saffin ignored the magistrates’ advice and, using his authority as a justice, brought Lieutenant-Colonel Penn Townsend to Sewall’s home, hoping the matter could be settled between the two justices. When they disagreed, the case went to the Superior Court. Meanwhile, Adam lived independently, working as a laborer on the Boston waterfront.</p>
+<figure><img src="storymap/adam/07-boston-waterfront.jpg" alt="Coloured view of Boston’s waterfront from the south-east, with ships in the harbour." width="1400" height="920" srcset="storymap/adam/small/07-boston-waterfront.webp 960w, storymap/adam/07-boston-waterfront.jpg 1400w" sizes="(max-width: 900px) min(350px, calc(100vw - 48px)), min(457px, 90vw)" style="--ar:1.5217" loading="lazy" decoding="async"/><figcaption><span class="route-credit">John Carwitham, A South-East View of the City of Boston in North America. Yale Center for British Art, via Wikimedia Commons. <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-9" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">May 1701</span> The Case Is Sent to Bristol</h3>
+<p>Adam’s case reached the Suffolk County Superior Court, but the Bristol witnesses failed to appear, leaving only written affidavits. The court remanded the case to Bristol’s next session for oral testimony. Meanwhile, Saffin was promoted from the Inferior Court of Common Pleas to the Superior Court of Judicature.</p>
+<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" srcset="storymap/adam/small/08-town-house.webp 960w, storymap/adam/08-town-house.jpg 1400w" sizes="(max-width: 900px) min(305px, calc(100vw - 48px)), min(397px, 90vw)" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-10" data-lat="41.670184" data-lon="-71.273206" data-zoom="12" data-label="Bristol"><div class="j-card">
+<h3><span class="route-stop-date">September 9th, 1701</span> Bristol Town House</h3>
+<p>At the Bristol sessions, the court heard the 1694 manumission agreement alongside testimony from Saffin, Shepherd, his family, and neighbors. Though some accused Adam of threatening Shepherd and striking his daughter, the evidence largely favored him. Still, Saffin, sitting as judge in his own case, framed the matter as whether “the Negro should be free... [and] have all the benefits of Law as an English man.” Despite a full hearing and Adam’s not-guilty plea, Saffin’s influence and the case’s framing as an assault produced a guilty verdict.</p>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-11" data-lat="42.337850" data-lon="-71.011730" data-zoom="13" data-label="Castle Island"><div class="j-card">
+<h3><span class="route-stop-date">Early October 1701</span> Castle Island</h3>
+<p>Saffin sent Adam to work at the Castle Island forts, where he had a physical altercation with Captain Timothy Clarke. Saffin seized on the incident and tried to sell Adam out of the colony, but Isaac Addington, the province’s secretary, and other Massachusetts jurists blocked the sale, ruling that transportation out of the colony was not a penalty within Saffin’s power to impose. Addington instead ordered Adam to answer for the altercation at the Quarter Sessions. The records of that court have been lost, so the nature of its decision is unclear, though it evidently left the earlier proceedings undisturbed.</p>
+<figure><img src="storymap/adam/10-castle-island.jpg" alt="Manuscript plan of Castle Island with its star-shaped fort." width="1000" height="953" srcset="storymap/adam/small/10-castle-island.webp 960w, storymap/adam/10-castle-island.jpg 1000w" sizes="(max-width: 900px) min(241px, calc(100vw - 48px)), min(315px, 90vw)" style="--ar:1.0493" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Wolfgang William Romer, plan of Castle Island, 1705. British Library.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-12" data-lat="41.670184" data-lon="-71.273206" data-zoom="12" data-label="Bristol"><div class="j-card">
+<h3><span class="route-stop-date">September 1702</span> Bristol Town House</h3>
+<p>Adam’s case resumed in the Bristol Superior Court after new governor Joseph Dudley arrived. Though loose and at times judicially tyrannical, Dudley did not excuse Saffin’s conduct, removing him from the bench for his interference in Adam’s first trial; the court was then filled with Saffin’s personal and political rivals. The trial was rescheduled after Adam fell ill with smallpox.</p>
+<figure><img src="storymap/adam/09-bristol-woodbury.jpg" alt="Samuel Woodbury’s manuscript plan of Bristol, showing its streets and house lots." width="824" height="1100" srcset="storymap/adam/small/09-bristol-woodbury.webp 719w, storymap/adam/09-bristol-woodbury.jpg 824w" sizes="(max-width: 900px) min(172px, calc(100vw - 48px)), min(225px, 90vw)" style="--ar:0.7491" loading="lazy" decoding="async"/><figcaption><span class="route-credit">Samuel Woodbury’s plan of Bristol, c. 1690–1730. Original in Bristol Town Hall.</span></figcaption></figure>
+</div></li>
+<li class="j-stop" id="adam-stop-13" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">November-December 1702</span> Adam Is Told to Sue Saffin</h3>
+<p>The case resumed once more, this time in Suffolk, where the court ruled that Adam’s freedom couldn’t be tried under the king’s name, since Saffin was the true party of interest. Instead, the Superior Court recommended Adam petition for enfranchisement and bring a separate suit against Saffin in the Court of Common Pleas, appointing him prominent local attorneys Thomas Newton and Joseph Hearne.</p>
+<figure><img src="storymap/adam/08-town-house.jpg" alt="Engraving of the brick State House in Boston, seen from the street." width="1400" height="1057" srcset="storymap/adam/small/08-town-house.webp 960w, storymap/adam/08-town-house.jpg 1400w" sizes="(max-width: 900px) min(305px, calc(100vw - 48px)), min(397px, 90vw)" style="--ar:1.3245" loading="lazy" decoding="async"/><figcaption><span class="route-credit">A view of the brick State House, built in 1712–13 after the first Town House burned in 1711. Engraving, Massachusetts Magazine, July 1793. New York Public Library.</span></figcaption></figure>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-14" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">May 8, 1703</span> In Peace Until Found a Slave</h3>
+<p>Renewed in his conviction, Saffin again tried to seize and sell Adam. But Newton and Hearne petitioned the Superior Court, arguing Adam was “dayly threatned” with removal from the colony, and secured him a hearing. The court ordered that “Adam negro be in peace untill by due process of Law he found to be a Slave,” applying a presumption of freedom until proven otherwise.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-15" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">May 26th, 1703</span> Saffin Petitions the Assembly</h3>
+<p>Saffin reframed the case once more as a matter of property rights, claiming his slave had been “withheld or taken from him... under countenance of authority (not collour of law),” and that being left responsible for Adam’s upkeep, illnesses, and altercations made him “a meer Vassal to his slave.” He asked for a new hearing before the Assembly or a special committee, arguing that the General Court should uphold an Englishman’s unrestricted property rights and warning that siding with Adam would set an “evill example” for other enslaved people.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-16" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">June 1st, 1703</span> The House Agrees to a Hearing</h3>
+<p>The House of Representatives read and consented to Saffin’s petition, scheduling a hearing before the General Court for the next session.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-17" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">June 3rd, 1703</span> The Trial Goes Back to Suffolk</h3>
+<p>The Council orders the trial back to the Court of General Sessions of the Peace for Suffolk, and the House agrees.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-18" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">August 3rd, 1703</span> The Jury Rules Against Adam</h3>
+<p>The jury determines that Adam has not fulfilled his contract and therefore must remain a slave.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-19" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">October 26th, 1703</span> Adam Appeals</h3>
+<p>Adam’s attorneys formally appealed, arguing he had served faithfully and honestly through his seven-year term, and offered examples of his good conduct. Even granting Saffin’s claims of rebelliousness, they argued, nothing in the agreement stipulated that such behavior would forfeit his promised freedom.</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-20" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">November 2nd, 1703</span> Adam Is Declared Free</h3>
+<p>The court reconvened with Samuel Sewall, a prominent opponent of Saffin’s, among the justices. Sewall had published <em>The Selling of Joseph</em> in 1700, a pamphlet that became one of the first public calls for emancipation in Anglo-American history. The jury’s final verdict overturned Adam’s earlier convictions, awarded him court costs and damages, and declared “Adam &amp; his heirs be at peace &amp; quiet &amp; free with all their Chattles from... John Saffin Esq. and his heirs for Ever.”</p>
+</div></li>
+<li class="j-stop is-stay" id="adam-stop-21" data-lat="42.358750" data-lon="-71.057511" data-zoom="15" data-label="Town House"><div class="j-card">
+<h3><span class="route-stop-date">November 15th, 1703</span> Saffin’s Last Petition</h3>
+<p>Saffin petitioned against the decision, and the House ordered it reviewed at the next Superior Court while Adam remained “of bonds with sureties for the peace and good behavior.” The Council did not concur, however, voting instead that “the petitioner is referred to the law,” exhausting Saffin’s last avenue of pursuit against Adam.</p>
+</div></li>
+<li class="j-stop" id="adam-stop-22" data-lat="42.358880" data-lon="-71.056804" data-zoom="12" data-label="Boston"><div class="j-card">
+<h3><span class="route-stop-date">1708-1715</span> Boston</h3>
+<p>On May 4, 1708, the Selectmen ordered Adam and other free Black men of the town to work on its roads; his name recurs on similar lists in later years. By March 23, 1714, a “Proposal of Several Negroes in Boston” notes that Adam, Dick, Ned Hubbard, Robin Keats, and Mingo Walker offered to be bound for Madam Leblond, a Black woman, so that she would never be “chargeable” to the town in sickness or disaster; the Selectmen refused. On August 9, 1715, Adam’s name appears once more on a roadwork list, the last official record of his existence.</p>
+<figure><img src="storymap/adam/21-proposal-register.jpg" alt="Printed text of the 1714 “Proposal of Several Negroes in Boston”, listing Adam Saffin and four other men." width="1400" height="278" srcset="storymap/adam/small/21-proposal-register.webp 960w, storymap/adam/21-proposal-register.jpg 1400w" sizes="(max-width: 900px) min(1158px, calc(100vw - 48px)), min(1511px, 90vw)" style="--ar:5.0360" loading="lazy" decoding="async"/><figcaption><span class="route-credit">New England Historical and Genealogical Register 31 (January 1877), 115.</span></figcaption></figure>
+</div></li>
+</ol></div>
+<!-- storymap:end -->
+<p class="figure-caption" data-edit="adam-17"><strong>Figure II.III. Adam Saffin StoryMap.</strong> StoryMap developed by Braden Lipman for the Adam Saffin case.</p>
+<p class="storymap-fallback" data-edit="adam-18"><span>Original version</span> First published with KnightLab StoryMapJS: <a href="https://uploads.knightlab.com/storymapjs/d3e8fc9dd0cac1dac49aec5c62ac2e24/adamv3/index.html" rel="noopener" target="_blank">open the original StoryMap in a new tab</a>.</p>
+</section><div class="card" id="saffin-details">
+<span class="badge england">Mapping as Writing</span>
+<h2 data-edit="adam-19">Indigenous Maps</h2>
+<p data-edit="adam-20">The Abenaki word “awikhigan” refers to written language that takes the form of birchbark messages, maps, scrolls, books, and letters. While this form of literacy is often obscured by modern cartographic practices, the tradition of writing has remained integral in efforts to articulate Indigenous territory.</p>
+<p data-edit="adam-21">The prefix <strong>“awik-”</strong> means “to draw, map, or write”; the suffix <strong>“-igan”</strong> means “tool or instrument.” Today, “awikhigan” extends to digital creations.</p>
+<p data-edit="adam-22">Digital projects therefore retain a responsibility to center Indigenous literacy. Despite the limitations of software that draws maps according to colonial traditions and markers, it is nevertheless vital that we refer to these spaces as stolen Indigenous land. Just as Adam’s resistance to his dispossession did not always entail a literal repossession of his body or labor, so too can resistance to Indigenous dispossession entail not just the repossession of territory but also the renewal of dialogue with early Indigenous writers and the nourishment of existing Indigenous literacies. Placed beside the colonial map, the Indigenous-geographies map does not simply supply different names. It makes visible spatial relations and histories that colonial boundaries obscure.</p>
+<figure aria-labelledby="adam-map-comparison-caption" class="adam-map-comparison">
+<div class="adam-map-pair">
+<div class="adam-map-panel">
+<img alt="Map of eastern Massachusetts and vicinity, undated (catalogued as [1711], but it names Petersham, a town so named in 1754), organized around colonial settlements and political boundaries." src="adam-colonial-new-england-map.jpg" width="1600" height="1359" srcset="display/adam-colonial-new-england-map-480.webp 480w, display/adam-colonial-new-england-map-960.webp 960w, display/adam-colonial-new-england-map-1600.webp 1600w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) 62vw, (max-width: 1150px) 41vw, (max-width: 1500px) 36vw, 460px" decoding="async" loading="lazy"/>
+<p class="adam-map-label">Colonial cartography</p>
+</div>
+<div class="adam-map-panel">
+<img alt="Map of northeastern Indigenous nations and place names, including Wampanoag, Narragansett, Nipmuc, Massachusett, Mohican, and Abenaki communities." src="adam-indigenous-territories-map.jpg" width="557" height="883" srcset="display/adam-indigenous-territories-map-480.webp 480w, display/adam-indigenous-territories-map-557.webp 557w" sizes="(max-width: 640px) calc(100vw - 44px), (max-width: 900px) 37vw, (max-width: 1150px) 24vw, (max-width: 1500px) 21vw, 260px" decoding="async" loading="lazy"/>
+<p class="adam-map-label">Indigenous geographies</p>
+</div>
+</div>
+<figcaption class="figure-caption" id="adam-map-comparison-caption">
+<strong>Figure II.IV. Two ways of situating the Northeast.</strong> The colonial map organizes space around settlements and political boundaries; the Indigenous-geographies map foregrounds nations, waterways, and place names. Their natural proportions and differing extents have been retained rather than forcing a false one-to-one match.
+<span class="figure-source">Left: <a href="https://commons.wikimedia.org/wiki/File:Map_of_eastern_Massachusetts_and_vicinity_%282674600339%29.jpg" rel="noopener" target="_blank">“[Map of eastern Massachusetts and vicinity],”</a> undated (catalogued as [1711], but it names Petersham, a town so named in 1754), Norman B. Leventhal Map &amp; Education Center, Boston Public Library, via Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>. Right: Jenny Davis and Lisa Brooks, “Map 4. The environs of Kwinitekw,” in <em>The Common Pot</em> (2008).</span>
+</figcaption>
+</figure></div><div class="card" id="saffin-implications">
+<span class="badge england">Conclusion</span>
+<h2 data-edit="adam-23">Implications</h2>
+<h3 class="implication-subhead" data-edit="adam-24">Freedom as a legal claim</h3>
+<p data-edit="adam-25">Throughout his extensive legal battle against John Saffin, Adam sought to enforce an agreement that altered his legal and social standing, rather than merely seeking ownership over himself or his labor.</p>
+<p data-edit="adam-26">Adam’s legal maneuvering functions as an ante-possessive challenge because it destabilizes the dynamic of ownership and accumulation itself. His defense asserted that the terms of his bondage had been legally dissolved by an explicit covenant, challenging Saffin’s asserted right to continue treating Adam as property. By using the colony’s own legal codes against his enslaver, Adam required the courts to confront the limits of racialized property rights within the institutional frameworks of New England.</p>
+<h3 class="implication-subhead" data-edit="adam-27">From compelled labor to collective care</h3>
+<p data-edit="adam-28">Adam’s story also continued beyond the courtroom. In 1714, Adam Saffin, Dick, Ned Hubbard, Robin Keats, and Mingo Walker offered to assume responsibility for Madam Leblond so that she would not become a charge to Boston in sickness or disaster. The Selectmen rejected the proposal. Kazanjian reads the effort as an improvised infrastructure of collective care: a way of redirecting racialized social relations toward Black life rather than municipal extraction. This improvised relation is what Kazanjian calls an ante-commons: collective care formed within infrastructure designed for extraction.</p>
+<p data-edit="adam-29">Read beside the 1708 road order, the 1714 proposal shows the same racialized infrastructure operating in different directions: one extracted Black labor for the settler city, while the other redirected obligation toward mutual aid.</p>
+<h3 class="implication-subhead" data-edit="adam-30">An ante-possessive reading</h3>
+<p data-edit="adam-31">Centuries later, the structural components highlighted by Adam’s suit continue to expose how systems of accumulation operate by dispossessing individuals under modern juridical frameworks. Adam’s case cautions against treating freedom only as an individual legal possession, apart from the social relations that make collective life possible.</p>
+<p data-edit="adam-32">Viewed through an ante-possessive lens, these records show Adam and other Black Bostonians working within hostile legal and municipal structures to reshape freedom, obligation, and collective care. They did not escape colonial infrastructure, but neither were their relations wholly contained by it.</p>
+<aside class="editorial-reference" aria-label="Source note">
+<span>Source note</span>
+<p data-edit="adam-33">For the 1708 road-work order and 1714 Madam Leblond proposal, see David Kazanjian, <a class="source-link" href="bibliography.html#src-kazanjian-infrastructure">“Infrastructure in Black: An Ante-Commons in Colonial New England.”</a></p>
+</aside>
+</div></div><section aria-labelledby="saffin-vocabulary-title" class="side-vocab-stick theory-vocab-stick" id="saffin-vocabulary">
+<div class="vocabulary-heading"><p class="vocabulary-kicker" data-edit="adam-34">Key Terms</p><h2 id="saffin-vocabulary-title" data-edit="adam-35">Adam Saffin</h2><p class="vocab-stick-helper" data-edit="adam-36">Select a term for its definition.</p></div>
+<div class="vocabulary-bank">
+<button aria-describedby="saffin-vocabulary-term-1" class="vocab-term" type="button">
+<span class="vocab-term-label">Prior possession</span><span class="vocab-term-source">Theory / Adam</span>
+<span class="vocab-tooltip" id="saffin-vocabulary-term-1" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Theory / Adam</span><span class="vocab-tooltip-definition">The assumption that Adam’s freedom would be best understood as the recovery of a self, body, or labor already possessed before enslavement.</span><span class="vocab-tooltip-meta"><span>Scope</span>Self-possession · freedom</span></span>
+</button>
+<button aria-describedby="saffin-vocabulary-term-2" class="vocab-term" type="button">
+<span class="vocab-term-label">Conditional manumission agreement</span><span class="vocab-term-source">Adam / Saffin legal record</span>
+<span class="vocab-tooltip" id="saffin-vocabulary-term-2" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Adam / Saffin legal record</span><span class="vocab-tooltip-definition">The agreement at the center of Adam’s litigation: its enforcement could establish that the terms of his bondage had been legally dissolved.</span><span class="vocab-tooltip-meta"><span>Scope</span>Bondage · freedom</span></span>
+</button>
+<button aria-describedby="saffin-vocabulary-term-3" class="vocab-term" type="button">
+<span class="vocab-term-label">Judicial apparatus</span><span class="vocab-term-source">Adam case analysis</span>
+<span class="vocab-tooltip" id="saffin-vocabulary-term-3" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Adam case analysis</span><span class="vocab-tooltip-definition">The courts, legal codes, and procedures Adam navigated in order to press his claim and force limits on Saffin’s asserted property rights.</span><span class="vocab-tooltip-meta"><span>Scope</span>Colonial courts · law</span></span>
+</button>
+<button aria-describedby="saffin-vocabulary-term-4" class="vocab-term" type="button">
+<span class="vocab-term-label">Awikhigan</span><span class="vocab-term-source">Lisa Brooks / Abenaki literacy</span>
+<span class="vocab-tooltip" id="saffin-vocabulary-term-4" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Lisa Brooks / Abenaki literacy</span><span class="vocab-tooltip-definition">An Abenaki form of written language encompassing birchbark messages, maps, scrolls, books, and letters; awik- means “to draw, map, or write,” and -igan means “tool or instrument.”</span><span class="vocab-tooltip-meta"><span>Scope</span>Writing · mapping</span></span>
+</button>
+<button aria-describedby="saffin-vocabulary-term-5" class="vocab-term" type="button">
+<span class="vocab-term-label">Ante-possessive challenge</span><span class="vocab-term-source">Kazanjian / project framework</span>
+<span class="vocab-tooltip" id="saffin-vocabulary-term-5" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Kazanjian / project framework</span><span class="vocab-tooltip-definition">A challenge that unsettles possession as the necessary ground of freedom, emphasizing altered legal and social relations rather than abstract self-ownership alone.</span><span class="vocab-tooltip-meta"><span>Scope</span>Possession · legal status</span></span>
+</button>
+<button aria-describedby="saffin-vocabulary-term-6" class="vocab-term" type="button"><span class="vocab-term-label">Racialized infrastructure</span><span class="vocab-term-source">Kazanjian</span><span class="vocab-tooltip" id="saffin-vocabulary-term-6" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>Kazanjian</span><span class="vocab-tooltip-definition">The roads, municipal orders, legal arrangements, and social obligations through which colonial space organized Black labor and settler accumulation.</span><span class="vocab-tooltip-meta"><span>Scope</span>Labor · roads · city</span></span></button><button aria-describedby="saffin-vocabulary-term-7" class="vocab-term" type="button"><span class="vocab-term-label">Ante-commons</span><span class="vocab-term-source">David Kazanjian</span><span class="vocab-tooltip" id="saffin-vocabulary-term-7" role="tooltip"><span class="vocab-tooltip-meta"><span>Source</span>David Kazanjian</span><span class="vocab-tooltip-definition">Kazanjian’s term for the 1714 collective-care proposal: an improvised Black infrastructure that redirected racialized obligations toward mutual aid rather than settler accumulation.</span><span class="vocab-tooltip-meta"><span>Scope</span>Collective care · infrastructure</span></span></button></div>
+</section></div></section>
+<nav class="page-sequence" aria-label="Continue exploring the project">
+<a href="theory.html">Previous<span>Theory &amp; Method</span></a>
+<a href="juan-patricio.html">Continue<span>Juan Patricio</span></a>
+</nav>
+</main>
+</div>
+<script src="script.js?v=20261116" defer></script>
+<script src="interface.js?v=20261225a" defer></script>
+<script src="curation.js?v=20261216cite" defer></script>
+<script type="module" src="journey.js?v=20261216r2"></script>
+<script src="search-bar.js?v=20261216r3" defer></script>
+</body>
+</html>

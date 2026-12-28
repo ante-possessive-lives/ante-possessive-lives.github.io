@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ante-possessive-lives.github.io/sitemap.xml

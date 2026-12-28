@@ -1,0 +1,46 @@
+# Publishes site/ to GitHub Pages on every push to main.
+# One-time setting: Settings > Pages > Build and deployment > Source: GitHub Actions.
+#
+# Two jobs, as in GitHub's own Pages template: the deploy job starts only after
+# the upload job has finished, so the artifact is listed by then. Two
+# runs failed when one job uploaded and deployed back to back ("No artifacts
+# named github-pages were found", half a second after the upload finished).
+name: Publish site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Words changed on the page arrive without their search list: what goes out gets a fresh one.
+      - run: python3 tools/build-search-index.py > /dev/null
+      # Nothing broken goes out: links, pictures, addresses, and pages that no longer match their builders stop the release here.
+      - run: python3 tools/checks/static.py --release
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: upload
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
