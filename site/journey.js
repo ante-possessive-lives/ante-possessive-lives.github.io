@@ -1,6 +1,7 @@
 /* The story map as one journey. Scrolling moves a single map: at a stop it rests while the
    card goes by; between stops it pulls back, follows the line, and comes down again.
-   The page's own scrolling is never taken over. The layout is set at once; the map itself
+   The page's own scrolling is never taken over, and nobody has to scroll through the stops to get past them: the map
+   waits folded, one short picture, until the reader opens it or arrives by a link to a stop. The layout is set at once; the map itself
    loads when the reader comes near. Without WebGL, the map library or its data, the stops
    are plain text and pictures. Stops are built into the page by tools/build-storymaps.py. Map: MapLibre GL JS, stored in vendor/maplibre;
    data from OpenStreetMap through OpenFreeMap. */
@@ -102,6 +103,13 @@ const start = journey => {
     date: el.querySelector('.route-stop-date')?.textContent || '', at: el.dataset.lat ? flatten([Number(el.dataset.lon), Number(el.dataset.lat)]) : null, zoom: Number(el.dataset.zoom) - 1 }));
   data.forEach(d => { d.key = d.at ? `${d.at.x},${d.at.y}` : ''; });
   let map = null;
+  // The way in, on the folded map.
+  const stage = journey.querySelector('.j-stops');
+  const enter = document.createElement('button'); enter.type = 'button'; enter.className = 'j-enter';
+  const invite = document.createElement('span'); invite.textContent = 'Follow the story';
+  const many = document.createElement('em'); many.textContent = `${stops.length} stops`;
+  enter.append(invite, ' ', many); box.append(enter);
+  let folded = false;
 
   const xs = data.filter(d => d.at).map(d => d.at.x); const ys = data.filter(d => d.at).map(d => d.at.y);
   const whole = { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
@@ -150,7 +158,7 @@ const start = journey => {
   journey.querySelector('.j-stops').append(end);
   let W = 0; let H = 0; let wide = 0; let top = 0; let focus = { x: 0, y: 0 }; let views = []; let flights = []; let keys = [];
   const wholeView = () => {
-    const wide = phone.matches ? W - 80 : focus.x * 2 - 120;
+    const wide = folded || phone.matches ? W - 80 : focus.x * 2 - 120;
     const zoom = Math.log2(Math.min(wide / (whole.right - whole.left), (H - 190) / (whole.bottom - whole.top)) / 512);
     return { x: (whole.left + whole.right) / 2, y: (whole.top + whole.bottom) / 2, zoom: Math.min(zoom, 13) };
   };
@@ -165,7 +173,7 @@ const start = journey => {
     W = box.clientWidth; H = box.clientHeight; wide = document.documentElement.clientWidth; map?.resize();
     top = stuck;
     const card = data[0].card.getBoundingClientRect();
-    focus = phone.matches ? { x: W / 2, y: H * .32 } : { x: Math.max(220, (card.left - box.getBoundingClientRect().left) * .54), y: H * .5 };
+    focus = folded ? { x: W / 2, y: H * .45 } : phone.matches ? { x: W / 2, y: H * .32 } : { x: Math.max(220, (card.left - box.getBoundingClientRect().left) * .54), y: H * .5 };
     const all = wholeView();
     views = [...data.map(d => d.at ? { ...d.at, zoom: d.zoom } : all), all];
     const size = Math.min(phone.matches ? W : focus.x * 2, H) * .8;
@@ -174,6 +182,7 @@ const start = journey => {
       const miles = Math.hypot(view.x - views[i].x, view.y - views[i].y) * 512 * 2 ** Math.max(view.zoom, views[i].zoom) / size;
       return { at: flight(views[i], view, size), same, run: same ? 0 : clamp(.4 + .12 * Math.log2(1 + miles), .45, 1.4) }; // scroll length, in screens
     });
+    if (folded) return; // the stops are put away: nothing more to measure
     const A = .3; const B = .82; // a trip starts when the last card's foot passes A of the screen, and ends as the next card's head reaches B
     data.forEach((d, i) => { d.el.style.setProperty('--gap', i === 0 ? `${H * .5}px` : flights[i - 1].same ? '0px' : `${(flights[i - 1].run + B - A) * H}px`); });
     end.style.setProperty('--end', `${(flights[data.length - 1].run + 1 - A + .55) * H}px`);
@@ -188,6 +197,7 @@ const start = journey => {
   // 4 is "at stop 5"; 4.5 is half way from there to the next.
   const depth = () => top - journey.getBoundingClientRect().top; // how far into the journey the page is
   const where = () => {
+    if (folded) return 0;
     const y = depth();
     for (let i = data.length - 1; i >= 0; i -= 1) {
       if (y < keys[i].rest && i > 0) continue;
@@ -202,6 +212,7 @@ const start = journey => {
   const steps = 96;
   let held = { i: 0, part: 0 }; // where the reader is, in terms that survive a change of size
   const hold = () => {
+    if (folded) { held = { i: 0, part: 0 }; return; }
     if (document.documentElement.clientWidth !== wide) return; // the phone is turning: keep the place until the journey is measured again
     const y = depth();
     let i = data.length - 1;
@@ -338,7 +349,7 @@ const start = journey => {
   skip.addEventListener('click', event => {
     const target = document.querySelector(skip.hash);
     if (!target) return;
-    event.preventDefault(); halt();
+    event.preventDefault(); halt(); listed(false); fold(true);
     target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     scrollTo({ top: target.getBoundingClientRect().top + scrollY - top - 80, behavior: 'instant' });
@@ -350,27 +361,43 @@ const start = journey => {
     change();
     if (after < 0) scrollBy({ top: journey.getBoundingClientRect().bottom - after, behavior: 'instant' });
   };
+  // "until-found" keeps the folded stops within reach of the browser's own Find, which opens them.
+  const fold = on => {
+    if (folded === on) return;
+    folded = on;
+    holding(() => {
+      journey.classList.toggle('is-folded', on);
+      if (on) stage.setAttribute('hidden', 'until-found'); else stage.removeAttribute('hidden');
+      if (journey.classList.contains('is-live')) measure();
+    });
+    size = sizeNow(); p = where(); hold(); draw();
+  };
+  enter.addEventListener('click', () => { fold(false); next.focus({ preventScroll: true }); go(0); });
+  stage.addEventListener('beforematch', () => fold(false));
+  const linked = () => stops.findIndex(el => `#${el.id}` === location.hash);
+  // Before the page's own landing on the link, which needs the stop laid out.
+  ['popstate', 'hashchange'].forEach(type => addEventListener(type, () => { if (linked() >= 0 && journey.classList.contains('is-live')) fold(false); }, { capture: true }));
   const toStop = () => {
-    const at = stops.findIndex(el => `#${el.id}` === location.hash);
+    const at = linked();
     if (at < 0) return;
-    halt();
+    halt(); fold(false);
     scrollBy({ top: keys[at].top - H * (at && flights[at - 1].same ? .34 : .1) - depth(), behavior: 'instant' });
   };
 
   // While the page is still settling (pictures, fonts), keep a linked stop in place until the reader moves.
-  let arriving = stops.some(el => `#${el.id}` === location.hash);
+  let arriving = linked() >= 0;
   const arrived = () => { arriving = false; };
   ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => addEventListener(type, arrived, { passive: true, once: true }));
   addEventListener('load', () => { if (arriving) { measure(); toStop(); setTimeout(() => { if (arriving) toStop(); arrived(); }, 1200); } });
 
-  holding(() => { journey.classList.add('is-live'); measure(); });
+  let size = '';
+  const sizeNow = () => `${document.documentElement.clientWidth}x${innerHeight}x${journey.offsetHeight}`;
+  journey.classList.add('is-live'); if (arriving) holding(measure); else fold(true);
   toStop();
   p = where();
   draw();
   addEventListener('scroll', wake, { passive: true });
   addEventListener('hashchange', toStop);
-  let size = '';
-  const sizeNow = () => `${document.documentElement.clientWidth}x${innerHeight}x${journey.offsetHeight}`;
   const refit = new ResizeObserver(() => {
     if (!box.clientHeight) return; // printing puts the map away; nothing to measure until it is back
     if (sizeNow() === size) return;
@@ -389,6 +416,7 @@ const start = journey => {
     refit.disconnect();
     removeEventListener('scroll', wake); removeEventListener('hashchange', toStop);
     clearTimeout(due); sheet?.remove(); sheet = null; map?.remove(); map = null;
+    folded = false; journey.classList.remove('is-folded'); stage.removeAttribute('hidden'); enter.remove();
     const at = data[Math.min(Math.floor(p), data.length - 1)].card;
     const inside = depth() > 0 && journey.getBoundingClientRect().bottom > 0;
     const was = at.getBoundingClientRect().top;

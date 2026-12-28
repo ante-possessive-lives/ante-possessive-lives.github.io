@@ -213,7 +213,7 @@ for (const [how, close] of [['Escape', p => p.keyboard.press('Escape')], ['Close
 check('cite: a citation for the project, a page and the stop on screen', async () => {
   for (const [name, button, words] of [['', '.colophon-tools .cite-open', 'Ante-Possessive Lives'], ['theory.html', '.cite-open', 'Theory'], ['adam.html', '.j-bar .cite-open', 'Adam']]) {
     const { page, context, wrong } = await visitor(); await page.go(name); const it = page.locator(name === 'adam.html' && !(await draws(page)) ? '.cite-open:visible' : button).first();
-    await it.scrollIntoViewIfNeeded(); await page.still(); await it.focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.cite-dialog[open]');
+    if (name === 'adam.html' && await draws(page)) { await page.locator('.j-enter').click(); await page.still(); } await it.scrollIntoViewIfNeeded(); await page.still(); await it.focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.cite-dialog[open]');
     const text = await page.locator('.cite-body').innerText(); must(text.includes(words) && text.includes('ante-possessive-lives.github.io') && !/undefined|NaN|\[object/.test(text), `${name || 'home'}: ${text.slice(0, 160)}`);
     await page.keyboard.press('Escape'); await page.waitForSelector('.cite-dialog[open]', { state: 'detached' }); same(wrong.join('; '), '', 'errors'); await context.close();
   }
@@ -234,18 +234,21 @@ for (const [name, total] of [['adam', 22], ['juan-patricio', 14]]) for (const [s
   const { page, context, wrong } = await visitor(how); await page.go(`${name}.html`);
   same(await page.locator('.j-stop').count(), total, 'stops'); if (!(await draws(page))) { must(await page.locator('.j-stop h3').last().isVisible(), 'no map here, and the stops do not show'); await context.close(); return; }
   await page.waitForSelector('.journey.is-live'); await page.evaluate(() => document.querySelector('.journey').scrollIntoView({ block: 'start', behavior: 'instant' })); await page.waitForSelector('.j-map.is-ready');
+  must(await page.evaluate(() => document.querySelector('.journey').offsetHeight < innerHeight && !document.querySelector('.j-stop h3').checkVisibility({ contentVisibilityAuto: true, visibilityProperty: true })), 'the story does not start folded');
+  await page.click('.j-enter'); await page.still(); must(await page.evaluate(() => { const r = document.querySelector('.j-stop .j-card').getBoundingClientRect(); return r.top < innerHeight * .75 && r.bottom > 80; }), '"Follow the story" does not open the first stop');
   const count = () => page.evaluate(() => parseInt(document.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10)); const to = n => page.until(want => parseInt(document.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10) === want, n);
   const first = await count(); await page.click('.j-next'); await to(first + 1); await page.still(); await page.click('.j-next'); await to(first + 2); await page.still(); await page.click('.j-prev'); await to(first + 1); await page.still();
   await page.click('.j-open'); const at = await page.evaluate(() => [...document.querySelectorAll('.j-list button')].indexOf(document.activeElement)); same(at, first, 'the list opens at the stop on screen');
   await page.keyboard.press('Escape'); must(await page.isHidden('.j-list'), 'Escape leaves the list open'); await page.click('.j-open'); await page.locator('.j-list button').nth(total - 1).click(); await to(total); await page.still();
   must(await page.evaluate(() => { const r = [...document.querySelectorAll('.j-stop .j-card')].at(-1).getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'the last stop is not on screen');
-  await page.evaluate(() => document.querySelector('.j-skip').click()); await page.waitForTimeout(200); must(await page.evaluate(() => document.querySelector('.journey').getBoundingClientRect().bottom < 200), '"Skip the map" does not leave it');
+  await page.evaluate(() => document.querySelector('.j-skip').click()); await page.waitForTimeout(200); must(await page.evaluate(() => document.querySelector('.journey').getBoundingClientRect().bottom < 200), '"Skip the map" does not leave it'); must(await page.evaluate(() => document.querySelector('.journey').offsetHeight < innerHeight), 'skipping leaves the story unfolded');
   same(wrong.join('; '), '', 'errors'); await context.close();
 });
 
 check('story map: a link to one stop opens there, and without its data the stops are plain text', async () => {
   let { page, context } = await visitor(); await page.go('adam.html#adam-stop-9'); await page.waitForTimeout(1800); await page.still();
   const card = await page.evaluate(() => { const r = document.querySelector('#adam-stop-9 .j-card').getBoundingClientRect(); return r.top < innerHeight * .75 && r.bottom > 80; }); must(card, 'stop 9 is not on screen'); await context.close();
+  ({ page, context } = await visitor()); await page.go('adam.html'); if (await draws(page)) { await page.evaluate(() => { location.hash = '#adam-stop-9'; }); await page.waitForTimeout(1200); await page.still(); must(await page.evaluate(() => { const r = document.querySelector('#adam-stop-9 .j-card').getBoundingClientRect(); return r.top < innerHeight * .75 && r.bottom > 80; }), 'a link followed on the page does not open stop 9'); } await context.close();
   ({ page, context } = await visitor(LAPTOP)); await page.route('**/maplibre-gl.mjs*', r => r.abort()); await page.go('adam.html'); await page.evaluate(() => document.querySelector('.journey').scrollIntoView({ behavior: 'instant' }));
   await page.waitForSelector('.journey:not(.is-live)'); must(await page.evaluate(() => [...document.querySelectorAll('.j-stop h3')].every(h => h.checkVisibility())), 'stops are hidden'); await context.close();
 });

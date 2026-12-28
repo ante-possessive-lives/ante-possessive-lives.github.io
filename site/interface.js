@@ -262,7 +262,7 @@
   const opening = el => el.textContent.replace(/\s+/g, ' ').trim().slice(0, 60);
   // The story-map stop on screen, while the map fills the window; otherwise null.
   const currentStop = () => {
-    const journey = document.querySelector('.journey.is-live');
+    const journey = document.querySelector('.journey.is-live:not(.is-folded)');
     const trip = journey?.getBoundingClientRect();
     if (!trip || !(trip.top < readingLine() && trip.bottom > innerHeight * .6)) return null;
     return journey.querySelectorAll('.j-stop')[(parseInt(journey.querySelector('.j-count').textContent.replace(/^\D+/, ''), 10) || 1) - 1] || null;

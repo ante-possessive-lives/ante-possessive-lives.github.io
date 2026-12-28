@@ -47,7 +47,13 @@
 .journey.is-live .j-stop:has(+ .is-stay) .j-card { border-bottom: 0; padding-bottom: 60px; }
 .journey.is-live .j-end { height: var(--end, 200svh); }
 .j-bar { display: none; }
-.journey.is-live .j-bar { position: sticky; z-index: 3; bottom: 20px; width: max-content; margin: -64px 0 20px 20px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 0 16px; height: 44px; background: #fbfaf6; border: 1px solid #282923; color: #282923; font: 15px/1 var(--font-serif); }
+/* Folded: one short picture of the whole map, with the way in; the page scrolls straight past it. */
+.journey.is-live.is-folded .j-map { position: relative; top: 0; height: min(72svh, 600px); }
+.journey.is-live.is-folded .j-stops { height: 0; margin: 0; overflow: hidden; }
+.j-enter { display: none; }
+.is-folded .j-enter { position: absolute; z-index: 4; left: 50%; bottom: 36px; transform: translateX(-50%); display: flex; align-items: baseline; gap: 12px; min-height: 48px; padding: 14px 22px; border: 0; background: #6b2a33; color: #fbf7ee; font: 17px/1.2 var(--font-serif); white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(33, 27, 22, .16), 0 6px 18px rgba(33, 27, 22, .10); transition: background .2s ease; }
+.is-folded .j-enter:is(:hover, :focus-visible) { background: #55202a; } .j-enter em { font-size: 15px; font-variant-numeric: lining-nums; }
+.journey.is-live:not(.is-folded) .j-bar { position: sticky; z-index: 3; bottom: 20px; width: max-content; margin: -64px 0 20px 20px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 0 16px; height: 44px; background: #fbfaf6; border: 1px solid #282923; color: #282923; font: 15px/1 var(--font-serif); }
 .j-bar .j-open { display: flex; align-items: center; }
 .j-bar .j-open:hover { text-decoration-color: #762e37; } .j-open p { text-decoration: inherit; }
 .j-list { position: absolute; left: -1px; bottom: calc(100% + 8px); box-sizing: border-box; width: min(440px, calc(100vw - 40px)); max-height: min(60svh, 520px); margin: 0; padding: 6px 0; overflow: auto; overscroll-behavior: contain; list-style: none; background: #fbfaf6; border: 1px solid #282923; }
@@ -66,7 +72,7 @@
 .j-gl .maplibregl-ctrl-attrib { font: 11px/1.5 var(--font-ui); }
 /* On a small laptop the bar draws in, so it stops short of the card. */
 @media (min-width: 901px) and (max-width: 1060px) {
-  .journey.is-live .j-bar { margin-left: 10px; padding: 0 10px; gap: 9px; }
+  .journey.is-live:not(.is-folded) .j-bar { margin-left: 10px; padding: 0 10px; gap: 9px; }
   .article-shell .j-bar p { min-width: 84px; } .journey.is-live .j-bar :is(button, a, p) { font-size: 14px; } .j-bar a { padding-left: 9px; }
 }
 @media (max-width: 900px) {
@@ -75,14 +81,16 @@
   .journey.is-live .j-stop.is-stay .j-card { padding-top: 0; }
   .article-shell .j-card h3 { font-size: 25px; } .j-card { --tall: 230px; }
   /* Flush with the foot of the screen, so no strip of text shows beneath it. */
-  .journey.is-live .j-bar { width: auto; bottom: 0; height: calc(48px + env(safe-area-inset-bottom)); margin: calc(-48px - env(safe-area-inset-bottom)) 0 0; padding: 0 16px env(safe-area-inset-bottom); justify-content: space-between; gap: 8px; border-width: 1px 0 0; }
+  .journey.is-live:not(.is-folded) .j-bar { width: auto; bottom: 0; height: calc(48px + env(safe-area-inset-bottom)); margin: calc(-48px - env(safe-area-inset-bottom)) 0 0; padding: 0 16px env(safe-area-inset-bottom); justify-content: space-between; gap: 8px; border-width: 1px 0 0; }
   .j-gl .maplibregl-ctrl-bottom-right { bottom: calc(48px + env(safe-area-inset-bottom)); }
+  .is-folded .j-gl .maplibregl-ctrl-bottom-right { bottom: 0; }
   .j-list { left: 0; right: 0; bottom: 100%; width: auto; border-width: 1px 0; }
   .j-bar a { padding-left: 12px; }
 }
 @media print {
   .journey.is-live { width: auto; margin-left: 0; }
-  .journey.is-live :is(.j-map, .j-bar, .j-end) { display: none; }
+  .journey.is-live:is(.is-live, .is-folded) :is(.j-map, .j-bar, .j-end) { display: none; }
+  .journey .j-stops[hidden] { display: block !important; height: auto !important; overflow: visible !important; content-visibility: visible !important; }
   .journey.is-live .j-stops { margin: 0; } .journey.is-live .j-stop { padding-top: 20px; }
   .journey.is-live .j-card { width: auto; margin: 0; padding: 0; border: 0; }
   .journey, .journey.is-live { display: block; } .j-card h3 { break-inside: avoid; break-after: avoid; } .j-card h3 + p { break-before: avoid; }

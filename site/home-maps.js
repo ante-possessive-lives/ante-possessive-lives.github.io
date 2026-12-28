@@ -1,6 +1,6 @@
 /* Home page: both story maps, open at any stop. Nothing moves unless the visitor moves it.
    The address keeps the view (#adam=9, #adam=9&jp=4), so a stop, or a pair, can be linked to. */
-import { STYLE, flatten, unflatten, mapData, whenDrawn, NAMES, name as NAME } from './journey.js?v=20261216r2';
+import { STYLE, flatten, unflatten, mapData, whenDrawn, NAMES, name as NAME } from './journey.js?v=20261228';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = document.querySelector('.d-stage');
