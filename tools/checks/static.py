@@ -124,6 +124,8 @@ def check_pages(pages):
         metas = {a.get('name') or a.get('property'): a.get('content') for a, _ in page.all('meta')}
         if name != '404.html' and not metas.get('description'):
             bad(name, 'no description')
+        if metas.get('color-scheme') != 'only light':
+            bad(name, 'color-scheme must be "only light", or Safari and Chrome may darken the page by themselves')
         for a, line in page.all('img'):
             where = f'{name}:{line}'
             if 'alt' not in a:

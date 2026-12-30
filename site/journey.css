@@ -32,7 +32,7 @@
 .j-pin.is-here { opacity: 1; z-index: 2; }
 .j-pin::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #3a3b34; box-shadow: 0 0 0 2px #fbfaf6; transition: transform 400ms ease, background 400ms ease; }
 .j-pin.is-here::before { background: #9c2f3a; transform: scale(1.5); }
-.j-pin span { position: absolute; right: 16px; top: -13px; white-space: nowrap; text-align: right; color: #282923; font: 600 17px/1.3 var(--font-serif); text-shadow: 0 0 3px #f4f0e5, 0 0 3px #f4f0e5, 0 0 6px #f4f0e5, 0 0 6px #f4f0e5; opacity: 0; transition: opacity 300ms ease; }
+.j-pin span { position: absolute; right: 16px; top: -13px; white-space: nowrap; text-align: right; color: #282923; font: 600 17px/1.3 var(--font-serif); opacity: 0; transition: opacity 300ms ease; }
 .j-pin.is-here span { opacity: 1; }
 .j-pin em { display: block; color: #762e37; font: italic 400 17px/1.3 var(--font-serif); font-variant-numeric: lining-nums; }
 .journey.is-live .j-stops { position: relative; z-index: 1; max-width: none; margin: calc(-100svh + var(--j-top, 0px)) 0 0; padding: 0; pointer-events: none; }
