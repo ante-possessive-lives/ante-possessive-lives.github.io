@@ -126,6 +126,8 @@ def check_pages(pages):
             bad(name, 'no description')
         if metas.get('color-scheme') != 'only light':
             bad(name, 'color-scheme must be "only light", or Safari and Chrome may darken the page by themselves')
+        if 'darkreader-lock' not in metas:
+            bad(name, 'no darkreader-lock, so the Dark Reader extension may darken the page')
         for a, line in page.all('img'):
             where = f'{name}:{line}'
             if 'alt' not in a:

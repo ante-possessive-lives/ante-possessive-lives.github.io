@@ -109,7 +109,7 @@ class Pane {
   fill() {
     const list = this.q('.d-list ol'); const pick = this.q('select'); list.textContent = ''; pick.textContent = '';
     if (!this.who) return;
-    this.el.setAttribute('aria-label', this.who.name); this.q('.d-list h2').textContent = this.who.name; this.q('.d-name').textContent = this.who.name; pick.setAttribute('aria-label', `${this.who.name}: go to a stop`);
+    this.el.setAttribute('aria-label', this.who.name); this.q('.d-list h2').textContent = this.who.name; const word = document.createElement('span'); word.textContent = this.who.name; this.q('.d-name').replaceChildren(word); pick.setAttribute('aria-label', `${this.who.name}: go to a stop`);
     this.who.stops.forEach(s => {
       const li = document.createElement('li'); const b = document.createElement('button'); const d = document.createElement('em');
       b.type = 'button'; d.textContent = s.date; b.append(...(s.date ? [d] : []), s.title); b.addEventListener('click', () => this.go(s.i)); li.append(b); list.append(li);

@@ -177,3 +177,10 @@ h1#project-title .h-word { display: flex; } h1#project-title :is(.h-word, .h-res
 .r-foot .r-source cite, .landing-colophon p cite { font-style: italic; }
 /* The names before the map is up (home-maps.js): where the map will put them. */
 .d-early { position: absolute; z-index: 1; left: 0; top: 0; } .d-stage:not([data-view="open"]) .d-early { display: none; }
+/* Words lying on the map. The map keeps its day colours whatever darkens the page, so these letters are painted as a background: extensions leave a dark background dark, but turn dark letters pale. */
+@media screen and (forced-colors: none) {
+  .d-stage:not(.is-mapless) :is(.d-who > span, .d-name > span, .d-pin span) { background: linear-gradient(#211b16, #211b16); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .d-stage:not(.is-mapless) .d-name > span { margin: 0 -.08em; padding: 0 .08em; } /* room for the tail of the J */
+  .d-stage:not(.is-mapless) .d-pin span { background-image: linear-gradient(#282923, #282923); }
+  .d-stage:not(.is-mapless) .d-name:hover > span { background-image: linear-gradient(#8d2834, #8d2834); }
+}
