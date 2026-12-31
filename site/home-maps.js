@@ -191,8 +191,8 @@ const view = (v, set = {}, push = true) => {
   panes[0].show(v === 'open' ? [WHO.adam, WHO.jp] : [WHO[v === 'two' ? 'adam' : v]], v === 'open' ? 0 : at[v === 'two' ? 'adam' : v]);
   if (v === 'two') panes[1].show([WHO.jp], at.jp);
   early(); if (lib) load(); titled();
-  if (push) { // the word just pressed leaves the map, so keep the keyboard's place
-    (v === 'open' ? stage.querySelector('.d-who, .d-views button:not([aria-pressed="true"])') : panes[0].q(v !== 'two' && innerWidth > 900 ? '.d-list [aria-current]' : 'select'))?.focus({ preventScroll: true });
+  if (push) { // the word just pressed leaves the map, so keep the keyboard's place; not on the list of stops by touch, where Safari on iPhone opens it
+    (v === 'open' ? stage.querySelector('.d-who, .d-views button:not([aria-pressed="true"])') : v !== 'two' && innerWidth > 900 ? panes[0].q('.d-list [aria-current]') : matchMedia('(pointer: coarse)').matches ? stage.querySelector('.d-views button:not([aria-pressed="true"])') : panes[0].q('select'))?.focus({ preventScroll: true });
     keep(true); if (innerWidth <= 900) scrollTo({ top: stage.getBoundingClientRect().top + scrollY, behavior: 'instant' });
   }
 };

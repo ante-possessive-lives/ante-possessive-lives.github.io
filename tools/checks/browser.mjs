@@ -269,6 +269,7 @@ for (const [size, how] of [['laptop', LAPTOP], ['phone', PHONE]]) check(`Home on
   await page.locator('.d-pane .d-next').first().click(); await page.until(() => document.querySelector('.d-pane select').selectedIndex === 1); must((await page.evaluate(() => location.hash)).startsWith('#jp=2'), 'the address does not follow');
   if (size === 'laptop') { await page.keyboard.press('ArrowRight'); await page.until(() => document.querySelector('.d-pane select').selectedIndex === 2); }
   await page.locator('.d-views button[data-view="two"]').click(); await view('two'); same(await page.evaluate(() => [...document.querySelectorAll('.d-pane')].filter(p => p.checkVisibility()).length), 2, 'lives on show');
+  if (size === 'phone') must(!await page.evaluate(() => matchMedia('(pointer: coarse)').matches && document.activeElement.matches('select')), 'the list of stops has the focus, so Safari on iPhone opens it');
   await page.keyboard.press('Escape'); await view('open'); await page.goBack(); await view('two'); same(wrong.join('; '), '', 'errors'); await context.close();
 });
 
